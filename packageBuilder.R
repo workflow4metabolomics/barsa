@@ -11,50 +11,72 @@ devtools::load_all() # chargement fonctionnalites package
 usethis::use_package("checkmate") # importation du package
 usethis::use_package("dplyr")
 usethis::use_package("ggplot2")
-usethis::use_package("openxlsx")
+# usethis::use_package("openxlsx")
 usethis::use_package("stringr")
 usethis::use_package("tidyr")
 usethis::use_package("testthat")
 
 # Data
   ## COSY
-matrice.cosy <- read.xlsx("C:/Users/mtremblayfr/Documents/E/Git/tools-metabolomics/tools/nmr_annotation2d/test-data/Template_urinesynthese.xlsx",
-                          sheet = "COSY", startRow = 2, colNames = TRUE, rowNames = FALSE, cols = 1:3,
-                          na.strings = "NA")
-matrice.cosy <- matrice.cosy[matrice.cosy[, 1] != "x", ]
-usethis::use_data(matrice.cosy, internal = TRUE)
+matrice_cosy <- read.table("data/urine_synthese_cosy.csv", sep = ";", dec = '.',
+                           header = TRUE)
+usethis::use_data(matrice_cosy, internal = FALSE, overwrite = TRUE)
 
   ## HMBC
-matrice.hmbc <- read.xlsx("C:/Users/mtremblayfr/Documents/E/Git/tools-metabolomics/tools/nmr_annotation2d/test-data/Template_urinesynthese.xlsx",
-                          sheet = "HMBC", startRow = 2, colNames = TRUE, rowNames = FALSE, cols = 1:3, na.strings = "NA")
-matrice.hmbc <- matrice.hmbc[matrice.hmbc[, 1] != "x", ]
-usethis::use_data(matrice.hmbc, internal = TRUE)
+matrice_hmbc <- read.table("data/urine_synthese_hmbc.csv", sep = ";", dec = '.',
+                          header = TRUE)
+usethis::use_data(matrice_hmbc, internal = FALSE, overwrite = TRUE)
 
   ## HSQC
-matrice.hsqc <- read.xlsx("C:/Users/mtremblayfr/Documents/E/Git/tools-metabolomics/tools/nmr_annotation2d/test-data/Template_urinesynthese.xlsx",
-                          sheet = "HSQC", startRow = 2, colNames = TRUE, rowNames = FALSE, cols = 1:3, na.strings = "NA")
-matrice.hsqc <- matrice.hsqc[matrice.hsqc[, 1] != "x", ]
-usethis::use_data(matrice.hsqc, internal = TRUE)
+matrice_hsqc <- read.table("data/urine_synthese_hsqc.csv", sep = ";", dec = '.',
+                          header = TRUE)
+usethis::use_data(matrice_hsqc, internal = FALSE, overwrite = TRUE)
 
   ## JRES
-matrice.jres <- read.xlsx("C:/Users/mtremblayfr/Documents/E/Git/tools-metabolomics/tools/nmr_annotation2d/test-data/Template_urinesynthese.xlsx",
-                          sheet = "JRES", startRow = 2, colNames = TRUE,
-                          rowNames = FALSE, cols = 1:3, na.strings = "NA")
-matrice.jres <- matrice.jres[matrice.jres[, 1] != "x", ]
+matrice_jres <- read.table("data/urine_synthese_jres.csv", sep = ";", dec = '.',
+                          header = TRUE)
+usethis::use_data(matrice_jres, internal = FALSE, overwrite = TRUE)
 
   ## TOCSY
-matrice.tocsy <- read.xlsx("C:/Users/mtremblayfr/Documents/E/Git/tools-metabolomics/tools/nmr_annotation2d/test-data/Template_urinesynthese.xlsx",
-                           sheet = "TOCSY", startRow = 2, colNames = TRUE,
-                           rowNames = FALSE, cols = 1:3, na.strings = "NA")
-matrice.tocsy <- matrice.tocsy[matrice.tocsy[, 1] != "x", ]
+matrice_tocsy <- read.table("data/urine_synthese_tocsy.csv", sep = ";", dec = '.',
+                           header = TRUE)
+usethis::use_data(matrice_tocsy, internal = FALSE, overwrite = TRUE)
 
 usethis::use_version("patch") # numero versions code 0.0.1
 
+## REFERENCE DATABASES
+  ## COSY
+load("data/bdd_reference_cosy.rda")
+# usethis::use_data(bdd_reference_cosy, internal = FALSE, overwrite = TRUE)
+
+  ## HMBC
+load("data/bdd_reference_hmbc.rda")
+# usethis::use_data(bdd_reference_hmbc, internal = FALSE, overwrite = TRUE)
+
+  ## HSQC
+load("data/bdd_reference_hsqc.rda")
+# usethis::use_data(bdd_reference_hsqc, internal = FALSE, overwrite = TRUE)
+
+  ## JRES
+load("data/bdd_reference_jres.rda")
+# usethis::use_data(bdd_reference_jres, internal = FALSE, overwrite = TRUE)
+
+  ## TOCSY
+load("data/bdd_reference_tocsy.rda")
+# usethis::use_data(bdd_reference_tocsy, internal = FALSE, overwrite = TRUE)
+
 # usethis::use_cecill() n'existe pas
+
+annotationCOSY <- annotation_rmn_2d(matrice_cosy, bdd_reference_cosy,
+                                    "COSY")
+
 
 # TESTS
 usethis::use_test("fonction_name")
 
+## VIGNETTE
+usethis::use_vignette("barsa")
+build_vignettes()
 
 devtools::document() # creation documentation + chargement package
 check()
