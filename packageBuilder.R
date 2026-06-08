@@ -67,9 +67,16 @@ load("data/bdd_reference_tocsy.rda")
 
 # usethis::use_cecill() n'existe pas
 
-annotationCOSY <- annotation_rmn_2d(matrice_cosy, bdd_reference_cosy,
+annotationCOSY <- annotation_rmn_2d(matrice_cosy, BdDReference_COSY,
                                     "COSY")
 
+matrice_complexe = matrice_cosy
+bdd_standards = BdDReference_COSY
+nom_sequence = "COSY"
+ppm1_tol = 0.01
+ppm2_tol = 0.01
+seuil = 0
+unicite = "NO"
 
 # TESTS
 usethis::use_test("fonction_name")

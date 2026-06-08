@@ -55,15 +55,15 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
         if (!is.na(ppm_annotation_f1)) {
           matrix_annotation <- unique.data.frame(
                                                  rbind.data.frame(
-                                                   matrix_annotation,
-                                                   matrice_complexe[p, ]))
+                                                                  matrix_annotation,
+                                                                  matrice_complexe[p, ]))
         }
 
         # Matching between pair of complex matrix and
         # pairs of reference compound allowing left and right tolerances
-        metabolite_in <- (ppm1_m >= (ppm_annotation_f2 - ppm1_tol) &&
-                            ppm1_m <= (ppm_annotation_f2 + ppm1_tol) &&
-                            ppm2_m >= (ppm_annotation_f1 - ppm2_tol) &&
+        metabolite_in <- (ppm1_m >= (ppm_annotation_f2 - ppm1_tol) &
+                            ppm1_m <= (ppm_annotation_f2 + ppm1_tol) &
+                            ppm2_m >= (ppm_annotation_f1 - ppm2_tol) &
                             ppm2_m <= (ppm_annotation_f1 + ppm2_tol))
         which_metabolite_in <- which(metabolite_in)
 
@@ -80,7 +80,7 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
           }
         }
       }, error = function(e) {
-	  cat ("End of file \n");
+	  cat("End of file \n")
 	  })
     }
 
@@ -96,104 +96,125 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
           sum(duplicated(annotated_ppm_ref))
         annotated_ppm_ref <- annotated_ppm_ref[-duplicated(annotated_ppm_ref), ]
       }
-      presence_score <- round(annotated_peak_length/nb_peaks_metabolite, 4)
+      presence_score <- round(annotated_peak_length / nb_peaks_metabolite, 4)
     }
 
     ## Conservation metabolites dont score > seuil
     if (presence_score > seuil_score) {
-      metabolites <- data.frame(Metabolite = metabolite_name, score = presence_score)
+      metabolites <- data.frame(Metabolite = metabolite_name,
+                                score = presence_score)
       metabolites_list <- cbind.data.frame(annotated_ppm_ref, metabolites)
-      all_metabolites_list <- rbind.data.frame(all_metabolites_list, metabolites_list)
+      all_metabolites_list <- rbind.data.frame(all_metabolites_list,
+                                               metabolites_list)
     }
   }
 
   # Initialisation
-  commonPpm <- data.frame()
-  commonPpmList <- data.frame()
-  metaboliteAdd <- data.frame()
-  metaboliteAddList <- data.frame()
-  commonmetabolites_list <- data.frame()
-  commonMetabolitesPpmList <- data.frame()
-  commonMetabolitesPpmAllList1 <- data.frame()
-  commonMetabolitesPpmAllList <- data.frame()
-  listeTotale_2D_unicite <- all_metabolites_list[, 1:4]
+  common_ppm <- data.frame()
+  common_ppm_list <- data.frame()
+  metabolite_add <- data.frame()
+  metabolite_add_list <- data.frame()
+  common_metabolites_list <- data.frame()
+  common_metabolites_ppm_list <- data.frame()
+  common_met_ppm_all_list1 <- data.frame()
+  common_met_ppm_all_list <- data.frame()
+  liste_totale_2d_unicite <- all_metabolites_list[, 1:4]
   all_metabolites_list <- all_metabolites_list[,  - 3]
-  metabolitesAllUnicite <- data.frame()
+  metabolites_all_unicite <- data.frame()
 
-  ## Boucle sur tous couples annotes
+  ## Loop over all annotated pairs
   for (j in 1:length(all_metabolites_list$ppm1)) {
-    ## Boucle sur metabolites dans BdD composes standards
+    ## Loop over reference compouns in the DB
     for (i in 1:nb_metabolites_bdd) {
-      ppmMetaboliteBdD <- bdd_standards[[i]]
-      ppm1_m <- ppmMetaboliteBdD[, 1]
-      ppm2_m <- ppmMetaboliteBdD[, 2]
-      # Nombre de couples metabolite
+      ppm_metabolite_bdd <- bdd_standards[[i]]
+      ppm1_m <- ppm_metabolite_bdd[, 1]
+      ppm2_m <- ppm_metabolite_bdd[, 2]
+      # Number of pairs
       nb_peaks_metabolite <- length(ppm1_m)
       metabolite_name <- names(bdd_standards[i])
 
-      metabolitesInAll <- (ppm1_m >= (all_metabolites_list[j, 1] - ppm1_tol) & ppm1_m <= (all_metabolites_list[j, 1] + ppm1_tol) &
-                            ppm2_m >= (all_metabolites_list[j, 2] - ppm2_tol) & ppm2_m <= (all_metabolites_list[j, 2] + ppm2_tol))
-      WhichMetabolitesInAll <- which(metabolitesInAll)
+      metabolites_in_all <- (ppm1_m >= (all_metabolites_list[j, 1] - ppm1_tol) &
+                               ppm1_m <= (all_metabolites_list[j, 1] +
+                                            ppm1_tol) &
+                               ppm2_m >= (all_metabolites_list[j, 2] -
+                                            ppm2_tol) &
+                               ppm2_m <= (all_metabolites_list[j, 2] +
+                                            ppm2_tol))
+      which_metabolites_in_all <- which(metabolites_in_all)
 
-      if (metabolite_name != all_metabolites_list[j, 3] & length(WhichMetabolitesInAll) > 0) {
-        metabolitesAllUnicite <- rbind.data.frame(metabolitesAllUnicite, listeTotale_2D_unicite[j, ])
-        commonPpm <- data.frame(ppm1 = all_metabolites_list[j, 1], ppm2 = all_metabolites_list[j, 2])
-        commonPpmList <- rbind.data.frame(commonPpmList, commonPpm)
-        commonPpmList <- unique(commonPpmList)
-        metaboliteAdd <- data.frame(nom_metabolite = metabolite_name)
-        metaboliteAddList <- rbind.data.frame(metaboliteAddList, metaboliteAdd)
-        commonmetabolites_list <- rbind.data.frame(data.frame(nom_metabolite = all_metabolites_list[j, 3]), metaboliteAddList)
-        commonMetabolitesPpmList <- cbind.data.frame(commonPpm, commonmetabolites_list)
-        commonMetabolitesPpmAllList1 <- rbind.data.frame(commonMetabolitesPpmAllList1, commonMetabolitesPpmList)
-        commonMetabolitesPpmAllList1 <- unique.data.frame(commonMetabolitesPpmAllList1)
+      if (metabolite_name != all_metabolites_list[j, 3] &
+          length(which_metabolites_in_all) > 0) {
+        metabolites_all_unicite <- rbind.data.frame(metabolites_all_unicite,
+                                                    liste_totale_2d_unicite[j, ])
+        common_ppm <- data.frame(ppm1 = all_metabolites_list[j, 1],
+                                 ppm2 = all_metabolites_list[j, 2])
+        common_ppm_list <- rbind.data.frame(common_ppm_list, common_ppm)
+        common_ppm_list <- unique(common_ppm_list)
+        metabolite_add <- data.frame(nom_metabolite = metabolite_name)
+        metabolite_add_list <- rbind.data.frame(metabolite_add_list,
+                                                metabolite_add)
+        common_metabolites_list <- rbind.data.frame(data.frame(
+          nom_metabolite = all_metabolites_list[j, 3]), metabolite_add_list)
+        common_metabolites_ppm_list <- cbind.data.frame(common_ppm,
+                                                        common_metabolites_list)
+        common_met_ppm_all_list1 <- rbind.data.frame(
+          common_met_ppm_all_list1, common_metabolites_ppm_list)
+        common_met_ppm_all_list1 <- unique.data.frame(
+          common_met_ppm_all_list1)
       }
     }
-    commonMetabolitesPpmAllList <- rbind.data.frame(commonMetabolitesPpmAllList, commonMetabolitesPpmAllList1)
-    commonMetabolitesPpmAllList <- unique.data.frame(commonMetabolitesPpmAllList)
+    common_met_ppm_all_list <- rbind.data.frame(
+      common_met_ppm_all_list, common_met_ppm_all_list1)
+    common_met_ppm_all_list <- unique.data.frame(
+      common_met_ppm_all_list)
 
     #initialisation des data.frame
-    commonPpm <- data.frame()
-    metaboliteAdd <- data.frame()
-    metaboliteAddList <- data.frame()
-    metabolite_ref <- data.frame()
-    commonmetabolites_list <- data.frame()
-    commonMetabolitesPpmList <- data.frame()
-    commonMetabolitesPpmAllList1 <- data.frame()
+    common_ppm <- data.frame()
+    metabolite_add <- data.frame()
+    metabolite_add_list <- data.frame()
+#    metabolite_ref <- data.frame()
+    common_metabolites_list <- data.frame()
+    common_metabolites_ppm_list <- data.frame()
+    common_met_ppm_all_list1 <- data.frame()
   }
 
-  unicityAllList <- listeTotale_2D_unicite
-  if (nrow(listeTotale_2D_unicite) != 0 & nrow(metabolitesAllUnicite) != 0)
-    unicityAllList <- setdiff(listeTotale_2D_unicite, metabolitesAllUnicite)
+  unicity_all_list <- liste_totale_2d_unicite
+  if (nrow(liste_totale_2d_unicite) != 0 & nrow(metabolites_all_unicite) != 0)
+    unicity_all_list <- setdiff(liste_totale_2d_unicite,
+                                metabolites_all_unicite)
 
-  unicitynbCouplesRectif <- data.frame()
-  for (g in 1:nrow(unicityAllList)) {
-    metaboliteUnicity <- (unicityAllList$Metabolite == unicityAllList$Metabolite[g])
-    WhichMetaboliteUnicity <- which(metaboliteUnicity)
-    nb_occurence <- length(WhichMetaboliteUnicity)
-    unicitynbCouplesRectif <- rbind.data.frame(unicitynbCouplesRectif, nb_occurence)
+  unicity_nb_pairs_cor <- data.frame()
+  for (g in 1:nrow(unicity_all_list)) {
+    metabolite_unicity <- (unicity_all_list$Metabolite == unicity_all_list$Metabolite[g])
+    which_metabolite_unicity <- which(metabolite_unicity)
+    nb_occurence <- length(which_metabolite_unicity)
+    unicity_nb_pairs_cor <- rbind.data.frame(unicity_nb_pairs_cor, nb_occurence)
   }
-  names(unicitynbCouplesRectif) <- "NbCouplesAnnotes"
-  unicityAllList <- cbind.data.frame(unicityAllList, unicitynbCouplesRectif)
+  names(unicity_nb_pairs_cor) <- "AnnotatedPairs_count"
+  unicity_all_list <- data.frame(unicity_all_list, unicity_nb_pairs_cor)
 
-  unicityAllList <- cbind.data.frame(unicityAllList, score_unicite = unicityAllList$NbCouplesAnnotes/unicityAllList$theoricalLength)
-  unicityAllList <- unicityAllList[, -3]
-  unicityAllList <- unicityAllList[, -4]
+  unicity_all_list <- data.frame(unicity_all_list,
+                                       score_unicite =
+                                         unicity_all_list$NbCouplesAnnotes /
+                                         unicity_all_list$theoricalLength)
+  unicity_all_list <- unicity_all_list[, -3]
+  unicity_all_list <- unicity_all_list[, -4]
 
-  unicityAllList <- unicityAllList[unicityAllList$score_unicite > seuil_score, ]
+  unicity_all_list <- unicity_all_list[unicity_all_list$score_unicite > seuil_score, ]
 
   listeTotale_metabo <- data.frame()
-  if (nrow(commonPpmList) != 0) {
-    for (o in 1:length(commonPpmList[, 1])) {
-      tf6 <- (commonMetabolitesPpmAllList$ppm1 == commonPpmList[o, 1] & commonMetabolitesPpmAllList$ppm2 == commonPpmList[o, 2])
+  if (nrow(common_ppm_list) != 0) {
+    for (o in 1:length(common_ppm_list[, 1])) {
+      tf6 <- (common_met_ppm_all_list$ppm1 == common_ppm_list[o, 1] & common_met_ppm_all_list$ppm2 == common_ppm_list[o, 2])
       w6 <- which(tf6)
 
       for (s in 1:length(w6)) {
-        metaboliteAdd <- data.frame(nom_metabolite = commonMetabolitesPpmAllList[w6[s], 3])
-        commonmetabolites_list <- paste(commonmetabolites_list, metaboliteAdd[1, ], sep = " ")
+        metabolite_add <- data.frame(nom_metabolite = common_met_ppm_all_list[w6[s], 3])
+        common_metabolites_list <- paste(common_metabolites_list, metabolite_add[1, ], sep = " ")
       }
-      liste_metabo_ppm <- cbind.data.frame(ppm1 = commonPpmList[o, 1], ppm2 = commonPpmList[o, 2], commonmetabolites_list)
+      liste_metabo_ppm <- cbind.data.frame(ppm1 = common_ppm_list[o, 1], ppm2 = common_ppm_list[o, 2], common_metabolites_list)
       listeTotale_metabo <- rbind.data.frame(listeTotale_metabo, liste_metabo_ppm)
-      commonmetabolites_list <- data.frame()
+      common_metabolites_list <- data.frame()
     }
   }
 
@@ -217,7 +238,7 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
     d1.ppm <- all_metabolites_list$ppm1
     d2.ppm <- all_metabolites_list$ppm2
   }else{
-    listeTotale_2D_a_utiliser <- unicityAllList
+    listeTotale_2D_a_utiliser <- unicity_all_list
     d1.ppm <- listeTotale_2D_a_utiliser$ppm1
     d2.ppm <- listeTotale_2D_a_utiliser$ppm2
   }
@@ -245,7 +266,7 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
     list(liste_resultat = all_metabolites_list,
          listing_ppm_commun = listeTotale_metabo)
   }else {
-    list(liste_resultat_unicite = unicityAllList,
+    list(liste_resultat_unicite = unicity_all_list,
          listing_ppm_commun_affichage = listeTotale_metabo)
   }
 }
