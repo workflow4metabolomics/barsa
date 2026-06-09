@@ -190,15 +190,15 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
     nb_occurence <- length(which_metabolite_unicity)
     unicity_nb_pairs_cor <- rbind.data.frame(unicity_nb_pairs_cor, nb_occurence)
   }
-  names(unicity_nb_pairs_cor) <- "AnnotatedPairs_count"
+  names(unicity_nb_pairs_cor) <- "annotated_pairs_count"
   unicity_all_list <- data.frame(unicity_all_list, unicity_nb_pairs_cor)
 
   unicity_all_list <- data.frame(unicity_all_list,
                                        score_unicite =
-                                         unicity_all_list$NbCouplesAnnotes /
-                                         unicity_all_list$theoricalLength)
-  unicity_all_list <- unicity_all_list[, -3]
-  unicity_all_list <- unicity_all_list[, -4]
+                                         unicity_all_list[, 5] /
+                                         unicity_all_list[, 3])
+  # unicity_all_list <- unicity_all_list[, -3]
+  # unicity_all_list <- unicity_all_list[, -4]
 
   unicity_all_list <- unicity_all_list[unicity_all_list$score_unicite > seuil_score, ]
 

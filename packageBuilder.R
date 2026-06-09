@@ -48,6 +48,8 @@ usethis::use_version("patch") # numero versions code 0.0.1
   ## COSY
 load("data/bdd_reference_cosy.rda")
 # usethis::use_data(bdd_reference_cosy, internal = FALSE, overwrite = TRUE)
+  ## DUPLICATES !!!
+BdDReference_COSY <- BdDReference_COSY[-c(2, 28)]
 
   ## HMBC
 load("data/bdd_reference_hmbc.rda")
