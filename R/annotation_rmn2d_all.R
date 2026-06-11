@@ -1,103 +1,160 @@
-###########################################################################################################################################
-# ANNOTATION SPECTRE 2D MATRICE COMPLEXE BASEE SUR UNE (OU PLUSIEURS) SEQUENCE(s) RMN                                                     #
-# template : dataframe contenant la liste des couples de deplacements chimiques de la matrice complexe a annoter                          #
-# cosy : 1 si sequence a utiliser / 0 sinon                                                                                               #
-# hmbc : 1 si sequence a utiliser / 0 sinon                                                                                               #
-# hsqc : 1 si sequence a utiliser / 0 sinon                                                                                               #
-# jres : 1 si sequence a utiliser / 0 sinon                                                                                               #
-# tocsy : 1 si sequence a utiliser / 0 sinon                                                                                              #
-# tolPpm1 : tolerance autorisee autour de la valeur1 du couple de deplacements chimiques                                                  #
-# tolPpm2HJRes : tolerance autorisee autour de la valeur2 du couple de deplacements chimiques si H dans dimension 2                       #
-# tolPpm2C : tolerance autorisee autour de la valeur2 du couple de deplacements chimiques si C dans dimension 2                           #
-# seuil : valeur du score de presence en de?a de laquelle les metabolites annotes ne sont pas retenus                                     #
-# unicite : boolean pour ne retenir que les ...                                                                                           #
-###########################################################################################################################################
-## CALCUL MOYENNE SANS VALEUR(S) MANQUANTE(S)
+## Funtion to calculate mean value without missing values
 mean.rmNa <- function(x) {
   mean(x, na.rm = TRUE)
 }
 
-annotationRmn2DGlobale <- function(template, tolPpm1 = 0.01, tolPpm2HJRes = 0.002, tolPpm2C = 0.5, cosy = 1, hmbc = 1, hsqc = 1, jres = 1, tocsy = 1, seuil, unicite = "NO") {
-  ## Initialisation
+#' Annotation of complex 2D NMR sprectra from one or several 2D experiences
+#'
+#' @param cosy boolean indicating if COSY experience should be used to annotate
+#' @param file_cosy data frame with pairs of COSY experience for complex matrix
+#' if COSY is used for annotation
+#' @param hmbc boolean indicating if HMBC experience should be used to annotate
+#' @param file_hmbc data frame with pairs of HMBC experience for complex matrix
+#' if HMBC is used for annotation
+#' @param hsqc boolean indicating if HSQC experience should be used to annotate
+#' @param file_hsqc data frame with pairs of HSQC experience for complex matrix
+#' if HSQC is used for annotation
+#' @param jres boolean indicating if JRES experience should be used to annotate
+#' @param file_jres data frame with pairs of JRES experience for complex matrix
+#' if JRES is used for annotation
+#' @param tocsy boolean indicating if TOCSY experience should be used to annotate
+#' @param file_tocsy data frame with pairs of TOCSY experience for complex matrix
+#' if TOCSY is used for annotation
+#' @param tol_ppm1 tolerance allowed on x-axis for ppm matching
+#' @param tol_ppm2_jres tolerance allowed on y-axis for ppm matching for JRES
+#' experience
+#' @param tol_ppm2_c tolerance allowed on y-axis for ppm matching for 13C
+#' experience
+#' @param seuil threshold on presence score. Deletion of metabolites with
+#' presence score lower then this threshold
+#' @param unicite boolean indicating if duplicates pairs shold be remove
+#'
+#' @returns
+#' @export
+#'
+#' @examples
+annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
+                                 hmbc = 0, matrice_hmbc = NULL,
+                                 hsqc = 0, matrice_hsqc = NULL,
+                                 jres = 0, matrice_jres = NULL,
+                                 tocsy = 0, matrice_tocsy = NULL,
+                                 tol_ppm1 = 0.01,
+                                 tol_ppm2_jres = 0.002,
+                                 tol_ppm2_c = 0.5,
+                                 seuil = 0,
+                                 unicite = "NO") {
+  ## Initialization
   options(max.print = 999999999)
-  annotationCOSY <- data.frame()
-  annotationHMBC <- data.frame()
-  annotationHSQC <- data.frame()
-  annotationJRES <- data.frame()
-  annotationTOCSY <- data.frame()
+  annotation_cosy <- data.frame()
+  annotation_hmbc <- data.frame()
+  annotation_hsqc <- data.frame()
+  annotation_jres <- data.frame()
+  annotation_tocsy <- data.frame()
 
-  dataCOSY <- "NA"
-  dataHMBC <- "NA"
-  dataHSQC <- "NA"
-  dataJRES <- "NA"
-  dataTOCSY <- "NA"
+  data_cosy <- "NA"
+  data_hmbc <- "NA"
+  data_hsqc <- "NA"
+  data_jres <- "NA"
+  data_tocsy <- "NA"
 
-  ## Application seuil seulement si annotation avec 1 seule sequence
-  seuilPls2D <- seuil
+  ## Threshold is only applied if several experiences used for annotation
+  seuil_sevral_2d <- seuil
 
+  ## Annotation of complex matrix based on requested experience(s)
   if (cosy == 1) {
-    matrice.cosy <- read.xlsx(template, sheet = "COSY", startRow = 2, colNames = TRUE, rowNames = FALSE, cols = 1:3, na.strings = "NA")
-    matrice.cosy <- matrice.cosy[matrice.cosy[, 1] != "x", ]
-    annotationCOSY <- annotation_rmn_2d(matrice.cosy, BdDReference_COSY, "COSY", ppm1_tol = tolPpm1, ppm2Tol = tolPpm1, seuil = seuilPls2D, unicite = unicite)
-    dataCOSY <- data.frame(Metabolite = str_to_lower(annotationCOSY$liste_resultat$Metabolite), score.COSY = annotationCOSY$liste_resultat$score)
-    dataCOSY <- unique.data.frame(dataCOSY)
+    annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
+                                         bdd_standards = BdDReference_COSY,
+                                         nom_sequence = "COSY",
+                                         ppm1_tol = tol_ppm1,
+                                         ppm2_tol = tol_ppm1,
+                                         seuil = seuil_sevral_2d,
+                                         unicite = unicite)
+    data_cosy <- data.frame(Metabolite = str_to_lower(
+      annotation_cosy$liste_resultat$Metabolite),
+      score.COSY = annotation_cosy$liste_resultat$score)
+    data_cosy <- unique.data.frame(data_cosy)
   }
 
   if (hmbc == 1) {
-    matrice.hmbc <- read.xlsx(template, sheet = "HMBC", startRow = 2, colNames = TRUE, rowNames = FALSE, cols = 1:3, na.strings = "NA")
-    matrice.hmbc <- matrice.hmbc[matrice.hmbc[, 1] != "x", ]
-    annotationHMBC <- annotation_rmn_2d(matrice.hmbc, BdDReference_HMBC, "HMBC", ppm1_tol = tolPpm1, ppm2Tol = tolPpm2C, seuil = seuilPls2D, unicite = unicite)
-    dataHMBC <- data.frame(Metabolite = str_to_lower(annotationHMBC$liste_resultat$Metabolite), score.HMBC = annotationHMBC$liste_resultat$score)
-    dataHMBC <- unique.data.frame(dataHMBC)
+    annotation_hmbc <- annotation_rmn_2d(matrice_complexe = matrice_hmbc,
+                                         bdd_standards = BdDReference_HMBC,
+                                         nom_sequence = "HMBC",
+                                         ppm1_tol = tol_ppm1,
+                                         ppm2_tol = tol_ppm2_c,
+                                         seuil = seuil_sevral_2d,
+                                         unicite = unicite)
+    data_hmbc <- data.frame(Metabolite = str_to_lower(annotation_hmbc$liste_resultat$Metabolite), score.HMBC = annotation_hmbc$liste_resultat$score)
+    data_hmbc <- unique.data.frame(data_hmbc)
   }
 
   if (hsqc == 1) {
-    matrice.hsqc <- read.xlsx(template, sheet = "HSQC", startRow = 2, colNames = TRUE, rowNames = FALSE, cols = 1:3, na.strings = "NA")
-    matrice.hsqc <- matrice.hsqc[matrice.hsqc[, 1] != "x", ]
-    annotationHSQC <- annotation_rmn_2d(matrice.hsqc, BdDReference_HSQC, "HSQC", ppm1_tol = tolPpm1, ppm2Tol = tolPpm2C, seuil = seuilPls2D, unicite = unicite)
-    dataHSQC <- data.frame(Metabolite = str_to_lower(annotationHSQC$liste_resultat$Metabolite), score.HSQC = annotationHSQC$liste_resultat$score)
-    dataHSQC <- unique.data.frame(dataHSQC)
+    annotation_hsqc <- annotation_rmn_2d(matrice_complexe = matrice_hsqc,
+                                         bdd_standards = BdDReference_HSQC,
+                                         nom_sequence = "HSQC",
+                                         ppm1_tol = tol_ppm1,
+                                         ppm2_tol = tol_ppm2_c,
+                                         seuil = seuil_sevral_2d,
+                                         unicite = unicite)
+    data_hsqc <- data.frame(Metabolite =
+                              str_to_lower(
+                                annotation_hsqc$liste_resultat$Metabolite),
+                            score.HSQC = annotation_hsqc$liste_resultat$score)
+    data_hsqc <- unique.data.frame(data_hsqc)
   }
 
   if (jres == 1) {
-    matrice.jres <- read.xlsx(template, sheet = "JRES", startRow = 2, colNames = TRUE, rowNames = FALSE, cols = 1:3, na.strings = "NA")
-    matrice.jres <- matrice.jres[matrice.jres[, 1] != "x", ]
-    annotationJRES <- annotation_rmn_2d(matrice.jres, BdDReference_JRES, "JRES", ppm1_tol = tolPpm1, ppm2Tol = tolPpm2HJRes, seuil = seuilPls2D, unicite = unicite)
-    dataJRES <- data.frame(Metabolite = str_to_lower(annotationJRES$liste_resultat$Metabolite), score.JRES = annotationJRES$liste_resultat$score)
-    dataJRES <- unique.data.frame(dataJRES)
+    annotation_jres <- annotation_rmn_2d(matrice_complexe = matrice_jres,
+                                         bdd_standards = BdDReference_JRES,
+                                         nom_sequence = "JRES",
+                                         ppm1_tol = tol_ppm1,
+                                         ppm2_tol = tol_ppm2_jres,
+                                         seuil = seuil_sevral_2d,
+                                         unicite = unicite)
+    data_jres <- data.frame(Metabolite =
+                              str_to_lower(
+                                annotation_jres$liste_resultat$Metabolite),
+                            score.JRES = annotation_jres$liste_resultat$score)
+    data_jres <- unique.data.frame(data_jres)
   }
 
   if (tocsy == 1) {
-    matrice.tocsy <- read.xlsx(template, sheet = "TOCSY", startRow = 2, colNames = TRUE, rowNames = FALSE, cols = 1:3, na.strings = "NA")
-    matrice.tocsy <- matrice.tocsy[matrice.tocsy[, 1] != "x", ]
-    annotationTOCSY <- annotation_rmn_2d(matrice.tocsy, BdDReference_TOCSY, "TOCSY", ppm1_tol = tolPpm1, ppm2Tol = tolPpm1, seuil = seuilPls2D, unicite = unicite)
-    dataTOCSY <- data.frame(Metabolite = str_to_lower(annotationTOCSY$liste_resultat$Metabolite), score.TOCSY = annotationTOCSY$liste_resultat$score)
-    dataTOCSY <- unique.data.frame(dataTOCSY)
+    annotation_tocsy <- annotation_rmn_2d(matrice_complexe = matrice_tocsy,
+                                          bdd_standards = BdDReference_TOCSY,
+                                          nom_sequence = "TOCSY",
+                                          ppm1_tol = tol_ppm1,
+                                          ppm2_tol = tol_ppm1,
+                                          seuil = seuil_sevral_2d,
+                                          unicite = unicite)
+    data_tocsy <- data.frame(Metabolite =
+                               str_to_lower(
+                                 annotation_tocsy$liste_resultat$Metabolite),
+                             score.TOCSY = annotation_tocsy$liste_resultat$score)
+    data_tocsy <- unique.data.frame(data_tocsy)
   }
 
-  sequencesCombinationAverageScoreSeuil <- data.frame()
-  sequencesCombinationAverageScoreSeuilFiltre <- data.frame()
+  exp_combination_average_score_seuil <- data.frame()
+  exp_combination_average_score_seuil_filtre <- data.frame()
 
-  ## CONCATENATION RESULTATS DIFFERENTES SEQUENCES
-  data2D <- list(dataCOSY, dataHMBC, dataHSQC, dataJRES, dataTOCSY)
-  whichSequenceNaN <- which((data2D !=  "NA"))
-  data2D <- data2D[whichSequenceNaN]
-  sequencesCombination <- data.frame(data2D[1])
-  sequencesCombinationAverageScore <- sequencesCombination
+  ## CONCATENATION OF ANNOTATIONS WITH ALL EXPERIENCES
+  data_2d <- list(data_cosy, data_hmbc, data_hsqc, data_jres, data_tocsy)
+  which_sequence_na <- which((data_2d !=  "NA"))
+  data_2d <- data_2d[which_sequence_na]
+  exp_combination <- data.frame(data_2d[1])
+  exp_combination_average_score <- exp_combination
 
     ## Si une seule sequence et seuil sur score  =  filtre applique dans la fonction annotationRmn2D
-  if (length(data2D) >=  2) {
+  if (length(data_2d) >=  2) {
     ## CONCATENATION SCORE PAR SEQUENCE
-    for (l in 2:length(data2D))
-        sequencesCombination <- merge.data.frame(sequencesCombination, data2D[l], by = "Metabolite", all.x = TRUE, all.y = TRUE)
+    for (l in 2:length(data_2d))
+        exp_combination <- merge.data.frame(exp_combination, data_2d[l], by = "Metabolite", all.x = TRUE, all.y = TRUE)
 
     ## SCORE MOYEN (sans prise en compte valeurs manquantes)
-    meanScore <- apply(sequencesCombination[, -1], 1, FUN = mean.rmNa)
-    sequencesCombinationAverageScore <- cbind.data.frame(sequencesCombination, averageScore = meanScore)
+    meanScore <- apply(exp_combination[, -1], 1, FUN = mean.rmNa)
+    exp_combination_average_score <- cbind.data.frame(exp_combination, averageScore = meanScore)
         ## SUPPRESSION METABOLITE AVEC SCORE MOYEN < SEUIL
-    sequencesCombinationAverageScoreSeuilFiltre <- sequencesCombinationAverageScore[sequencesCombinationAverageScore$averageScore > seuil, ]
+    exp_combination_average_score_seuil_filtre <- exp_combination_average_score[exp_combination_average_score$averageScore > seuil, ]
   }
 
-  return(list(COSY = annotationCOSY, HMBC = annotationHMBC, HSQC = annotationHSQC, JRES = annotationJRES, TOCSY = annotationTOCSY,
-              combination = sequencesCombinationAverageScoreSeuilFiltre))
+  return(list(COSY = annotation_cosy, HMBC = annotation_hmbc, HSQC = annotation_hsqc, JRES = annotation_jres, TOCSY = annotation_tocsy,
+              combination = exp_combination_average_score_seuil_filtre))
 }

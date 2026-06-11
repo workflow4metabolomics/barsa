@@ -16,6 +16,12 @@ usethis::use_package("stringr")
 usethis::use_package("tidyr")
 usethis::use_package("testthat")
 
+# Functions
+source("R/annotation_rmn2d_one.R")
+source("R/annotation_rmn2d_all.R")
+source("R/viridis.R")
+
+
 # Data
   ## COSY
 matrice_cosy <- read.table("data/urine_synthese_cosy.csv", sep = ";", dec = '.',
@@ -54,23 +60,45 @@ BdDReference_COSY <- BdDReference_COSY[-c(2, 28)]
   ## HMBC
 load("data/bdd_reference_hmbc.rda")
 # usethis::use_data(bdd_reference_hmbc, internal = FALSE, overwrite = TRUE)
+BdDReference_HMBC <- BdDReference_HMBC[-c(20)]
 
   ## HSQC
 load("data/bdd_reference_hsqc.rda")
 # usethis::use_data(bdd_reference_hsqc, internal = FALSE, overwrite = TRUE)
+BdDReference_HSQC <- BdDReference_HSQC[-c(22, 15)]
 
   ## JRES
 load("data/bdd_reference_jres.rda")
 # usethis::use_data(bdd_reference_jres, internal = FALSE, overwrite = TRUE)
+BdDReference_JRES <- BdDReference_JRES[-c(37:41)]
 
   ## TOCSY
 load("data/bdd_reference_tocsy.rda")
 # usethis::use_data(bdd_reference_tocsy, internal = FALSE, overwrite = TRUE)
+BdDReference_TOCSY <- BdDReference_TOCSY[-c(38)]
 
 # usethis::use_cecill() n'existe pas
 
-annotationCOSY <- annotation_rmn_2d(matrice_cosy, BdDReference_COSY,
-                                    "COSY")
+annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
+                                     bdd_standards = BdDReference_COSY,
+                                     nom_sequence = "COSY",
+                                     ppm1_tol = 0.01,
+                                     ppm2_tol = 0.01,
+                                     seuil = 0,
+                                     unicite = "NO")
+
+annotation_all <- annotation_rmn2d_all(cosy = 1, matrice_cosy = matrice_cosy,
+                                       hmbc = 1, matrice_hmbc = matrice_hmbc,
+                                       hsqc = 1, matrice_hsqc = matrice_hsqc,
+                                       jres = 1, matrice_jres = matrice_jres,
+                                       tocsy = 1, matrice_tocsy = matrice_tocsy,
+                                       tol_ppm1 = 0.01,
+                                       tol_ppm2_jres = 0.002,
+                                       tol_ppm2_c = 0.5,
+                                       seuil = 0,
+                                       unicite = "NO")
+
+
 
 matrice_complexe = matrice_cosy
 bdd_standards = BdDReference_COSY

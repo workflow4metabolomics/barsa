@@ -19,9 +19,6 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
                               ppm1_tol = 0.01, ppm2_tol = 0.01,
                               seuil = 0, unicite = "NO") {
 
-  ## Number of pairs ppm to annotate
-  peak_list_length <- length(matrice_complexe[, 1])
-
   ## Number of reference compounds included in the DB
   nb_metabolites_bdd <- length(bdd_standards)
   matrix_annotation <- data.frame()
@@ -38,7 +35,6 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
     metabolite_name <- names(bdd_standards[i])
 
     ## Initialisation
-#    k <- 0
     presence_score <- 0
     annotated_ppm_ref <- data.frame()
     annotated_ppm_list <- data.frame()
@@ -47,7 +43,7 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
     metabolites_list <- data.frame()
 
     ## Loop over pairs of ppm for the matrix to annotate
-    for (p in 1:peak_list_length) {
+    for (p in 1:length(matrice_complexe[, 1])) {
       ppm_annotation_f1 <- as.numeric(matrice_complexe[p, 3])
       ppm_annotation_f2 <- as.numeric(matrice_complexe[p, 2])
       e <- simpleMessage("end of file")
@@ -80,7 +76,7 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
           }
         }
       }, error = function(e) {
-	  cat("End of file \n")
+      cat("End of file \n")
 	  })
     }
 
@@ -90,7 +86,6 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
       annotated_peak_length <- nrow(annotated_ppm_ref)
 
       ## Duplicates: pairs assigned to several metabolites
-#      annotated_duplicates <- duplicated(annotated_ppm_ref)
       if (sum(duplicated(annotated_ppm_ref)) > 0) {
         annotated_peak_length <- nrow(annotated_ppm_ref) -
           sum(duplicated(annotated_ppm_ref))
@@ -123,8 +118,8 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
   all_metabolites_list <- all_metabolites_list[,  - 3]
   metabolites_all_unicite <- data.frame()
 
-  ## Loop over all annotated pairs
-  for (j in 1:length(all_metabolites_list$ppm1)) {
+  ## Loop over all annotated pairs to search duplicates
+  for (j in seq_along(all_metabolites_list$ppm1)) {
     ## Loop over reference compouns in the DB
     for (i in 1:nb_metabolites_bdd) {
       ppm_metabolite_bdd <- bdd_standards[[i]]
@@ -155,7 +150,9 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
         metabolite_add_list <- rbind.data.frame(metabolite_add_list,
                                                 metabolite_add)
         common_metabolites_list <- rbind.data.frame(data.frame(
-          nom_metabolite = all_metabolites_list[j, 3]), metabolite_add_list)
+                                                               nom_metabolite =
+                                                                 all_metabolites_list[j, 3]),
+                                                    metabolite_add_list)
         common_metabolites_ppm_list <- cbind.data.frame(common_ppm,
                                                         common_metabolites_list)
         common_met_ppm_all_list1 <- rbind.data.frame(
@@ -166,16 +163,13 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
     }
     common_met_ppm_all_list <- rbind.data.frame(
       common_met_ppm_all_list, common_met_ppm_all_list1)
-    print(common_met_ppm_all_list)
     common_met_ppm_all_list <- unique.data.frame(
       common_met_ppm_all_list)
-    print(common_met_ppm_all_list)
 
     #initialisation des data.frame
     common_ppm <- data.frame()
     metabolite_add <- data.frame()
     metabolite_add_list <- data.frame()
-#    metabolite_ref <- data.frame()
     common_metabolites_list <- data.frame()
     common_metabolites_ppm_list <- data.frame()
     common_met_ppm_all_list1 <- data.frame()
@@ -183,8 +177,6 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
 
   unicity_all_list <- liste_totale_2d_unicite
   if (nrow(liste_totale_2d_unicite) != 0 & nrow(metabolites_all_unicite) != 0)
-#    unicity_all_list <- setdiff(liste_totale_2d_unicite,
-#                                metabolites_all_unicite)
     unicity_all_list <- unicity_all_list[!(liste_totale_2d_unicite[, 1] %in%
                                              metabolites_all_unicite[, 1] &
                                            liste_totale_2d_unicite[, 2] %in%
@@ -205,20 +197,18 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
                                        score_unicite =
                                          unicity_all_list[, 5] /
                                          unicity_all_list[, 3])
-  unicity_all_list <- unicity_all_list[, -3]
-  unicity_all_list <- unicity_all_list[, -4]
 
   unicity_all_list <- unicity_all_list[unicity_all_list$score_unicite >
                                          seuil_score, ]
 
   liste_totale_metabo <- data.frame()
   if (nrow(common_ppm_list) != 0) {
-    for (o in 1:length(common_ppm_list[, 1])) {
+    for (o in seq_along(common_ppm_list[, 1])) {
       tf6 <- (common_met_ppm_all_list$ppm1 == common_ppm_list[o, 1] &
                 common_met_ppm_all_list$ppm2 == common_ppm_list[o, 2])
       w6 <- which(tf6)
 
-      for (s in 1:length(w6)) {
+      for (s in seq_along(w6)) {
         metabolite_add <- data.frame(nom_metabolite =
                                        common_met_ppm_all_list[w6[s], 3])
         common_metabolites_list <- paste(common_metabolites_list,
@@ -238,7 +228,7 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
     atome <- "13C"
     indice_positif <- 1
     indice_negatif <- -10
-  }else{
+  }else {
     atome <- "1H"
     indice_positif <- 0.5
     indice_negatif <- -0.5
