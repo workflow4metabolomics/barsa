@@ -1,6 +1,6 @@
 ## Funtion to calculate mean value without missing values
-mean.rmNa <- function(x) {
-  mean(x, na.rm = TRUE)
+mean_rm_na <- function(x) {
+  round(mean(x, na.rm = TRUE), 4)
 }
 
 #' Annotation of complex 2D NMR sprectra from one or several 2D experiences
@@ -17,15 +17,17 @@ mean.rmNa <- function(x) {
 #' @param jres boolean indicating if JRES experience should be used to annotate
 #' @param file_jres data frame with pairs of JRES experience for complex matrix
 #' if JRES is used for annotation
-#' @param tocsy boolean indicating if TOCSY experience should be used to annotate
-#' @param file_tocsy data frame with pairs of TOCSY experience for complex matrix
+#' @param tocsy boolean indicating if TOCSY experience should be used to
+#' annotate
+#' @param file_tocsy data frame with pairs of TOCSY experience for complex
+#' matrix
 #' if TOCSY is used for annotation
 #' @param tol_ppm1 tolerance allowed on x-axis for ppm matching
 #' @param tol_ppm2_jres tolerance allowed on y-axis for ppm matching for JRES
 #' experience
 #' @param tol_ppm2_c tolerance allowed on y-axis for ppm matching for 13C
 #' experience
-#' @param seuil threshold on presence score. Deletion of metabolites with
+#' @param seuil threshold on presence score_ Deletion of metabolites with
 #' presence score lower then this threshold
 #' @param unicite boolean indicating if duplicates pairs shold be remove
 #'
@@ -69,9 +71,9 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          ppm2_tol = tol_ppm1,
                                          seuil = seuil_sevral_2d,
                                          unicite = unicite)
-    data_cosy <- data.frame(Metabolite = str_to_lower(
-      annotation_cosy$liste_resultat$Metabolite),
-      score.COSY = annotation_cosy$liste_resultat$score)
+    data_cosy <- data.frame(Metabolite = str_to_lower(annotation_cosy$
+                                                        results$Metabolite),
+                            score_COSY = annotation_cosy$results$score)
     data_cosy <- unique.data.frame(data_cosy)
   }
 
@@ -83,7 +85,9 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          ppm2_tol = tol_ppm2_c,
                                          seuil = seuil_sevral_2d,
                                          unicite = unicite)
-    data_hmbc <- data.frame(Metabolite = str_to_lower(annotation_hmbc$liste_resultat$Metabolite), score.HMBC = annotation_hmbc$liste_resultat$score)
+    data_hmbc <- data.frame(Metabolite = str_to_lower(annotation_hmbc$results$
+                                                        Metabolite),
+                            score_HMBC = annotation_hmbc$results$score)
     data_hmbc <- unique.data.frame(data_hmbc)
   }
 
@@ -97,8 +101,8 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          unicite = unicite)
     data_hsqc <- data.frame(Metabolite =
                               str_to_lower(
-                                annotation_hsqc$liste_resultat$Metabolite),
-                            score.HSQC = annotation_hsqc$liste_resultat$score)
+                                           annotation_hsqc$results$Metabolite),
+                            score_HSQC = annotation_hsqc$results$score)
     data_hsqc <- unique.data.frame(data_hsqc)
   }
 
@@ -112,8 +116,8 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          unicite = unicite)
     data_jres <- data.frame(Metabolite =
                               str_to_lower(
-                                annotation_jres$liste_resultat$Metabolite),
-                            score.JRES = annotation_jres$liste_resultat$score)
+                                           annotation_jres$results$Metabolite),
+                            score_JRES = annotation_jres$results$score)
     data_jres <- unique.data.frame(data_jres)
   }
 
@@ -127,34 +131,43 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                           unicite = unicite)
     data_tocsy <- data.frame(Metabolite =
                                str_to_lower(
-                                 annotation_tocsy$liste_resultat$Metabolite),
-                             score.TOCSY = annotation_tocsy$liste_resultat$score)
+                                            annotation_tocsy$results$Metabolite),
+                             score_TOCSY = annotation_tocsy$results$score)
     data_tocsy <- unique.data.frame(data_tocsy)
   }
 
-  exp_combination_average_score_seuil <- data.frame()
-  exp_combination_average_score_seuil_filtre <- data.frame()
-
   ## CONCATENATION OF ANNOTATIONS WITH ALL EXPERIENCES
+  exp_combi_avg_score_seuil <- data.frame()
+
   data_2d <- list(data_cosy, data_hmbc, data_hsqc, data_jres, data_tocsy)
   which_sequence_na <- which((data_2d !=  "NA"))
   data_2d <- data_2d[which_sequence_na]
   exp_combination <- data.frame(data_2d[1])
-  exp_combination_average_score <- exp_combination
+  exp_combi_avg_score <- exp_combination
 
-    ## Si une seule sequence et seuil sur score  =  filtre applique dans la fonction annotationRmn2D
+  ## ONLY ONE REQUESTED EXPERIENCE
   if (length(data_2d) >=  2) {
     ## CONCATENATION SCORE PAR SEQUENCE
     for (l in 2:length(data_2d))
-        exp_combination <- merge.data.frame(exp_combination, data_2d[l], by = "Metabolite", all.x = TRUE, all.y = TRUE)
+      exp_combination <- merge.data.frame(exp_combination, data_2d[l],
+                                          by = "Metabolite",
+                                          all.x = TRUE,
+                                          all.y = TRUE)
 
     ## SCORE MOYEN (sans prise en compte valeurs manquantes)
-    meanScore <- apply(exp_combination[, -1], 1, FUN = mean.rmNa)
-    exp_combination_average_score <- cbind.data.frame(exp_combination, averageScore = meanScore)
-        ## SUPPRESSION METABOLITE AVEC SCORE MOYEN < SEUIL
-    exp_combination_average_score_seuil_filtre <- exp_combination_average_score[exp_combination_average_score$averageScore > seuil, ]
+    avg_score <- apply(exp_combination[, -1], 1, FUN = mean_rm_na)
+    exp_combi_avg_score <- cbind.data.frame(exp_combination,
+                                            averageScore = avg_score)
+    ## SUPPRESSION METABOLITE AVEC SCORE MOYEN < SEUIL
+    exp_combi_avg_score_seuil <- exp_combi_avg_score[
+                                                     exp_combi_avg_score$
+                                                       averageScore > seuil, ]
   }
 
-  return(list(COSY = annotation_cosy, HMBC = annotation_hmbc, HSQC = annotation_hsqc, JRES = annotation_jres, TOCSY = annotation_tocsy,
-              combination = exp_combination_average_score_seuil_filtre))
+  list(COSY = annotation_cosy,
+       HMBC = annotation_hmbc,
+       HSQC = annotation_hsqc,
+       JRES = annotation_jres,
+       TOCSY = annotation_tocsy,
+       combination = exp_combi_avg_score_seuil)
 }

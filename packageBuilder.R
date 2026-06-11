@@ -100,14 +100,6 @@ annotation_all <- annotation_rmn2d_all(cosy = 1, matrice_cosy = matrice_cosy,
 
 
 
-matrice_complexe = matrice_cosy
-bdd_standards = BdDReference_COSY
-nom_sequence = "COSY"
-ppm1_tol = 0.01
-ppm2_tol = 0.01
-seuil = 0
-unicite = "NO"
-
 # TESTS
 usethis::use_test("fonction_name")
 

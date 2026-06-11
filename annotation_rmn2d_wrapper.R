@@ -57,7 +57,7 @@ parse_args <- function() {
 }
 
 if (!runExampleL)
-  arg_ls <- parseCommandArgs(evaluate = FALSE)
+  arg_ls <- parse_args()
 logFile <- arg_ls[["logOut"]]
 sink(logFile)
 
