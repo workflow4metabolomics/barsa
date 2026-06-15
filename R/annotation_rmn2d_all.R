@@ -43,7 +43,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                  tol_ppm1 = 0.01,
                                  tol_ppm2_jres = 0.002,
                                  tol_ppm2_c = 0.5,
-                                 seuil = 0,
+                                 seuil_score = 0,
                                  unicite = "NO") {
   ## Initialization
   options(max.print = 999999999)
@@ -69,7 +69,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          nom_sequence = "COSY",
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm1,
-                                         seuil = seuil_sevral_2d,
+                                         seuil_score = seuil_sevral_2d,
                                          unicite = unicite)
     data_cosy <- data.frame(Metabolite = str_to_lower(annotation_cosy$
                                                         results$Metabolite),
@@ -83,7 +83,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          nom_sequence = "HMBC",
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm2_c,
-                                         seuil = seuil_sevral_2d,
+                                         seuil_score = seuil_sevral_2d,
                                          unicite = unicite)
     data_hmbc <- data.frame(Metabolite = str_to_lower(annotation_hmbc$results$
                                                         Metabolite),
@@ -97,7 +97,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          nom_sequence = "HSQC",
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm2_c,
-                                         seuil = seuil_sevral_2d,
+                                         seuil_score = seuil_sevral_2d,
                                          unicite = unicite)
     data_hsqc <- data.frame(Metabolite =
                               str_to_lower(
@@ -112,7 +112,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          nom_sequence = "JRES",
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm2_jres,
-                                         seuil = seuil_sevral_2d,
+                                         seuil_score = seuil_sevral_2d,
                                          unicite = unicite)
     data_jres <- data.frame(Metabolite =
                               str_to_lower(
@@ -127,7 +127,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                           nom_sequence = "TOCSY",
                                           ppm1_tol = tol_ppm1,
                                           ppm2_tol = tol_ppm1,
-                                          seuil = seuil_sevral_2d,
+                                          seuil_score = seuil_sevral_2d,
                                           unicite = unicite)
     data_tocsy <- data.frame(Metabolite =
                                str_to_lower(

@@ -1,7 +1,7 @@
 getwd()# emplacement
 library (devtools)
 
-create_package('.') # creation package avec repertoires necessaires
+# create_package('.') # creation package avec repertoires necessaires
 
 usethis::use_git() # creation .git pas creation automatique
 
@@ -17,6 +17,7 @@ usethis::use_package("tidyr")
 usethis::use_package("testthat")
 
 # Functions
+source("R/annotation.R")
 source("R/annotation_rmn2d_one.R")
 source("R/annotation_rmn2d_all.R")
 source("R/viridis.R")
@@ -48,7 +49,7 @@ matrice_tocsy <- read.table("data/urine_synthese_tocsy.csv", sep = ";", dec = '.
                            header = TRUE)
 usethis::use_data(matrice_tocsy, internal = FALSE, overwrite = TRUE)
 
-usethis::use_version("patch") # numero versions code 0.0.1
+# usethis::use_version("patch") # numero versions code 0.0.1
 
 ## REFERENCE DATABASES
   ## COSY
@@ -78,13 +79,27 @@ load("data/bdd_reference_tocsy.rda")
 BdDReference_TOCSY <- BdDReference_TOCSY[-c(38)]
 
 # usethis::use_cecill() n'existe pas
+cosy = 1
+hmbc = 1
+hsqc = 1
+jres = 1
+tocsy = 1
+matrice_complexe = matrice_cosy
+bdd_standards = BdDReference_COSY
+nom_sequence = "COSY"
+ppm1_tol = 0.01
+ppm2_tol = 0.01
+tol_ppm2_jres = 0.002
+tol_ppm2_c = 0.5
+seuil = 0
+unicite = "NO"
 
 annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
                                      bdd_standards = BdDReference_COSY,
                                      nom_sequence = "COSY",
                                      ppm1_tol = 0.01,
                                      ppm2_tol = 0.01,
-                                     seuil = 0,
+                                     seuil_score = 0.5,
                                      unicite = "NO")
 
 annotation_all <- annotation_rmn2d_all(cosy = 1, matrice_cosy = matrice_cosy,
@@ -95,7 +110,7 @@ annotation_all <- annotation_rmn2d_all(cosy = 1, matrice_cosy = matrice_cosy,
                                        tol_ppm1 = 0.01,
                                        tol_ppm2_jres = 0.002,
                                        tol_ppm2_c = 0.5,
-                                       seuil = 0,
+                                       seuil_score = 0,
                                        unicite = "NO")
 
 
