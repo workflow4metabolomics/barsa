@@ -79,5 +79,5 @@ duplicates <- function(assigned_peak_pairs, bdd_standards,
   }
 
   ## Ouputs
-  list(common_met_ppm_all_list, metabolites_all_unicite)
+  list(common_met_ppm_all_list, metabolites_all_unicite, common_ppm_list)
 }

@@ -109,7 +109,7 @@ annotation_all <- annotation_rmn2d_all(cosy = 1, matrice_cosy = matrice_cosy,
                                        tocsy = 1, matrice_tocsy = matrice_tocsy,
                                        tol_ppm1 = 0.01,
                                        tol_ppm2_jres = 0.002,
-                                       tol_ppm2_c = 0.5,
+                                       tol_ppm2_c = 0,
                                        seuil_score = 0,
                                        unicite = "NO")
 

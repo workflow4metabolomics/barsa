@@ -20,6 +20,12 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
                               ppm1_tol = 0.01, ppm2_tol = 0.01,
                               seuil_score = 0, unicite = "NO") {
 
+  print(dim(matrice_complexe))
+  print(length(bdd_standards))
+  print(nom_sequence)
+  print(seuil_score)
+  print(unicite)
+
   ## ANNOTATION OF LIST OF PEAK PAIRS FROM DB
   assigned_peak_pairs <- annotation(matrice_complexe,
                                     bdd_standards,
@@ -33,6 +39,7 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
                                  ppm1_tol = 0.01, ppm2_tol = 0.01)
   common_met_ppm_all_list <- duplicates_pairs[[1]]
   metabolites_all_unicite <- duplicates_pairs[[2]]
+  common_ppm_list <- duplicates_pairs[[3]]
 
   liste_totale_2d_unicite <- assigned_peak_pairs[, 1:4]
   unicity_all <- liste_totale_2d_unicite
@@ -58,11 +65,13 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
   ## Data creation with pairs and compound's's names assigned to several
   ## compounds
   common_pairs_metabolites <- data.frame()
+  common_metabolites <- data.frame()
   if (nrow(common_ppm_list) != 0) {
     for (o in seq_along(common_ppm_list[, 1])) {
       tf6 <- (common_met_ppm_all_list$ppm1 == common_ppm_list[o, 1] &
                 common_met_ppm_all_list$ppm2 == common_ppm_list[o, 2])
       w6 <- which(tf6)
+      w6
 
       for (s in seq_along(w6)) {
         metabolite_add <- data.frame(nom_metabolite =
@@ -90,7 +99,7 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
 
 
   # Graphical_display
-  graph_annotations <- annotation_graph(raw_data = annotations,
+  graph_annotations <- annotation_graph(raw_data = assigned_peak_pairs,
                                         annotated_data = data_to_use,
                                         nom_sequence)
 
@@ -99,5 +108,6 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
   # Pairs of x- and y-axis pmm / metabolite / score
   # Data frame with pairs of ppms assigned to several metabolites
   list(assigned_peak = data_to_use,
-       common_assigned_peak = common_pairs_metabolites)
+       common_assigned_peak = common_pairs_metabolites,
+       graph_annotations = graph_annotations)
 }
