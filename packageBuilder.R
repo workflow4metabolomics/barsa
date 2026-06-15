@@ -1,5 +1,7 @@
 getwd()# emplacement
 library (devtools)
+library(ggplot2)
+library(stringr)
 
 # create_package('.') # creation package avec repertoires necessaires
 
@@ -80,36 +82,42 @@ BdDReference_TOCSY <- BdDReference_TOCSY[-c(38)]
 
 # usethis::use_cecill() n'existe pas
 cosy = 1
-hmbc = 1
-hsqc = 1
-jres = 1
-tocsy = 1
+matrice_cosy = matrice_cosy
 matrice_complexe = matrice_cosy
+hmbc = 1
+matrice_hmbc <- matrice_hmbc
+hsqc = 1
+matrice_hsqc <- matrice_hsqc
+jres = 1
+matrice_jres <- matrice_jres
+tocsy = 1
+matrice_tocsy = matrice_tocsy
+
 bdd_standards = BdDReference_COSY
 nom_sequence = "COSY"
 ppm1_tol = 0.01
 ppm2_tol = 0.01
 tol_ppm2_jres = 0.002
 tol_ppm2_c = 0.5
-seuil = 0
+seuil_score = 0
 unicite = "NO"
 
-annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
-                                     bdd_standards = BdDReference_COSY,
-                                     nom_sequence = "COSY",
+annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_hmbc,
+                                     bdd_standards = BdDReference_HMBC,
+                                     nom_sequence = "HMBC",
                                      ppm1_tol = 0.01,
-                                     ppm2_tol = 0.01,
-                                     seuil_score = 0.5,
+                                     ppm2_tol = 0.5,
+                                     seuil_score = 0,
                                      unicite = "NO")
 
 annotation_all <- annotation_rmn2d_all(cosy = 1, matrice_cosy = matrice_cosy,
                                        hmbc = 1, matrice_hmbc = matrice_hmbc,
-                                       hsqc = 1, matrice_hsqc = matrice_hsqc,
-                                       jres = 1, matrice_jres = matrice_jres,
-                                       tocsy = 1, matrice_tocsy = matrice_tocsy,
+                                       hsqc = 0, matrice_hsqc = matrice_hsqc,
+                                       jres = 0, matrice_jres = matrice_jres,
+                                       tocsy = 0, matrice_tocsy = matrice_tocsy,
                                        tol_ppm1 = 0.01,
                                        tol_ppm2_jres = 0.002,
-                                       tol_ppm2_c = 0,
+                                       tol_ppm2_c = 0.5,
                                        seuil_score = 0,
                                        unicite = "NO")
 

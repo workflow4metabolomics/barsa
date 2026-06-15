@@ -60,7 +60,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   data_tocsy <- "NA"
 
   ## Threshold is only applied if several experiences used for annotation
-  seuil_sevral_2d <- seuil
+  seuil_several_2d <- seuil
 
   ## Annotation of complex matrix based on requested experience(s)
   if (cosy == 1) {
@@ -69,13 +69,18 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          nom_sequence = "COSY",
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm1,
-                                         seuil_score = seuil_sevral_2d,
+                                         seuil_score = seuil_several_2d,
                                          unicite = unicite)
     data_cosy <- data.frame(Metabolite = str_to_lower(annotation_cosy$
                                                         results$Metabolite),
                             score_COSY = annotation_cosy$results$score)
+    print(dim(data_cosy))
+
     data_cosy <- unique.data.frame(data_cosy)
+    print(dim(data_cosy))
+
   }
+  print(dim(data_cosy))
 
   if (hmbc == 1) {
     annotation_hmbc <- annotation_rmn_2d(matrice_complexe = matrice_hmbc,
@@ -83,13 +88,15 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          nom_sequence = "HMBC",
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm2_c,
-                                         seuil_score = seuil_sevral_2d,
+                                         seuil_score = seuil_several_2d,
                                          unicite = unicite)
+    print(annotation_hmbc)
     data_hmbc <- data.frame(Metabolite = str_to_lower(annotation_hmbc$results$
                                                         Metabolite),
                             score_HMBC = annotation_hmbc$results$score)
     data_hmbc <- unique.data.frame(data_hmbc)
   }
+  print(dim(data_hmbc))
 
   if (hsqc == 1) {
     annotation_hsqc <- annotation_rmn_2d(matrice_complexe = matrice_hsqc,
@@ -97,7 +104,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          nom_sequence = "HSQC",
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm2_c,
-                                         seuil_score = seuil_sevral_2d,
+                                         seuil_score = seuil_several_2d,
                                          unicite = unicite)
     data_hsqc <- data.frame(Metabolite =
                               str_to_lower(
@@ -112,7 +119,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          nom_sequence = "JRES",
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm2_jres,
-                                         seuil_score = seuil_sevral_2d,
+                                         seuil_score = seuil_several_2d,
                                          unicite = unicite)
     data_jres <- data.frame(Metabolite =
                               str_to_lower(
@@ -127,7 +134,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                           nom_sequence = "TOCSY",
                                           ppm1_tol = tol_ppm1,
                                           ppm2_tol = tol_ppm1,
-                                          seuil_score = seuil_sevral_2d,
+                                          seuil_score = seuil_several_2d,
                                           unicite = unicite)
     data_tocsy <- data.frame(Metabolite =
                                str_to_lower(
@@ -142,17 +149,23 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   data_2d <- list(data_cosy, data_hmbc, data_hsqc, data_jres, data_tocsy)
   which_sequence_na <- which((data_2d !=  "NA"))
   data_2d <- data_2d[which_sequence_na]
+  print(length(data_2d))
   exp_combination <- data.frame(data_2d[1])
   exp_combi_avg_score <- exp_combination
+  print(dim(exp_combi_avg_score))
+  print(exp_combination[1:5, ])
 
   ## ONLY ONE REQUESTED EXPERIENCE
   if (length(data_2d) >=  2) {
     ## CONCATENATION SCORE PAR SEQUENCE
-    for (l in 2:length(data_2d))
+    for (l in 2:length(data_2d)) {
+      print(data_2d[l][1:5, ])
       exp_combination <- merge.data.frame(exp_combination, data_2d[l],
                                           by = "Metabolite",
                                           all.x = TRUE,
                                           all.y = TRUE)
+    }
+
 
     ## SCORE MOYEN (sans prise en compte valeurs manquantes)
     avg_score <- apply(exp_combination[, -1], 1, FUN = mean_rm_na)

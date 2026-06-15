@@ -20,11 +20,8 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
                               ppm1_tol = 0.01, ppm2_tol = 0.01,
                               seuil_score = 0, unicite = "NO") {
 
-  print(dim(matrice_complexe))
-  print(length(bdd_standards))
-  print(nom_sequence)
-  print(seuil_score)
-  print(unicite)
+  print(paste(dim(matrice_complexe), length(bdd_standards), nom_sequence,
+        ppm1_tol, ppm2_tol, seuil_score = 0, unicite, sep = "; "))
 
   ## ANNOTATION OF LIST OF PEAK PAIRS FROM DB
   assigned_peak_pairs <- annotation(matrice_complexe,
