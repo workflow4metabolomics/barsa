@@ -72,15 +72,11 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          seuil_score = seuil_several_2d,
                                          unicite = unicite)
     data_cosy <- data.frame(Metabolite = str_to_lower(annotation_cosy$
-                                                        results$Metabolite),
-                            score_COSY = annotation_cosy$results$score)
-    print(dim(data_cosy))
-
+                                                        assigned_peak$Metabolite),
+                            score_COSY = annotation_cosy$assigned_peak$score)
+    # Keep only one line per metabolite (when several pairs assigned to this)
     data_cosy <- unique.data.frame(data_cosy)
-    print(dim(data_cosy))
-
   }
-  print(dim(data_cosy))
 
   if (hmbc == 1) {
     annotation_hmbc <- annotation_rmn_2d(matrice_complexe = matrice_hmbc,
@@ -90,13 +86,12 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          ppm2_tol = tol_ppm2_c,
                                          seuil_score = seuil_several_2d,
                                          unicite = unicite)
-    print(annotation_hmbc)
-    data_hmbc <- data.frame(Metabolite = str_to_lower(annotation_hmbc$results$
+    data_hmbc <- data.frame(Metabolite = str_to_lower(annotation_hmbc$assigned_peak$
                                                         Metabolite),
-                            score_HMBC = annotation_hmbc$results$score)
+                            score_HMBC = annotation_hmbc$assigned_peak$score)
+    # Keep only one line per metabolite (when several pairs assigned to this)
     data_hmbc <- unique.data.frame(data_hmbc)
   }
-  print(dim(data_hmbc))
 
   if (hsqc == 1) {
     annotation_hsqc <- annotation_rmn_2d(matrice_complexe = matrice_hsqc,
@@ -108,8 +103,9 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          unicite = unicite)
     data_hsqc <- data.frame(Metabolite =
                               str_to_lower(
-                                           annotation_hsqc$results$Metabolite),
-                            score_HSQC = annotation_hsqc$results$score)
+                                           annotation_hsqc$assigned_peak$Metabolite),
+                            score_HSQC = annotation_hsqc$assigned_peak$score)
+    # Keep only one line per metabolite (when several pairs assigned to this)
     data_hsqc <- unique.data.frame(data_hsqc)
   }
 
@@ -121,10 +117,11 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                          ppm2_tol = tol_ppm2_jres,
                                          seuil_score = seuil_several_2d,
                                          unicite = unicite)
+    # Keep only one line per metabolite (when several pairs assigned to this)
     data_jres <- data.frame(Metabolite =
                               str_to_lower(
-                                           annotation_jres$results$Metabolite),
-                            score_JRES = annotation_jres$results$score)
+                                           annotation_jres$assigned_peak$Metabolite),
+                            score_JRES = annotation_jres$assigned_peak$score)
     data_jres <- unique.data.frame(data_jres)
   }
 
@@ -138,8 +135,9 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                           unicite = unicite)
     data_tocsy <- data.frame(Metabolite =
                                str_to_lower(
-                                            annotation_tocsy$results$Metabolite),
-                             score_TOCSY = annotation_tocsy$results$score)
+                                            annotation_tocsy$assigned_peak$Metabolite),
+                             score_TOCSY = annotation_tocsy$assigned_peak$score)
+    # Keep only one line per metabolite (when several pairs assigned to this)
     data_tocsy <- unique.data.frame(data_tocsy)
   }
 
