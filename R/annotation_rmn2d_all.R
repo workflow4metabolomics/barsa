@@ -60,7 +60,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   data_tocsy <- "NA"
 
   ## Threshold is only applied if several experiences used for annotation
-  seuil_several_2d <- seuil
+  seuil_several_2d <- seuil_score
 
   ## Annotation of complex matrix based on requested experience(s)
   if (cosy == 1) {
@@ -174,7 +174,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
     ## SUPPRESSION METABOLITE AVEC SCORE MOYEN < SEUIL
     exp_combi_avg_score_seuil <- exp_combi_avg_score[
                                                      exp_combi_avg_score$
-                                                       averageScore > seuil, ]
+                                                       averageScore > seuil_score, ]
   }
 
   list(COSY = annotation_cosy,
