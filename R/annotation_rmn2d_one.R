@@ -12,16 +12,18 @@
 #' @param seuil_score threshold on score
 #' @param unicite boolean for removal of ppm assigned to several metabolites
 #'
-#' @returns list with Annotated ppm and Duplicates
+#' @returns list with 3 elements:
+#' -
+#' -
+#' -
+#'
 #' @export
 #'
 #' @examples
+#'
 annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
                               ppm1_tol = 0.01, ppm2_tol = 0.01,
                               seuil_score = 0, unicite = "NO") {
-
-  print(paste(dim(matrice_complexe), length(bdd_standards), nom_sequence,
-        ppm1_tol, ppm2_tol, seuil_score = 0, unicite, sep = "; "))
 
   ## ANNOTATION OF LIST OF PEAK PAIRS FROM DB
   assigned_peak_pairs <- annotation(matrice_complexe,
@@ -36,11 +38,11 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
                                  ppm1_tol = 0.01, ppm2_tol = 0.01)
   common_met_ppm_all_list <- duplicates_pairs[[1]]
   metabolites_all_unicite <- duplicates_pairs[[2]]
-  common_ppm_list <- duplicates_pairs[[3]]
+  common_ppm_list <- duplicates_pairs[[2]][, 1:2]
 
   liste_totale_2d_unicite <- assigned_peak_pairs[, 1:4]
   unicity_all <- liste_totale_2d_unicite
-  if (nrow(liste_totale_2d_unicite) != 0 & nrow(metabolites_all_unicite) != 0)
+  if (nrow(liste_totale_2d_unicite) != 0 && nrow(metabolites_all_unicite) != 0)
     unicity_all <- unicity_all[!(liste_totale_2d_unicite[, 1] %in%
                                    metabolites_all_unicite[, 1] &
                                    liste_totale_2d_unicite[, 2] %in%

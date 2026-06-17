@@ -9,10 +9,14 @@
 #' "JRES", "COSY", "TOCSY", "HMBC", "HSQC"
 #' @param ppm1_tol tolerance allowed on x-axis for ppm matching
 #' @param ppm2_tol tolerance allowed on y-axis for ppm matching#'
-#' @returns
+#'
+#' @returns data.frame with n rows (number of assigned pairs of peaks) and
+#' 5 columns (ppm1, ppm2, theoricalLength, Metabolite, score)
+#'
 #' @export
 #'
 #' @examples
+#'
 annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
                        ppm1_tol = 0.01, ppm2_tol = 0.01) {
 
@@ -43,8 +47,8 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
       tryCatch({
         if (!is.na(ppm_annotation_f1)) {
           annotations <- unique.data.frame(
-            rbind(annotations,
-                  matrice_complexe[p, ]))
+                                           rbind(annotations,
+                                                 matrice_complexe[p, ]))
         }
 
         # Matching between pair of complex matrix and

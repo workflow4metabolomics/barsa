@@ -1,14 +1,22 @@
-#' Title
+#' Title Search for pairs of peaks assigned to multiple compounds in the DB
 #'
-#' @param assigned_peak_pairs
-#' @param bdd_standards
-#' @param ppm1_tol
-#' @param ppm2_tol
+#' @param assigned_peak_pairs data.frame with n rows (number of assigned pairs
+#' of peaks) and 5 columns (ppm1, ppm2, theoricalLength, Metabolite, score)
+#' @param bdd_standards R object containing a list of peak list of
+#' reference compounds
+#' @param ppm1_tol tolerance allowed on x-axis for ppm matching
+#' @param ppm2_tol tolerance allowed on y-axis for ppm matching
 #'
-#' @returns
+#' @returns list with 2 elements:
+#' - common_met_ppm_all_list: data.frame with repetition of each multiple-
+#' assigned pair with name of annotated compound, 3 columns
+#' - metabolites_all_unicite: data.frame with one row per multiple-assigned pair
+#' and 3 columns
+#'
 #' @export
 #'
 #' @examples
+#'
 duplicates <- function(assigned_peak_pairs, bdd_standards,
                        ppm1_tol = 0.01, ppm2_tol = 0.01) {
 
@@ -31,8 +39,6 @@ duplicates <- function(assigned_peak_pairs, bdd_standards,
       ppm_metabolite_bdd <- bdd_standards[[i]]
       ppm1_m <- ppm_metabolite_bdd[, 1]
       ppm2_m <- ppm_metabolite_bdd[, 2]
-      # Number of pairs
-#      nb_peaks_metabolite <- length(ppm1_m)
       metabolite_name <- names(bdd_standards[i])
 
       metabolites_in_all <- (ppm1_m >= (assigned_peak_pairs[j, 1] - ppm1_tol) &
@@ -44,10 +50,10 @@ duplicates <- function(assigned_peak_pairs, bdd_standards,
                                             ppm2_tol))
       which_metabolites_in_all <- which(metabolites_in_all)
 
-      if (metabolite_name != assigned_peak_pairs[j, 3] &
-          length(which_metabolites_in_all) > 0) {
+      if (metabolite_name != assigned_peak_pairs[j, 3] &&
+            length(which_metabolites_in_all) > 0) {
         metabolites_all_unicite <- rbind(metabolites_all_unicite,
-                                           assigned_peak_pairs[j, 1:4])
+                                         assigned_peak_pairs[j, 1:4])
         common_ppm <- data.frame(ppm1 = assigned_peak_pairs[j, 1],
                                  ppm2 = assigned_peak_pairs[j, 2])
         common_ppm_list <- rbind.data.frame(common_ppm_list, common_ppm)
@@ -79,5 +85,5 @@ duplicates <- function(assigned_peak_pairs, bdd_standards,
   }
 
   ## Ouputs
-  list(common_met_ppm_all_list, metabolites_all_unicite, common_ppm_list)
+  list(common_met_ppm_all_list, metabolites_all_unicite)
 }

@@ -1,17 +1,21 @@
-#' Title
+#' Title Graphical representation of annotated peak pairs in the raw spectrum
+#' The color of a dot depends on the presence score
 #'
-#' @param raw_data
-#' @param annotated_data
-#' @param nom_sequence
+#' @param raw_data data.frame with pairs of ppm to annotate
+#' @param annotated_data data.farme with annotated metabolites +/- compounds
+#' with presence score lower than threshold and
+#' pairs assigned to multiple compounds
+#' @param nom_sequence 2D NMR to use for annotation
 #'
-#' @returns
+#' @returns an object from the ggplot2 library
+#'
 #' @export
 #'
 #' @examples
 annotation_graph <- function(raw_data, annotated_data, nom_sequence) {
   d1_ppm <- annotated_data$ppm1
   d2_ppm <- annotated_data$ppm2
-  if (nom_sequence == "HSQC" | nom_sequence == "HMBC") {
+  if (nom_sequence == "HSQC" || nom_sequence == "HMBC") {
     atome <- "13C"
     indice_positif <- 1
     indice_negatif <- -10

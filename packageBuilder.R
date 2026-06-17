@@ -1,4 +1,7 @@
+rm(list=ls())
+
 getwd()# emplacement
+
 library (devtools)
 library(ggplot2)
 library(stringr)
@@ -83,7 +86,6 @@ BdDReference_TOCSY <- BdDReference_TOCSY[-c(38)]
 # usethis::use_cecill() n'existe pas
 cosy = 1
 matrice_cosy = matrice_cosy
-matrice_complexe = matrice_cosy
 hmbc = 1
 matrice_hmbc <- matrice_hmbc
 hsqc = 1
@@ -93,8 +95,6 @@ matrice_jres <- matrice_jres
 tocsy = 1
 matrice_tocsy = matrice_tocsy
 
-bdd_standards = BdDReference_COSY
-nom_sequence = "COSY"
 ppm1_tol = 0.01
 ppm2_tol = 0.01
 tol_ppm2_jres = 0.002
@@ -102,25 +102,66 @@ tol_ppm2_c = 0.5
 seuil_score = 0
 unicite = "NO"
 
-annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_hmbc,
+annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
+                                     bdd_standards = BdDReference_COSY,
+                                     nom_sequence = "COSY",
+                                     ppm1_tol = 0.01,
+                                     ppm2_tol = 0.01,
+                                     seuil_score = 0,
+                                     unicite = "NO")
+annotation_cosy
+
+annotation_hmbc <- annotation_rmn_2d(matrice_complexe = matrice_hmbc,
                                      bdd_standards = BdDReference_HMBC,
                                      nom_sequence = "HMBC",
                                      ppm1_tol = 0.01,
                                      ppm2_tol = 0.5,
                                      seuil_score = 0,
                                      unicite = "NO")
+annotation_hmbc[[3]]
+
+annotation_hsqc <- annotation_rmn_2d(matrice_complexe = matrice_hsqc,
+                                     bdd_standards = BdDReference_HSQC,
+                                     nom_sequence = "HSQC",
+                                     ppm1_tol = 0.01,
+                                     ppm2_tol = 0.5,
+                                     seuil_score = 0,
+                                     unicite = "NO")
+annotation_hsqc[[3]]
+
+annotation_jres <- annotation_rmn_2d(matrice_complexe = matrice_jres,
+                                     bdd_standards = BdDReference_JRES,
+                                     nom_sequence = "JRES",
+                                     ppm1_tol = 0.01,
+                                     ppm2_tol = 0.002,
+                                     seuil_score = 0,
+                                     unicite = "NO")
+annotation_jres[[3]]
+
+annotation_tocsy <- annotation_rmn_2d(matrice_complexe = matrice_tocsy,
+                                     bdd_standards = BdDReference_TOCSY,
+                                     nom_sequence = "TOCSY",
+                                     ppm1_tol = 0.01,
+                                     ppm2_tol = 0.01,
+                                     seuil_score = 0,
+                                     unicite = "NO")
+annotation_tocsy[[3]]
 
 annotation_all <- annotation_rmn2d_all(cosy = 1, matrice_cosy = matrice_cosy,
                                        hmbc = 1, matrice_hmbc = matrice_hmbc,
-                                       hsqc = 0, matrice_hsqc = matrice_hsqc,
-                                       jres = 0, matrice_jres = matrice_jres,
-                                       tocsy = 0, matrice_tocsy = matrice_tocsy,
+                                       hsqc = 1, matrice_hsqc = matrice_hsqc,
+                                       jres = 1, matrice_jres = matrice_jres,
+                                       tocsy = 1, matrice_tocsy = matrice_tocsy,
                                        tol_ppm1 = 0.01,
                                        tol_ppm2_jres = 0.002,
                                        tol_ppm2_c = 0.5,
                                        seuil_score = 0,
                                        unicite = "NO")
-
+annotation_all$COSY[[3]]
+annotation_all$HMBC[[3]]
+annotation_all$HSQC[[3]]
+annotation_all$JRES[[3]]
+annotation_all$TOCSY[[3]]
 
 
 # TESTS

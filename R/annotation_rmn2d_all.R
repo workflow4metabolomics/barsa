@@ -147,17 +147,13 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   data_2d <- list(data_cosy, data_hmbc, data_hsqc, data_jres, data_tocsy)
   which_sequence_na <- which((data_2d !=  "NA"))
   data_2d <- data_2d[which_sequence_na]
-  print(length(data_2d))
   exp_combination <- data.frame(data_2d[1])
   exp_combi_avg_score <- exp_combination
-  print(dim(exp_combi_avg_score))
-  print(exp_combination[1:5, ])
 
   ## ONLY ONE REQUESTED EXPERIENCE
   if (length(data_2d) >=  2) {
     ## CONCATENATION SCORE PAR SEQUENCE
     for (l in 2:length(data_2d)) {
-      print(data_2d[l][1:5, ])
       exp_combination <- merge.data.frame(exp_combination, data_2d[l],
                                           by = "Metabolite",
                                           all.x = TRUE,
