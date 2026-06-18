@@ -12,6 +12,10 @@ usethis::use_git() # creation .git pas creation automatique
 
 devtools::load_all() # chargement fonctionnalites package
 
+devtools::document()
+
+use_gpl3_license()
+
 # Needed libraries
 usethis::use_package("checkmate") # importation du package
 usethis::use_package("dplyr")
@@ -42,7 +46,7 @@ usethis::use_data(matrice_hmbc, internal = FALSE, overwrite = TRUE)
   ## HSQC
 matrice_hsqc <- read.table("data/urine_synthese_hsqc.csv", sep = ";", dec = '.',
                           header = TRUE)
-usethis::use_data(matrice_hsqc, internal = FALSE, overwrite = TRUE)
+# usethis::use_data(matrice_hsqc, internal = FALSE, overwrite = TRUE)
 
   ## JRES
 matrice_jres <- read.table("data/urine_synthese_jres.csv", sep = ";", dec = '.',
