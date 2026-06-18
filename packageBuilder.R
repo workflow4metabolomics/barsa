@@ -3,8 +3,8 @@ rm(list=ls())
 getwd()# emplacement
 
 library (devtools)
-library(ggplot2)
-library(stringr)
+# library(ggplot2)
+# library(stringr)
 
 # create_package('.') # creation package avec repertoires necessaires
 
