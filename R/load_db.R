@@ -26,8 +26,6 @@ load_db <- function(data_base = NULL) {
   columns_check <- lapply(data_base, function(df) {
     sum(unlist(sum(colnames(df) %in% c("ppm.dim1", "ppm.dim2")) == 2))
   })
-  if (columns_check != length(data_base)) {
-    stop("grid, name, spectra and nb_protons must be elements of pure library
-         list.")
-  }
+
+  return(data_base)
 }

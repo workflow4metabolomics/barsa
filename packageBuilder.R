@@ -46,7 +46,7 @@ usethis::use_data(matrice_hmbc, internal = FALSE, overwrite = TRUE)
   ## HSQC
 matrice_hsqc <- read.table("data/urine_synthese_hsqc.csv", sep = ";", dec = '.',
                           header = TRUE)
-# usethis::use_data(matrice_hsqc, internal = FALSE, overwrite = TRUE)
+usethis::use_data(matrice_hsqc, internal = FALSE, overwrite = TRUE)
 
   ## JRES
 matrice_jres <- read.table("data/urine_synthese_jres.csv", sep = ";", dec = '.',
