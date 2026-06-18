@@ -12,6 +12,16 @@
 #' @export
 #'
 #' @examples
+#' #' \dontrun{
+#' p <- annotation_graph(
+#'    raw_data = matrice_cosy,
+#'    annotated_data = assigned_peak_pairs,
+#'    nom_sequence = "COSY"
+#')
+#'
+#' # Access to graph
+#' p
+#' }
 annotation_graph <- function(raw_data, annotated_data, nom_sequence) {
   d1_ppm <- annotated_data$ppm1
   d2_ppm <- annotated_data$ppm2

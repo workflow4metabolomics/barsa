@@ -2,8 +2,8 @@
 #' Data.frame with 123 lines and 3 variables
 #' \describe{
 #'   \item{Peak}{entier, unique id}
-#'   \item{ν(F2).[ppm]}{numeric, chemical shift on the first dimension x-axis}
-#'   \item{ν(F1).[ppm]}{numeric, chemical shift on the second dimension y-axis}
+#'   \item{ν(F2).ppm}{numeric, chemical shift on the first dimension x-axis}
+#'   \item{ν(F1).ppm}{numeric, chemical shift on the second dimension y-axis}
 #' }
 #' @source Data generated from a sample of synthetic urine, spiked with 33
 #' metabolites of known concentration, acquired on a 600 MHz NMR spectrometer
@@ -18,8 +18,8 @@ NULL
 #' Data.frame with 112 lines and 3 variables
 #' \describe{
 #'   \item{Peak}{entier, unique id}
-#'   \item{ν(F2).[ppm]}{numeric, chemical shift on the first dimension x-axis}
-#'   \item{ν(F1).[ppm]}{numeric, chemical shift on the second dimension y-axis}
+#'   \item{ν(F2).ppm}{numeric, chemical shift on the first dimension x-axis}
+#'   \item{ν(F1).ppm}{numeric, chemical shift on the second dimension y-axis}
 #' }
 #' @source Data generated from a sample of synthetic urine, spiked with 33
 #' metabolites of known concentration, acquired on a 600 MHz NMR spectrometer
@@ -34,8 +34,8 @@ NULL
 #' Data.frame with 46 lines and 3 variables
 #' \describe{
 #'   \item{Peak}{entier, unique id}
-#'   \item{ν(F2).[ppm]}{numeric, chemical shift on the first dimension x-axis}
-#'   \item{ν(F1).[ppm]}{numeric, chemical shift on the second dimension y-axis}
+#'   \item{ν(F2).ppm}{numeric, chemical shift on the first dimension x-axis}
+#'   \item{ν(F1).ppm}{numeric, chemical shift on the second dimension y-axis}
 #' }
 #' @source Data generated from a sample of synthetic urine, spiked with 33
 #' metabolites of known concentration, acquired on a 600 MHz NMR spectrometer
@@ -50,8 +50,8 @@ NULL
 #' Data.frame with 181 lines and 3 variables
 #' \describe{
 #'   \item{Peak}{entier, unique id}
-#'   \item{ν(F2).[ppm]}{numeric, chemical shift on the first dimension x-axis}
-#'   \item{ν(F1).[ppm]}{numeric, chemical shift on the second dimension y-axis}
+#'   \item{ν(F2).ppm}{numeric, chemical shift on the first dimension x-axis}
+#'   \item{ν(F1).ppm}{numeric, chemical shift on the second dimension y-axis}
 #' }
 #' @source Data generated from a sample of synthetic urine, spiked with 33
 #' metabolites of known concentration, acquired on a 600 MHz NMR spectrometer
@@ -66,8 +66,8 @@ NULL
 #' Data.frame with 123 lines and 3 variables
 #' \describe{
 #'   \item{Peak}{entier, unique id}
-#'   \item{ν(F2).[ppm]}{numeric, chemical shift on the first dimension x-axis}
-#'   \item{ν(F1).[ppm]}{numeric, chemical shift on the second dimension y-axis}
+#'   \item{ν(F2).ppm}{numeric, chemical shift on the first dimension x-axis}
+#'   \item{ν(F1).ppm}{numeric, chemical shift on the second dimension y-axis}
 #' }
 #' @source Data generated from a sample of synthetic urine, spiked with 33
 #' metabolites of known concentration, acquired on a 600 MHz NMR spectrometer

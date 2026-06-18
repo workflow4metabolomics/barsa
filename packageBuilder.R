@@ -22,10 +22,10 @@ usethis::use_package("tidyr")
 usethis::use_package("testthat")
 
 # Functions
-source("R/annotation.R")
-source("R/annotation_rmn2d_one.R")
-source("R/annotation_rmn2d_all.R")
-source("R/viridis.R")
+# source("R/annotation.R")
+# source("R/annotation_rmn2d_one.R")
+# source("R/annotation_rmn2d_all.R")
+# source("R/viridis.R")
 
 
 # Data

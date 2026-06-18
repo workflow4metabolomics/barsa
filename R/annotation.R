@@ -16,7 +16,18 @@
 #' @export
 #'
 #' @examples
+#' \dontrun{
+#' assigned_peak_pairs <- annotation(
+#'    matrice_cosy,
+#'    bdd_standards = BdDReference_COSY,
+#'    nom_sequence = "COSY",
+#'    ppm1_tol = 0.01,
+#'    ppm2_tol = 0.01
+#')
 #'
+#' # Access annotated pairs of peaks
+#' assigned_peak_pairs
+#' }
 annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
                        ppm1_tol = 0.01, ppm2_tol = 0.01) {
 

@@ -7,16 +7,28 @@
 #' @param ppm1_tol tolerance allowed on x-axis for ppm matching
 #' @param ppm2_tol tolerance allowed on y-axis for ppm matching
 #'
-#' @returns list with 2 elements:
-#' - common_met_ppm_all_list: data.frame with repetition of each multiple-
-#' assigned pair with name of annotated compound, 3 columns
-#' - metabolites_all_unicite: data.frame with one row per multiple-assigned pair
-#' and 3 columns
-#'
+#'#' @return A list containing:
+#'   \itemize{
+#'     \item \code{common_met_ppm_all_list} - data.frame with repetition of
+#'     each multiple-assigned pair with name of annotated compound, 3 columns
+#'     \item \code{metabolites_all_unicite} - data.frame with one row per
+#'     multiple-assigned pair and 3 columns
+#'   }
+
 #' @export
 #'
 #' @examples
-#'
+#' \dontrun{
+#' duplicates_pairs <- duplicates(
+#'    assigned_peak_pairs,
+#'    bdd_standards = BdDReference_COSY,
+#'    ppm1_tol = 0.01,
+#'    ppm2_tol = 0.01
+#')
+#' # Access to duplicated pairs
+#' common_met_ppm_all_list <- duplicates_pairs[[1]]
+#' metabolites_all_unicite <- duplicates_pairs[[2]]
+#' }
 duplicates <- function(assigned_peak_pairs, bdd_standards,
                        ppm1_tol = 0.01, ppm2_tol = 0.01) {
 

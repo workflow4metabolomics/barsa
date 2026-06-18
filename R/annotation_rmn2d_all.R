@@ -31,10 +31,42 @@ mean_rm_na <- function(x) {
 #' presence score lower then this threshold
 #' @param unicite boolean indicating if duplicates pairs shold be remove
 #'
-#' @returns
+#' @return A list containing:
+#'   \itemize{
+#'     \item \code{COSY} - list coming from annotation_rmn2d_one.R, if COSY requested
+#'     \item \code{HMBC} - list coming from annotation_rmn2d_one.R, if HMBC requested
+#'     \item \code{HSQC} - list coming from annotation_rmn2d_one.R, if HSQC requested
+#'     \item \code{JRES} - list coming from annotation_rmn2d_one.R, if JRES requested
+#'     \item \code{TOCSY} - list coming from annotation_rmn2d_one.R, if TOCSY requested
+#'     \item \code{combination} - data frame with annotated pairs, with
+#'     averaged presence score greater than the threshold, including individual
+#'     presence score (computed from each NMR experience)
+#'   }
+#'
 #' @export
 #'
 #' @examples
+#' \dontrun{
+#' annotation_all <- annotation_rmn2d_all(
+#'    cosy = 1,
+#'    matrice_cosy = matrice_cosy,
+#'    hmbc = 1,
+#'    matrice_hmbc = matrice_hmbc,
+#'    hsqc = 1,
+#'    matrice_hsqc = matrice_hsqc,
+#'    jres = 1,
+#'    matrice_jres = matrice_jres,
+#'    tocsy = 1,
+#'    matrice_tocsy = matrice_tocsy,
+#'    tol_ppm1 = 0.01,
+#'    tol_ppm2_jres = 0.002,
+#'    tol_ppm2_c = 0.5,
+#'    seuil_score = 0,
+#'    unicite = "NO")
+#' # Access to results
+#' annotations <- annotation_all[[1]]
+#' comination <- annotation_all$combination
+#' }
 annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                  hmbc = 0, matrice_hmbc = NULL,
                                  hsqc = 0, matrice_hsqc = NULL,

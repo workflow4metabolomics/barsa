@@ -12,15 +12,31 @@
 #' @param seuil_score threshold on score
 #' @param unicite boolean for removal of ppm assigned to several metabolites
 #'
-#' @returns list with 3 elements:
-#' -
-#' -
-#' -
+#' @return A list containing:
+#'   \itemize{
+#'     \item \code{assigned_peak} - data frame with rows = assigned pairs of
+#'     peaks and 5 columns
+#'     \item \code{common_assigned_peak} - data frame with rows = pairs of
+#'     peaks assigned to multiple compounds
+#'     \item \code{graph_annotations} - ggplot object containing annotated 2D NMR spectrum
+#'   }
 #'
 #' @export
 #'
 #' @examples
-#'
+#' \dontrun{
+#' annotation_cosy <- annotation_rmn_2d(
+#'    matrice_complexe = matrice_cosy,
+#'    bdd_standards = BdDReference_COSY,
+#'    nom_sequence = "COSY",
+#'    ppm1_tol = 0.01,
+#'    ppm2_tol = 0.01,
+#'    seuil_score = 0,
+#'    unicite = "NO"
+#')
+#' # Access to results
+#' assigned_peak_pairs
+#' }
 annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
                               ppm1_tol = 0.01, ppm2_tol = 0.01,
                               seuil_score = 0, unicite = "NO") {
@@ -35,7 +51,7 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
   ## SEARCH OF PAIR DUPLICATES
   duplicates_pairs <- duplicates(assigned_peak_pairs,
                                  bdd_standards,
-                                 ppm1_tol = 0.01, ppm2_tol = 0.01)
+                                 ppm1_tol, ppm2_tol)
   common_met_ppm_all_list <- duplicates_pairs[[1]]
   metabolites_all_unicite <- duplicates_pairs[[2]]
   common_ppm_list <- duplicates_pairs[[2]][, 1:2]
