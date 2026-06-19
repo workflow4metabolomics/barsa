@@ -6,20 +6,20 @@ mean_rm_na <- function(x) {
 #' Annotation of complex 2D NMR sprectra from one or several 2D experiences
 #'
 #' @param cosy boolean indicating if COSY experience should be used to annotate
-#' @param file_cosy data frame with pairs of COSY experience for complex matrix
+#' @param matrice_cosy data frame with pairs of COSY experience for complex matrix
 #' if COSY is used for annotation
 #' @param hmbc boolean indicating if HMBC experience should be used to annotate
-#' @param file_hmbc data frame with pairs of HMBC experience for complex matrix
+#' @param matrice_hmbc data frame with pairs of HMBC experience for complex matrix
 #' if HMBC is used for annotation
 #' @param hsqc boolean indicating if HSQC experience should be used to annotate
-#' @param file_hsqc data frame with pairs of HSQC experience for complex matrix
+#' @param matrice_hsqc data frame with pairs of HSQC experience for complex matrix
 #' if HSQC is used for annotation
 #' @param jres boolean indicating if JRES experience should be used to annotate
-#' @param file_jres data frame with pairs of JRES experience for complex matrix
+#' @param matrice_jres data frame with pairs of JRES experience for complex matrix
 #' if JRES is used for annotation
 #' @param tocsy boolean indicating if TOCSY experience should be used to
 #' annotate
-#' @param file_tocsy data frame with pairs of TOCSY experience for complex
+#' @param matrice_tocsy data frame with pairs of TOCSY experience for complex
 #' matrix
 #' if TOCSY is used for annotation
 #' @param tol_ppm1 tolerance allowed on x-axis for ppm matching
@@ -27,7 +27,7 @@ mean_rm_na <- function(x) {
 #' experience
 #' @param tol_ppm2_c tolerance allowed on y-axis for ppm matching for 13C
 #' experience
-#' @param seuil threshold on presence score_ Deletion of metabolites with
+#' @param seuil_score threshold on presence score_ Deletion of metabolites with
 #' presence score lower then this threshold
 #' @param unicite boolean indicating if duplicates pairs shold be remove
 #'

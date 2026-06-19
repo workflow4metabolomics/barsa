@@ -25,14 +25,30 @@ annotation_rmn2d_all(
 \arguments{
 \item{cosy}{boolean indicating if COSY experience should be used to annotate}
 
+\item{matrice_cosy}{data frame with pairs of COSY experience for complex matrix
+if COSY is used for annotation}
+
 \item{hmbc}{boolean indicating if HMBC experience should be used to annotate}
+
+\item{matrice_hmbc}{data frame with pairs of HMBC experience for complex matrix
+if HMBC is used for annotation}
 
 \item{hsqc}{boolean indicating if HSQC experience should be used to annotate}
 
+\item{matrice_hsqc}{data frame with pairs of HSQC experience for complex matrix
+if HSQC is used for annotation}
+
 \item{jres}{boolean indicating if JRES experience should be used to annotate}
+
+\item{matrice_jres}{data frame with pairs of JRES experience for complex matrix
+if JRES is used for annotation}
 
 \item{tocsy}{boolean indicating if TOCSY experience should be used to
 annotate}
+
+\item{matrice_tocsy}{data frame with pairs of TOCSY experience for complex
+matrix
+if TOCSY is used for annotation}
 
 \item{tol_ppm1}{tolerance allowed on x-axis for ppm matching}
 
@@ -42,26 +58,10 @@ experience}
 \item{tol_ppm2_c}{tolerance allowed on y-axis for ppm matching for 13C
 experience}
 
-\item{unicite}{boolean indicating if duplicates pairs shold be remove}
-
-\item{file_cosy}{data frame with pairs of COSY experience for complex matrix
-if COSY is used for annotation}
-
-\item{file_hmbc}{data frame with pairs of HMBC experience for complex matrix
-if HMBC is used for annotation}
-
-\item{file_hsqc}{data frame with pairs of HSQC experience for complex matrix
-if HSQC is used for annotation}
-
-\item{file_jres}{data frame with pairs of JRES experience for complex matrix
-if JRES is used for annotation}
-
-\item{file_tocsy}{data frame with pairs of TOCSY experience for complex
-matrix
-if TOCSY is used for annotation}
-
-\item{seuil}{threshold on presence score_ Deletion of metabolites with
+\item{seuil_score}{threshold on presence score_ Deletion of metabolites with
 presence score lower then this threshold}
+
+\item{unicite}{boolean indicating if duplicates pairs shold be remove}
 }
 \value{
 A list containing:

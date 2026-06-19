@@ -13,11 +13,11 @@
 #'
 #' @examples
 #' \dontrun{
-#' raw_data <- system.file("ext-data",
+#' raw_data <- system.file("inst/extdata",
 #'                         "raw_data.rda",
 #'                         package = "barsa")
 #' load(raw_data)
-#' annotated_data <- system.file("ext-data",
+#' annotated_data <- system.file(inst/"extdata",
 #'                               "annotated_data.rda",
 #'                               package = "barsa")
 #' load(annotated_data)

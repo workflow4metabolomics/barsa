@@ -29,6 +29,12 @@ use_package("testthat")
 # source("R/annotation_rmn2d_all.R")
 # source("R/viridis.R")
 
+environment("annotation_rmn2d_all")
+environment("R/annotation_rmn_2d")
+environment("R/annotation")
+environment("R/duplicates")
+environment("R/annotation_graph")
+environment("R/viridis")
 
 # Data
   ## COSY

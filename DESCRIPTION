@@ -1,9 +1,13 @@
 Package: barsa
-Title: What the Package Does (One Line, Title Case)
+Title: Bi-dimensionAl nmR Spectra Annotation
 Version: 0.0.2
 Authors@R: 
-    person("First", "Last", , "first.last@example.com", role = c("aut", "cre"))
-Description: What the package does (one paragraph).
+    person("Coline", "Gardou", , , role = c("aut"))
+    person("Marie", "Tremblay Franco", , "marie.tremblay-franco@inrae.fr",
+    role = c("aut", "cre"))
+    person("Cecile", "Canlet", , "cecile.canlet@inrae.fr",
+    role = c("ctb"))
+Description: Annotation of 2D NMR peak lists acquired from COSY and/or HMBC and/or HSQC and/or JRES ou TOCSY NMR pulse sequences, based on 2D NMR peak lists of reference compounds.
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
