@@ -13,9 +13,17 @@
 #'
 #' @examples
 #' #' \dontrun{
+#' raw_data <- read.table(paste(getwd(),
+#'                              "data/urine_synthese_cosy.csv",
+#'                              sep = "/"),
+#'                        sep = ";",
+#'                        dec = '.',
+#'                        header = TRUE)
 #' p <- annotation_graph(
-#'    raw_data = matrice_cosy,
-#'    annotated_data = load("ext-data/cosy_assigned_peak_pairs.rda"),
+#'    raw_data,
+#'    annotated_data = load(paste(getwd(),
+#'                          "ext-data/cosy_assigned_peak_pairs.rda",
+#'                          sep = "/")),
 #'    nom_sequence = "COSY"
 #')
 #'
