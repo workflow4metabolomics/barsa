@@ -25,17 +25,21 @@ The color of a dot depends on the presence score
 }
 \examples{
 #' \dontrun{
-raw_data <- read.table(paste(getwd(),
-                             "data/urine_synthese_cosy.csv",
-                             sep = "/"),
+raw_data <- read.table(system.file("data",
+                                   "urine_synthese_cosy.csv",
+                                   package = "barsa"),
                        sep = ";",
                        dec = '.',
                        header = TRUE)
+annotated_data <- read.table(system.file("ext-data",
+                                         "cosy_assigned_peak_pairs.csv",
+                                         package = "barsa"),
+                             sep = ";",
+                             dec = '.',
+                             header = TRUE)
 p <- annotation_graph(
    raw_data,
-   annotated_data = load(paste(getwd(),
-                         "ext-data/cosy_assigned_peak_pairs.rda",
-                         sep = "/")),
+   annotated_data,
    nom_sequence = "COSY"
 )
 

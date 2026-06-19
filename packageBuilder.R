@@ -1,6 +1,7 @@
 rm(list=ls())
 
-getwd()# emplacement
+# emplacement
+getwd()
 
 library (devtools)
 # library(ggplot2)
@@ -105,6 +106,10 @@ tol_ppm2_jres = 0.002
 tol_ppm2_c = 0.5
 seuil_score = 0
 unicite = "NO"
+
+matrice_complexe = matrice_cosy
+bdd_standards = BdDReference_COSY
+nom_sequence = "COSY"
 
 annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
                                      bdd_standards = BdDReference_COSY,
