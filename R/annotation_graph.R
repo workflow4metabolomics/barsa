@@ -11,6 +11,18 @@
 #'
 #' @export
 #'
+#' @importFrom stringr str_to_lower
+#' @importFrom ggplot2 ggplot
+#' @importFrom ggplot2 aes
+#' @importFrom ggplot2 geom_point
+#' @importFrom ggplot2 scale_x_reverse
+#' @importFrom ggplot2 scale_y_reverse
+#' @importFrom ggplot2 xlab
+#' @importFrom ggplot2 ylab
+#' @importFrom ggplot2 ggtitle
+#' @importFrom ggplot2 geom_text
+#' @importFrom ggplot2 scale_colour_manual
+#'
 #' @examples
 #' \dontrun{
 #' raw_data <- system.file("inst/extdata",

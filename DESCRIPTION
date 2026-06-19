@@ -1,30 +1,32 @@
 Package: barsa
 Title: Bi-dimensionAl nmR Spectra Annotation
-Version: 0.0.2
+Version: 0.1.0
 Authors@R: 
-    person("Coline", "Gardou", , , role = c("aut"))
-    person("Marie", "Tremblay Franco", , "marie.tremblay-franco@inrae.fr",
-    role = c("aut", "cre"))
-    person("Cecile", "Canlet", , "cecile.canlet@inrae.fr",
-    role = c("ctb"))
+    c(person("Coline", "Gardou", email = "coline.gardou@inrae.fr",
+             role = c("aut")),
+    person("Marie", "Tremblay Franco", email = "marie.tremblay-franco@inrae.fr",
+           role = c("aut", "cre")),
+    person("Cecile", "Canlet", email = "cecile.canlet@inrae.fr",
+           role = c("ctb")))
+Author: Cecile Canlet [ctb],
+  Coline Gardou [aut],
+  Marie Tremblay Franco [aut, cre]
+Maintainer: Marie Tremblay Franco <marie.tremblay-franco@inrae.fr>
 Description: Annotation of 2D NMR peak lists acquired from COSY and/or HMBC and/or HSQC and/or JRES ou TOCSY NMR pulse sequences, based on 2D NMR peak lists of reference compounds.
 License: GPL (>= 3)
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Imports: 
-    checkmate,
-    dplyr,
     ggplot2,
-    openxlsx,
     stringr,
-    testthat,
-    tidyr
+    viridis
 Depends: 
     R (>= 3.5)
 LazyData: true
 Suggests: 
     knitr,
-    rmarkdown
+    rmarkdown,
+    testthat (>= 3.0.0)
 VignetteBuilder: knitr
 Config/testthat/edition: 3

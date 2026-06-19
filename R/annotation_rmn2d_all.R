@@ -96,6 +96,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
 
   ## Annotation of complex matrix based on requested experience(s)
   if (cosy == 1) {
+    BdDReference_COSY <- get_reference_database("cosy",  BdDReference_COSY)
     annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
                                          bdd_standards = BdDReference_COSY,
                                          nom_sequence = "COSY",
@@ -111,6 +112,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   }
 
   if (hmbc == 1) {
+    BdDReference_HMBC <- get_reference_database("hmbc",  BdDReference_HMBC)
     annotation_hmbc <- annotation_rmn_2d(matrice_complexe = matrice_hmbc,
                                          bdd_standards = BdDReference_HMBC,
                                          nom_sequence = "HMBC",
@@ -126,6 +128,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   }
 
   if (hsqc == 1) {
+    BdDReference_HSQC <- get_reference_database("hsqc",  BdDReference_HSQC)
     annotation_hsqc <- annotation_rmn_2d(matrice_complexe = matrice_hsqc,
                                          bdd_standards = BdDReference_HSQC,
                                          nom_sequence = "HSQC",
@@ -142,6 +145,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   }
 
   if (jres == 1) {
+    BdDReference_JRES <- get_reference_database("jres",  BdDReference_JRES)
     annotation_jres <- annotation_rmn_2d(matrice_complexe = matrice_jres,
                                          bdd_standards = BdDReference_JRES,
                                          nom_sequence = "JRES",
@@ -158,6 +162,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   }
 
   if (tocsy == 1) {
+    BdDReference_TOCSY <- get_reference_database("tocsy",  BdDReference_TOCSY)
     annotation_tocsy <- annotation_rmn_2d(matrice_complexe = matrice_tocsy,
                                           bdd_standards = BdDReference_TOCSY,
                                           nom_sequence = "TOCSY",

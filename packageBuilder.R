@@ -22,74 +22,63 @@ use_package("ggplot2")
 use_package("stringr")
 use_package("tidyr")
 use_package("testthat")
-
-# Functions
-# source("R/annotation.R")
-# source("R/annotation_rmn2d_one.R")
-# source("R/annotation_rmn2d_all.R")
-# source("R/viridis.R")
-
-environment("annotation_rmn2d_all")
-environment("R/annotation_rmn_2d")
-environment("R/annotation")
-environment("R/duplicates")
-environment("R/annotation_graph")
-environment("R/viridis")
+use_package("viridis")
 
 # Data
   ## COSY
-matrice_cosy <- read.table("data/urine_synthese_cosy.csv", sep = ";", dec = '.',
-                           header = TRUE)
-usethis::use_data(matrice_cosy, internal = FALSE, overwrite = TRUE)
+# matrice_cosy <- read_csv_file("inst/extdata/urine_synthese_cosy.csv",
+#                               sep = ";", dec = '.', header = TRUE)
+# usethis::use_data(matrice_cosy, internal = FALSE, overwrite = TRUE)
 
   ## HMBC
-matrice_hmbc <- read.table("data/urine_synthese_hmbc.csv", sep = ";", dec = '.',
-                          header = TRUE)
-usethis::use_data(matrice_hmbc, internal = FALSE, overwrite = TRUE)
+# matrice_hmbc <- read.table("data/urine_synthese_hmbc.csv", sep = ";", dec = '.',
+#                           header = TRUE)
+# usethis::use_data(matrice_hmbc, internal = FALSE, overwrite = TRUE)
 
   ## HSQC
-matrice_hsqc <- read.table("data/urine_synthese_hsqc.csv", sep = ";", dec = '.',
-                          header = TRUE)
-usethis::use_data(matrice_hsqc, internal = FALSE, overwrite = TRUE)
+# matrice_hsqc <- read.table("data/urine_synthese_hsqc.csv", sep = ";", dec = '.',
+#                          header = TRUE)
+# usethis::use_data(matrice_hsqc, internal = FALSE, overwrite = TRUE)
 
   ## JRES
-matrice_jres <- read.table("data/urine_synthese_jres.csv", sep = ";", dec = '.',
-                          header = TRUE)
-usethis::use_data(matrice_jres, internal = FALSE, overwrite = TRUE)
+# matrice_jres <- read.table("data/urine_synthese_jres.csv", sep = ";", dec = '.',
+#                           header = TRUE)
+# usethis::use_data(matrice_jres, internal = FALSE, overwrite = TRUE)
 
   ## TOCSY
-matrice_tocsy <- read.table("data/urine_synthese_tocsy.csv", sep = ";", dec = '.',
-                           header = TRUE)
-usethis::use_data(matrice_tocsy, internal = FALSE, overwrite = TRUE)
+# matrice_tocsy <- read.table("data/urine_synthese_tocsy.csv", sep = ";", dec = '.',
+#                            header = TRUE)
+# usethis::use_data(matrice_tocsy, internal = FALSE, overwrite = TRUE)
 
 # usethis::use_version("patch") # numero versions code 0.0.1
 
 ## REFERENCE DATABASES
   ## COSY
-load("data/bdd_reference_cosy.rda")
+# db_cosy <- get_reference_database("COSY", bdd_standards = NULL, bdd_cosy)
+# load("data/bdd_reference_cosy.rda")
 # usethis::use_data(bdd_reference_cosy, internal = FALSE, overwrite = TRUE)
   ## DUPLICATES !!!
-BdDReference_COSY <- BdDReference_COSY[-c(2, 28)]
+# BdDReference_COSY <- BdDReference_COSY[-c(2, 28)]
 
   ## HMBC
-load("data/bdd_reference_hmbc.rda")
+# load("data/bdd_reference_hmbc.rda")
 # usethis::use_data(bdd_reference_hmbc, internal = FALSE, overwrite = TRUE)
-BdDReference_HMBC <- BdDReference_HMBC[-c(20)]
+# BdDReference_HMBC <- BdDReference_HMBC[-c(20)]
 
   ## HSQC
-load("data/bdd_reference_hsqc.rda")
+# load("data/bdd_reference_hsqc.rda")
 # usethis::use_data(bdd_reference_hsqc, internal = FALSE, overwrite = TRUE)
-BdDReference_HSQC <- BdDReference_HSQC[-c(22, 15)]
+# BdDReference_HSQC <- BdDReference_HSQC[-c(22, 15)]
 
   ## JRES
-load("data/bdd_reference_jres.rda")
+# load("data/bdd_reference_jres.rda")
 # usethis::use_data(bdd_reference_jres, internal = FALSE, overwrite = TRUE)
-BdDReference_JRES <- BdDReference_JRES[-c(37:41)]
+# BdDReference_JRES <- BdDReference_JRES[-c(37:41)]
 
   ## TOCSY
-load("data/bdd_reference_tocsy.rda")
+# load("data/bdd_reference_tocsy.rda")
 # usethis::use_data(bdd_reference_tocsy, internal = FALSE, overwrite = TRUE)
-BdDReference_TOCSY <- BdDReference_TOCSY[-c(38)]
+# BdDReference_TOCSY <- BdDReference_TOCSY[-c(38)]
 
 # usethis::use_cecill() n'existe pas
 cosy = 1
@@ -158,6 +147,17 @@ annotation_tocsy <- annotation_rmn_2d(matrice_complexe = matrice_tocsy,
                                      seuil_score = 0,
                                      unicite = "NO")
 annotation_tocsy[[3]]
+
+matrice_cosy <- read_csv_file("inst/extdata/urine_synthese_cosy.csv",
+                              sep = ";", dec = '.', header = TRUE)
+matrice_hmbc <- read_csv_file("inst/extdata/urine_synthese_hmbc.csv",
+                              sep = ";", dec = '.', header = TRUE)
+matrice_hsqc <- read_csv_file("inst/extdata/urine_synthese_hsqc.csv",
+                              sep = ";", dec = '.', header = TRUE)
+matrice_jres <- read_csv_file("inst/extdata/urine_synthese_jres.csv",
+                              sep = ";", dec = '.', header = TRUE)
+matrice_tocsy <- read_csv_file("inst/extdata/urine_synthese_tocsy.csv",
+                              sep = ";", dec = '.', header = TRUE)
 
 annotation_all <- annotation_rmn2d_all(cosy = 1, matrice_cosy = matrice_cosy,
                                        hmbc = 1, matrice_hmbc = matrice_hmbc,
