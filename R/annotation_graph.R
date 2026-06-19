@@ -12,27 +12,23 @@
 #' @export
 #'
 #' @examples
-#' \dontshow{
-#' raw_data <- read.table(system.file("data",
-#'                                    "urine_synthese_cosy.csv",
-#'                                    package = "barsa"),
-#'                        sep = ";",
-#'                        dec = '.',
-#'                        header = TRUE)
-#' annotated_data <- read.table(system.file("ext-data",
-#'                                          "cosy_assigned_peak_pairs.csv",
-#'                                          package = "barsa"),
-#'                              sep = ";",
-#'                              dec = '.',
-#'                              header = TRUE)
+#' \dontrun{
+#' raw_data <- system.file("ext-data",
+#'                         "raw_data.rda",
+#'                         package = "barsa")
+#' load(raw_data)
+#' annotated_data <- system.file("ext-data",
+#'                               "annotated_data.rda",
+#'                               package = "barsa")
+#' load(annotated_data)
 #' annotation_graph(raw_data,
 #'                  annotated_data,
 #'                  nom_sequence = "COSY")
 #' }
 #'
 annotation_graph <- function(raw_data, annotated_data, nom_sequence) {
-  d1_ppm <- annotated_data$ppm1
-  d2_ppm <- annotated_data$ppm2
+  d1_ppm <- annotated_data[, 1]
+  d2_ppm <- annotated_data[, 2]
   if (nom_sequence == "HSQC" || nom_sequence == "HMBC") {
     atome <- "13C"
     indice_positif <- 1
@@ -46,7 +42,7 @@ annotation_graph <- function(raw_data, annotated_data, nom_sequence) {
   ppm1 <- as.numeric(raw_data[, 2])
   ppm2 <- as.numeric(raw_data[, 3])
 
-  nom_metabolite <- str_to_lower(substr(annotated_data$Metabolite, 3, 5))
+  nom_metabolite <- str_to_lower(substr(annotated_data[, 4], 3, 5))
   if (nrow(annotated_data) > 0) {
     ## Taches de correlations
     # Matrice biologique + Annotations
@@ -54,7 +50,7 @@ annotation_graph <- function(raw_data, annotated_data, nom_sequence) {
                  round(max(as.numeric(raw_data[, 2]))))
     max_y <- max(round(max(as.numeric(raw_data[, 3]))) + indice_positif,
                  round(max(as.numeric(raw_data[, 3]))))
-    prob_score <- as.factor(round(annotated_data$score, 2))
+    prob_score <- as.factor(round(annotated_data[, 5], 2))
     lgr <- length(unique(prob_score))
     sp <- ggplot(raw_data, aes(x = ppm1, y = ppm2))
     sp <- sp + geom_point(size = 2) +

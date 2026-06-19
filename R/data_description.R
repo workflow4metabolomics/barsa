@@ -1,4 +1,4 @@
-#' Title Peak list of complex matrix aquired using the COSY pulse sequence
+#' Title Peak list of complex matrix acquired using the COSY pulse sequence
 #' \name{matrice_cosy}
 #' @format
 #' Data frame with 123 lines and 4 variables
@@ -15,7 +15,7 @@
 #' @keywords datasets
 #'
 #'
-#' Title Peak list of complex matrix aquired using the HMBC pulse sequence
+#' Title Peak list of complex matrix acquired using the HMBC pulse sequence
 #' \name{matrice_hmbc}
 #' @format
 #' Data frame with 112 lines and 4 variables
@@ -32,7 +32,7 @@
 #' @keywords datasets
 #'
 #'
-#' Title Peak list of complex matrix aquired using the HSQC pulse sequence
+#' Title Peak list of complex matrix acquired using the HSQC pulse sequence
 #' \name{matrice_hsqc}
 #' @format
 #' Data frame with 46 lines and 4 variables
@@ -49,7 +49,7 @@
 #' @keywords datasets
 #'
 #'
-#' Title Peak list of complex matrix aquired using the JRES pulse sequence
+#' Title Peak list of complex matrix acquired using the JRES pulse sequence
 #' \name{matrice_jres}
 #' @format
 #' Data frame with 181 lines and 4 variables
@@ -66,7 +66,7 @@
 #' @keywords datasets
 #'
 #'
-#' Title Peak list of complex matrix aquired using the TOCSY pulse sequence
+#' Title Peak list of complex matrix acquired using the TOCSY pulse sequence
 #' \name{matrice_tocsy}
 #' @format
 #' Data frame with 123 lines and 3 variables
@@ -83,7 +83,7 @@
 #' @keywords datasets
 #'
 #'
-#' Title Database of reference compounds aquired using the COSY pulse sequence
+#' Title Database of reference compounds acquired using the COSY pulse sequence
 #' \name{bdd_cosy}
 #' @format
 #' List of 90 data frames with x lines and 6 variables
@@ -102,7 +102,7 @@
 #' @keywords datasets
 #'
 #'
-#' Title Database of reference compounds aquired using the HMBC pulse sequence
+#' Title Database of reference compounds acquired using the HMBC pulse sequence
 #' \name{bdd_hmbc}
 #' @format
 #' List of 97 data frames with x lines and 6 variables
@@ -121,7 +121,7 @@
 #' @keywords datasets
 #'
 #'
-#' Title Database of reference compounds aquired using the HSQC pulse sequence
+#' Title Database of reference compounds acquired using the HSQC pulse sequence
 #' \name{bdd_hsqc}
 #' @format
 #' List of 109 data frames with x lines and 6 variables
@@ -140,7 +140,7 @@
 #' @keywords datasets
 #'
 #'
-#' Title Database of reference compounds aquired using the JRES pulse sequence
+#' Title Database of reference compounds acquired using the JRES pulse sequence
 #' \name{bdd_jres}
 #' @format
 #' List of 102 data frames with x lines and 6 variables
@@ -159,7 +159,7 @@
 #' @keywords datasets
 #'
 #'
-#' Title Database of reference compounds aquired using the TOCSY pulse sequence
+#' Title Database of reference compounds acquired using the TOCSY pulse sequence
 #' \name{bdd_tocsy}
 #' @format
 #' List of 94 data frames with x lines and 6 variables

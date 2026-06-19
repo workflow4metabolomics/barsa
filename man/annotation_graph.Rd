@@ -24,26 +24,18 @@ Title Graphical representation of annotated peak pairs in the raw spectrum
 The color of a dot depends on the presence score
 }
 \examples{
-#' \dontrun{
-raw_data <- read.table(system.file("data",
-                                   "urine_synthese_cosy.csv",
-                                   package = "barsa"),
-                       sep = ";",
-                       dec = '.',
-                       header = TRUE)
-annotated_data <- read.table(system.file("ext-data",
-                                         "cosy_assigned_peak_pairs.csv",
-                                         package = "barsa"),
-                             sep = ";",
-                             dec = '.',
-                             header = TRUE)
-p <- annotation_graph(
-   raw_data,
-   annotated_data,
-   nom_sequence = "COSY"
-)
-
-# Access to graph
-p
+\dontrun{
+raw_data <- system.file("ext-data",
+                        "raw_data.rda",
+                        package = "barsa")
+load(raw_data)
+annotated_data <- system.file("ext-data",
+                              "annotated_data.rda",
+                              package = "barsa")
+load(annotated_data)
+annotation_graph(raw_data,
+                 annotated_data,
+                 nom_sequence = "COSY")
 }
+
 }

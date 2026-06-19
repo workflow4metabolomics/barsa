@@ -14,7 +14,7 @@
 #'     \item \code{metabolites_all_unicite} - data.frame with one row per
 #'     multiple-assigned pair and 3 columns
 #'   }
-
+#'
 #' @export
 #'
 #' @examples
