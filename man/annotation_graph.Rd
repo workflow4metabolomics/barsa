@@ -27,7 +27,7 @@ The color of a dot depends on the presence score
 #' \dontrun{
 p <- annotation_graph(
    raw_data = matrice_cosy,
-   annotated_data = assigned_peak_pairs,
+   annotated_data = load("ext-data/cosy_assigned_peak_pairs.rda"),
    nom_sequence = "COSY"
 )
 
