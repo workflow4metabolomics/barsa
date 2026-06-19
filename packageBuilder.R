@@ -4,8 +4,6 @@ rm(list=ls())
 getwd()
 
 library (devtools)
-# library(ggplot2)
-# library(stringr)
 
 # create_package('.') # creation package avec repertoires necessaires
 
@@ -18,13 +16,12 @@ devtools::document()
 use_gpl3_license()
 
 # Needed libraries
-usethis::use_package("checkmate") # importation du package
-usethis::use_package("dplyr")
-usethis::use_package("ggplot2")
-# usethis::use_package("openxlsx")
-usethis::use_package("stringr")
-usethis::use_package("tidyr")
-usethis::use_package("testthat")
+use_package("checkmate") # importation du package
+use_package("dplyr")
+use_package("ggplot2")
+use_package("stringr")
+use_package("tidyr")
+use_package("testthat")
 
 # Functions
 # source("R/annotation.R")
