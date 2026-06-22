@@ -41,15 +41,22 @@ get_reference_database <- function(sequence, bdd_standards = NULL) {
   }
 
   sequence <- toupper(sequence)
-  nom_objet <- paste0("bdd_reference_", sequence, ".rda")
+
+  valid_sequences <- c("COSY", "HMBC", "HSQC", "JRES", "TOCSY")
+
+  if (!sequence %in% valid_sequences) {
+    stop(
+      "Unsupported NMR sequence: ", sequence,
+      ". Expected one of: ",
+      paste(valid_sequences, collapse = ", "),
+      call. = FALSE
+    )
+  }
+
+  nom_objet <- paste0("BdDReference_", sequence)
 
   env <- new.env(parent = emptyenv())
   utils::data(list = nom_objet, package = "barsa", envir = env)
 
-  if (!exists(nom_objet, envir = env, inherits = FALSE)) {
-    stop("The reference database ", nom_objet, " doesn't exist.")
-  }
-
   get(nom_objet, envir = env, inherits = FALSE)
 }
-

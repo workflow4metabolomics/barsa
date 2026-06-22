@@ -18,15 +18,18 @@ Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 RoxygenNote: 7.3.3
 Imports: 
+    checkmate,
+    dplyr,
     ggplot2,
     stringr,
+    testthat,
+    tidyr,
     viridis
 Depends: 
     R (>= 3.5)
 LazyData: true
 Suggests: 
     knitr,
-    rmarkdown,
-    testthat (>= 3.0.0)
+    rmarkdown
 VignetteBuilder: knitr
 Config/testthat/edition: 3

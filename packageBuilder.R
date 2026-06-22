@@ -103,8 +103,9 @@ matrice_complexe = matrice_cosy
 bdd_standards = BdDReference_COSY
 nom_sequence = "COSY"
 
-annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
-                                     bdd_standards = BdDReference_COSY,
+annotation_cosy <- annotation_rmn_2d(matrice_complexe = read_csv_file("inst/extdata/urine_synthese_cosy.csv",
+                                                                       sep = ";", dec = '.', header = TRUE),
+                                     bdd_standards = get_reference_database("cosy",  BdDReference_COSY),
                                      nom_sequence = "COSY",
                                      ppm1_tol = 0.01,
                                      ppm2_tol = 0.01,
