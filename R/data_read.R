@@ -33,6 +33,19 @@ read_csv_file <- function(file, sep = ";", dec = ",", header = TRUE) {
     stop("File does not exist: ", file, call. = FALSE)
   }
 
-  read.table(file, sep = sep,dec = dec, stringsAsFactors = FALSE,
+  if (!(sep %in% c(",", ";", "\t", "|", ":", " "))) {
+    stop("Column separator must be one of the following ',', ';', '\t', '|',
+         ':', ' '")
+  }
+
+  if (!(dec %in% c(",", "."))) {
+    stop("Decimal separator must be one of the following ',', '.'")
+  }
+
+  if (!(header %in% c(TRUE, FALSE))) {
+    stop("column header must be one of the following TRUE, FALSE")
+  }
+
+  read.table(file, sep = sep, dec = dec, stringsAsFactors = FALSE,
              header = header)
   }

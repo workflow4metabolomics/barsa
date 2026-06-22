@@ -54,7 +54,12 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
                                  ppm1_tol, ppm2_tol)
   common_met_ppm_all_list <- duplicates_pairs[[1]]
   metabolites_all_unicite <- duplicates_pairs[[2]]
-  common_ppm_list <- duplicates_pairs[[2]][, 1:2]
+
+  if (nrow(metabolites_all_unicite) == 0) {
+    common_ppm_list <- data.frame(ppm1 = numeric(), ppm2 = numeric())
+  } else {
+    common_ppm_list <- metabolites_all_unicite[, 1:2]
+  }
 
   liste_totale_2d_unicite <- assigned_peak_pairs[, 1:4]
   unicity_all <- liste_totale_2d_unicite
@@ -71,11 +76,24 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
     nb_occurence <- length(which_metabolite_unicity)
     unicity_nb_pairs_cor <- rbind.data.frame(unicity_nb_pairs_cor, nb_occurence)
   }
-  names(unicity_nb_pairs_cor) <- "annotated_pairs_count"
-  unicity_all <- data.frame(unicity_all, unicity_nb_pairs_cor)
+  if (nrow(unicity_all) == 0) {
+    unicity_all <- data.frame(
+      ppm1 = numeric(),
+      ppm2 = numeric(),
+      theoricalLength = numeric(),
+      Metabolite = character(),
+      annotated_pairs_count = numeric(),
+      score = numeric()
+    )
+  } else {
+    names(unicity_nb_pairs_cor) <- "annotated_pairs_count"
+    unicity_all <- data.frame(unicity_all, unicity_nb_pairs_cor)
 
-  unicity_all <- data.frame(unicity_all, score = unicity_all[, 5] /
-                              unicity_all[, 3])
+    unicity_all <- data.frame(
+      unicity_all,
+      score = unicity_all$annotated_pairs_count / unicity_all$theoricalLength
+    )
+  }
 
   ## Data creation with pairs and compound's's names assigned to several
   ## compounds

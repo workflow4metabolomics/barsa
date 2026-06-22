@@ -81,9 +81,10 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
             annotated_ppm_ref <- rbind(annotated_ppm_ref, annotated_ppm_list)
           }
         }
-      }, error = function(e) {
-        cat("End of file \n")
-      })
+      }#, error = function(e) {
+#        cat("End of file \n")
+#      }
+)
     }
 
     # At least one annotated pair
@@ -108,6 +109,17 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
                                                     score = presence_score)))
     }
   }
+  ## TEST OF EXISTENCE OF ssigned_peak_pairs: is there one annotated pair?
+  if (nrow(assigned_peak_pairs) == 0) {
+    return(data.frame(
+      ppm1 = numeric(),
+      ppm2 = numeric(),
+      theoricalLength = numeric(),
+      Metabolite = character(),
+      score = numeric()
+    ))
+  }
+
   assigned_peak_pairs[, 1:2] <- round(assigned_peak_pairs[, 1:2], 4)
 
   ## Ouputs
