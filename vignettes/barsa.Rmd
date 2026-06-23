@@ -30,6 +30,18 @@ output:
     toc_depth: '4'
 ---
 
+# R environment preparation
+
+```{r setup, class.source = 'fold-hide', warning = FALSE}
+remotes::install_github(
+  "mtremblayfr/barsa@master",
+  build_vignettes = TRUE
+)
+library(barsa)
+
+library(knitr)
+```
+
 ```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
@@ -53,23 +65,45 @@ Bi-dimensionnelle (2D) RMN can be used for metabolite identification. Informatio
 is split up in two dimensions, decreasing signal overlap. Several 2D sequences 
 exist. In 1H-1H COSY (Correlation SpectroscopY), up to 3 bounds 
 can be studied (Figure x). 1H-1H TOCSY (TOtal Correlation SpectroscopY) also study 1H-1H 
-correlations, but a same spin system (see Figure xx).
+correlations, but a same spin system (Figure x).
 
+```{r cosy_correlations}
 knitr::include_graphics(
   system.file("figures", "cosy_pulse_sequence.jpeg", package = "barsa")
 )
-![Figure x: 2D NMR TOCSY sequence]("tocsy_pulse_sequence.jpeg")
+```
+
+Figure x: Studied 1H-1H correlations in th 2D NMR COSY sequence
+
+```{r tocsy_correlations}
+knitr::include_graphics(
+  system.file("figures", "tocsy_pulse_sequence.jpeg", package = "barsa")
+)
+```
+Figure x: Studied 1H-1H correlations in th 2D NMR TOCSY sequence
+
 
 In the JRES (J-RESolved) sequence, chemical shits are along the x-axis (f2 
 dimension) and scalar coupling (f1 dimension) along the y-axis. 
- 
+
 Two sequences study 1H-13C correlations, via 1 bound (1H-13C HSQC, Heteronuclear 
 Single Quantum Coherence; Figure x) or via 2, 3 or 4 bounds (1H-13C HMBC, 
-Heteronuclear Multiple Bond Coherence; Figure X)
+Heteronuclear Multiple Bond Coherence; Figure x).
 
-![Figure x: 2D NMR HSQC sequence]("vignettes/hsqc_pulse_sequence.jpeg")
+```{r hsqc_correlations}
+knitr::include_graphics(
+  system.file("figures", "hsqc_pulse_sequence.jpeg", package = "barsa")
+)
+```
 
-![Figure x: 2D NMR HMBC sequence]("vignettes/hmbc_pulse_sequence.jpeg")
+Figure x: Studied 1H-13C correlations in th 2D NMR HSQC sequence
+
+```{r hmbc_correlations}
+knitr::include_graphics(
+  system.file("figures", "hmbc_pulse_sequence.jpeg", package = "barsa")
+)
+```
+Figure x: Studied 1H-13C correlations in th 2D NMR HMBC sequence
 
 Identification of discriminant metabolites is a crucial step in metabolic 
 studies to identify metabolic pathways disrupted by the stimulus. This annotation 
@@ -120,20 +154,12 @@ two-dimensional NMR spectra from biological matrices. The package compares
 experimental peak pairs against reference databases of known metabolites and 
 supports the following 2D NMR experiments: COSY, TOCSY, HSQC, HMBC, JRES. BARSA 
 can annotate a single NMR experiment or combine evidence from multiple 
-experiments to improve metabolite identification confidence.
+experiments to improve metabolite identification confidence. 
 
-# R environment preparation
-
-```{r setup, class.source = 'fold-hide', warning = FALSE}
-remotes::install_github(
-  "mtremblayfr/barsa@master",
-  build_vignettes = TRUE
-)
-library(barsa)
-
-library(knitr)
-opts_chunk$set(echo = TRUE)
-```
+A sample of a spiked synthesis urine is used as use-case of the barsa package. 
+This blank matrix (without unwanted compounds) is an in-house artificial sample 
+created to mimic mammal urine. Then 23 reference compounds with known but 
+different concentrations have been added to this synthetic urine.
 
 #  Input data format
 
@@ -174,19 +200,46 @@ dimensions respectively.
 
 # Annotation of a single 2D NMR experiment
 
-The function annotation_rmn_2d() annotates one NMR experiment using a reference 
-database. Above is an example with a COSY spectrum:
+The function annotation_rmn2d_all() can be used to annotate one or several NMR 
+experiment(s) using a reference database(s). Input parameters of this function 
+are:
+* cosy, hmbc, hsqc, jres and tocsy to choose which sequence(s) to use for 
+annotation. Default values is 0.
+* matrice_cosy, matrice_hmbc, matrice_hsqc, matrice_jres and matrice_tocsy: data 
+frame(s) created with csv file(s) including peak list(s) to annotate. Default 
+values is NULL.
+* tol_ppm1: tolerances on x-axis and y-axis(homonuclear sequences). Default value 
+is 0.01.
+* tol_ppm2_jres: tolerance on y-axis for JRES sequence.  Default value 
+is 0.002.
+* tol_ppm2_c: tolerance on y-axis (heteronuclear sequences). Default value 
+is 0.5.
+* seuil_score: threshold on presence score. Metabolites with score lower than 
+this threshold are removed from identified metabolites. Default value is 0.
+* unicite: pairs of peaks assigned to multiple metabolites are removed when YES. 
+Default value is NO.
+
+Below is an example to annotate a COSY spectrum:
 
 ```{r cosy_annotation}
-# data("BdDReference_COSY")
-annotation_cosy <- annotation_rmn_2d(
-  matrice_complexe = matrice_cosy,
-  bdd_standards = BdDReference_COSY,
-  nom_sequence = "COSY",
-  ppm1_tol = 0.01,
-  ppm2_tol = 0.01,
-  seuil_score = 0,
-  unicite = "NO"
+# Reaf of peak list to annotate
+matrice_cosy <- system.file(
+  "extdata",
+  "urine_synthese_cosy.csv",
+  package = "barsa"
 )
+matrice_cosy <- read_csv_file(matrice_cosy)
+print(dim(matrice_cosy))
 
+# Load of the reference database
+BdDReference_COSY <- get_reference_database("cosy",  BdDReference_COSY)
+
+# Annotation
+annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
+                                     bdd_standards = BdDReference_COSY,
+                                     nom_sequence = "COSY",
+                                     ppm1_tol = 0.01,
+                                     ppm2_tol = 0.01,
+                                     seuil_score = 0,
+                                     unicite = "NO")
 ```
