@@ -55,9 +55,10 @@ exist. In 1H-1H COSY (Correlation SpectroscopY), up to 3 bounds
 can be studied (Figure x). 1H-1H TOCSY (TOtal Correlation SpectroscopY) also study 1H-1H 
 correlations, but a same spin system (see Figure xx).
 
-![Figure x: 2D NMR COSY sequence]("vignettes/cosy_pulse_sequence.jpeg")
-
-![Figure x: 2D NMR TOCSY sequence]("vignettes/tocsy_pulse_sequence.jpeg")
+knitr::include_graphics(
+  system.file("figures", "cosy_pulse_sequence.jpeg", package = "barsa")
+)
+![Figure x: 2D NMR TOCSY sequence]("tocsy_pulse_sequence.jpeg")
 
 In the JRES (J-RESolved) sequence, chemical shits are along the x-axis (f2 
 dimension) and scalar coupling (f1 dimension) along the y-axis. 
@@ -114,11 +115,78 @@ MetaboHUB PeakForest database. To decrease false positive annotation, threshold
 on presence score and uniqueness on annotation of couples of peak can be applied. 
 A combined score is also computed when several sequences are used for annotation.
 
+barsa is an R package dedicated to the automatic annotation of complex 
+two-dimensional NMR spectra from biological matrices. The package compares 
+experimental peak pairs against reference databases of known metabolites and 
+supports the following 2D NMR experiments: COSY, TOCSY, HSQC, HMBC, JRES. BARSA 
+can annotate a single NMR experiment or combine evidence from multiple 
+experiments to improve metabolite identification confidence.
+
 # R environment preparation
 
 ```{r setup, class.source = 'fold-hide', warning = FALSE}
+remotes::install_github(
+  "mtremblayfr/barsa@master",
+  build_vignettes = TRUE
+)
 library(barsa)
+
 library(knitr)
 opts_chunk$set(echo = TRUE)
 ```
 
+#  Input data format
+
+barsa uses peak lists extracted from 2D NMR spectra, saved in '.csv' file. 
+Default parameters are ';' and '.' for columns and decimal separators 
+respectively. A peak list must contain at least three columns.
+
+```{r import_cosy_matrix}
+matrice_cosy <- system.file(
+  "extdata",
+  "urine_synthese_cosy.csv",
+  package = "barsa"
+)
+matrice_cosy <- read_csv_file(matrice_cosy)
+head(matrice_cosy)
+```
+
+# Database of reference compounds
+
+barsa is based on reference databases, which includes list of peak pairs 
+generated from reference compounds using one or more 2D NMR pulse sequence listed 
+above. barsa includes 5 reference databases extracted from PeakForest. User can 
+supply his own in-house. It must be included in a .rda object organized as a list
+whose each element is a data frame corresponding to a reference compound. The 
+two first columns must correspond to ppm on the F2 and F1 dimensions 
+respectively.
+
+```{r import_cosy_database}
+data("BdDReference_COSY")
+cat("Example of 2 elements of the reference database for the COSY pulse sequence \n")
+print(BdDReference_COSY[c(3, 10)])
+```
+
+This will load an data object of type `r class(BdDReference_COSY)` with
+`r length(BdDReference_COSY)` data frames corresponding to peak list of reference 
+compounds. The two first columns must correspond to ppm on the F2 and F1 
+dimensions respectively.
+
+# Annotation of a single 2D NMR experiment
+
+The function annotation_rmn_2d() annotates one NMR experiment using a reference 
+database. Above is an example with a COSY spectrum:
+
+```{r cosy_annotation}
+# data("BdDReference_COSY")
+annotation_cosy <- annotation_rmn_2d(
+  matrice_complexe = matrice_cosy,
+  bdd_standards = BdDReference_COSY,
+  nom_sequence = "COSY",
+  ppm1_tol = 0.01,
+  ppm2_tol = 0.01,
+  seuil_score = 0,
+  unicite = "NO"
+)
+
+```
