@@ -33,20 +33,13 @@ output:
 # R environment preparation
 
 ```{r setup, class.source = 'fold-hide', warning = FALSE}
-remotes::install_github(
-  "mtremblayfr/barsa@master",
-  build_vignettes = TRUE
-)
-library(barsa)
-
-library(knitr)
-```
-
-```{r, include = FALSE}
 knitr::opts_chunk$set(
   collapse = TRUE,
   comment = "#>"
 )
+
+library(barsa)
+library(knitr)
 ```
 
 # 2D NMR spectra annotation
@@ -170,8 +163,7 @@ respectively. A peak list must contain at least three columns.
 ```{r import_cosy_matrix}
 matrice_cosy <- system.file(
   "extdata",
-  "urine_synthese_cosy.csv",
-  package = "barsa"
+  "urine_synthese_cosy.csv"
 )
 matrice_cosy <- read_csv_file(matrice_cosy)
 head(matrice_cosy)
