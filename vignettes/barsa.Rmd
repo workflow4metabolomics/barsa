@@ -55,7 +55,6 @@ library(barsa)
 library(knitr)
 ```
 
-
 # 2D NMR spectra annotation
 
 Metabolomic studies aim at comparing metabolic profiles from organisms exposed 
@@ -183,10 +182,11 @@ supports the following 2D NMR experiments: COSY, TOCSY, HSQC, HMBC, JRES. BARSA
 can annotate a single NMR experiment or combine evidence from multiple 
 experiments to improve metabolite identification confidence. 
 
-A sample of a spiked synthesis urine is used as use-case of the barsa package. 
-This blank matrix (without unwanted compounds) is an in-house artificial sample 
-created to mimic mammal urine. Then 23 reference compounds with known but 
-different concentrations have been added to this synthetic urine.
+A sample of a spiked synthesis urine is used as use-case for annotation based on 
+a single 2D sequence. This blank matrix (without unwanted compounds) is an 
+in-house artificial sample created to mimic mammal urine. Then 23 reference 
+compounds with known but different concentrations have been added to this 
+synthetic urine.
 
 #  Input data format
 
@@ -236,23 +236,29 @@ This will load an data object of type `r class(BdDReference_COSY)` with
 compounds. The two first columns of data frames must correspond to ppm on the F2 
 and F1 dimensions respectively.
 
-# Annotation of a single 2D NMR experiment
+# Annotation of spectrum from a complex biological sample based a single experiment
 
 The function annotation_rmn_2d() can be used to annotate one NMR experiment 
 using a reference database. Input parameters of this function 
 are:
-* matrice_complexe: data frame created with csv file including peak list to 
+
+* **matrice_complexe**: data frame created with csv file including peak list to 
 annotate.
-* bdd_standards: list of data frames (see above for an example of reference 
+
+* **bdd_standards**: list of data frames (see above for an example of reference 
 database).
-* nom_sequence: name of the NMR experiment used for annotation. Values in 
+
+* **nom_sequence**: name of the NMR experiment used for annotation. Values in 
 "COSY", HMBC, HSQC, JRES or TOCSY.
-* tol_ppm1 and ppm2_tol: tolerances on x-axis and y-axis respectively. Default 
+
+* **tol_ppm1** and **ppm2_tol**: tolerances on x-axis and y-axis respectively. Default 
 values are 0.01. For JRES or heteronuclear sequences, set ppm2_tol to 0.002 or 
 0.5 respectively.
-* seuil_score: threshold on presence score. Metabolites with score lower than 
+
+* **seuil_score**: threshold on presence score. Metabolites with score lower than 
 this threshold are removed from identified metabolites. Default value is 0.
-* unicite: pairs of peaks assigned to multiple metabolites are removed when YES. 
+
+* **unicite** : pairs of peaks assigned to multiple metabolites are removed when YES. 
 Default value is NO.
 
 Below is an example to annotate a COSY spectrum:
@@ -293,7 +299,7 @@ peaks (`r names(annotation_cosy)[1]`), pairs of peaks with multiple assignments
 (`r names(annotation_cosy)[2]`) and a graphical display of raw spectrum with 
 annotated spots (`r names(annotation_cosy)[3]`).
 
-`r names(annotation_cosy)[1]` is a data frame:
+*`r names(annotation_cosy)[1]`* is a data frame:
 
 ```{r cosy_annotation_assigned_peaks}
 knitr::opts_chunk$set(
@@ -318,7 +324,7 @@ between the number of annotated pairs and the theoretical number of peaks.
 ## Duplicate assignments
 
 Some peak pairs may be assigned to several reference compounds. The 
-`r names(annotation_cosy)[2]` data frame lists ambiguous assignments that may 
+*`r names(annotation_cosy)[2]`* data frame lists ambiguous assignments that may 
 require expert validation.
 
 ```{r cosy_annotation_duplicates}
@@ -332,9 +338,12 @@ kable(annotation_cosy[[2]])
 
 ## Visualization
 
-`r names(annotation_cosy)[3]` displays:
+*`r names(annotation_cosy)[3]`* displays:
+
 * experimental peaks
+
 * annotated peaks
+
 * assigned metabolite names.
 
 ```{r cosy_graph}

@@ -22,15 +22,15 @@ les variables suivantes :
 \item{source}{Source de l'information, lorsque disponible.}
 }
 
-An object of class \code{list} of length 92.
+An object of class \code{list} of length 90.
 
-An object of class \code{list} of length 98.
+An object of class \code{list} of length 97.
 
-An object of class \code{list} of length 111.
+An object of class \code{list} of length 109.
 
-An object of class \code{list} of length 107.
+An object of class \code{list} of length 102.
 
-An object of class \code{list} of length 95.
+An object of class \code{list} of length 94.
 }
 \source{
 Données internes de référence du package.
