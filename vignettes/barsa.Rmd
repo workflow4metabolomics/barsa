@@ -30,6 +30,14 @@ output:
     toc_depth: '4'
 ---
 
+# Package installation
+
+```{r installation}
+# TO RUN ONCE ONLY
+# install.packages("remotes")
+# remotes::install_github("mtremblayfr/barsa")
+```
+
 # R environment preparation
 
 ```{r setup, class.source = 'fold-hide', warning = FALSE}
@@ -41,6 +49,7 @@ knitr::opts_chunk$set(
 library(barsa)
 library(knitr)
 ```
+
 
 # 2D NMR spectra annotation
 
@@ -163,10 +172,12 @@ respectively. A peak list must contain at least three columns.
 ```{r import_cosy_matrix}
 matrice_cosy <- system.file(
   "extdata",
-  "urine_synthese_cosy.csv"
+  "urine_synthese_cosy.csv", 
+  package = "barsa",
+  mustWork = TRUE
 )
 matrice_cosy <- read_csv_file(matrice_cosy)
-head(matrice_cosy)
+kable(head(matrice_cosy))
 ```
 
 # Database of reference compounds
@@ -182,30 +193,27 @@ respectively.
 ```{r import_cosy_database}
 data("BdDReference_COSY")
 cat("Example of 2 elements of the reference database for the COSY pulse sequence \n")
-print(BdDReference_COSY[c(3, 10)])
+BdDReference_COSY[c(3, 10)]
 ```
-
 This will load an data object of type `r class(BdDReference_COSY)` with
-`r length(BdDReference_COSY)` data frames corresponding to peak list of reference 
-compounds. The two first columns must correspond to ppm on the F2 and F1 
-dimensions respectively.
+`r length(BdDReference_COSY)` data frames corresponding to peak lists of reference 
+compounds. The two first columns of data frames must correspond to ppm on the F2 
+and F1 dimensions respectively.
 
 # Annotation of a single 2D NMR experiment
 
-The function annotation_rmn2d_all() can be used to annotate one or several NMR 
-experiment(s) using a reference database(s). Input parameters of this function 
+The function annotation_rmn_2d() can be used to annotate one NMR experiment 
+using a reference database. Input parameters of this function 
 are:
-* cosy, hmbc, hsqc, jres and tocsy to choose which sequence(s) to use for 
-annotation. Default values is 0.
-* matrice_cosy, matrice_hmbc, matrice_hsqc, matrice_jres and matrice_tocsy: data 
-frame(s) created with csv file(s) including peak list(s) to annotate. Default 
-values is NULL.
-* tol_ppm1: tolerances on x-axis and y-axis(homonuclear sequences). Default value 
-is 0.01.
-* tol_ppm2_jres: tolerance on y-axis for JRES sequence.  Default value 
-is 0.002.
-* tol_ppm2_c: tolerance on y-axis (heteronuclear sequences). Default value 
-is 0.5.
+* matrice_complexe: data frame created with csv file including peak list to 
+annotate.
+* bdd_standards: list of data frames (see above for an example of reference 
+database).
+* nom_sequence: name of the NMR experiment used for annotation. Values in 
+"COSY", HMBC, HSQC, JRES or TOCSY.
+* tol_ppm1 and ppm2_tol: tolerances on x-axis and y-axis respectively. Default 
+values are 0.01. For JRES or heteronuclear sequences, set ppm2_tol to 0.002 or 
+0.5 respectively.
 * seuil_score: threshold on presence score. Metabolites with score lower than 
 this threshold are removed from identified metabolites. Default value is 0.
 * unicite: pairs of peaks assigned to multiple metabolites are removed when YES. 
@@ -217,14 +225,14 @@ Below is an example to annotate a COSY spectrum:
 # Reaf of peak list to annotate
 matrice_cosy <- system.file(
   "extdata",
-  "urine_synthese_cosy.csv",
-  package = "barsa"
+  "urine_synthese_cosy.csv", 
+  package = "barsa",
+  mustWork = TRUE
 )
 matrice_cosy <- read_csv_file(matrice_cosy)
-print(dim(matrice_cosy))
 
 # Load of the reference database
-BdDReference_COSY <- get_reference_database("cosy",  BdDReference_COSY)
+data(BdDReference_COSY)
 
 # Annotation
 annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
@@ -234,4 +242,49 @@ annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
                                      ppm2_tol = 0.01,
                                      seuil_score = 0,
                                      unicite = "NO")
+```
+
+## Results
+
+The function returns a `r class(annotation_cosy)` with 
+`r length(annotation_cosy)` objects corresponding respectively assigned pairs of 
+peaks (`r names(annotation_cosy)[1]`), pairs of peaks with multiple assignments 
+(`r names(annotation_cosy)[2]`) and a graphical display of raw spectrum with 
+annotated spots (`r names(annotation_cosy)[3]`).
+
+`r names(annotation_cosy)[1]` is a data frame:
+
+```{r cosy_annotation_assigned_peaks}
+kable(annotation_cosy[[1]][1:5, ])
+table_description <- data.frame(Column = names(annotation_cosy[[1]]),
+                                Description = c("Chemical shift on F2 dimension",
+                                                "Chemical shift on F1 dimension",
+                                                "Number of expected peaks",
+                                                "Annotated metabolite",
+                                                "Presence score"))
+kable(table_description)
+```
+
+The presence score is calculated as the ratio, for a given reference compound, 
+between the number of annotated pairs and the theoretical number of peaks.
+
+## Duplicate assignments
+
+Some peak pairs may be assigned to several reference compounds. The 
+`r names(annotation_cosy)[2]` data frame lists ambiguous assignments that may 
+require expert validation.
+
+```{r cosy_annotation_duplicates}
+kable(annotation_cosy[[2]])
+```
+
+## Visualization
+
+`r names(annotation_cosy)[3]` displays:
+* experimental peaks
+* annotated peaks
+* assigned metabolite names.
+
+```{r cosy_graph}
+print(annotation_cosy[[3]])
 ```
