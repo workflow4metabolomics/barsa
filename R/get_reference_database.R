@@ -1,5 +1,7 @@
-#' Database with pairs of peaks lists for reference compounds to use for
-#' annotation
+#' Loading a Database
+#'
+#' Loading a Database with pairs of peaks lists for reference compounds to use
+#' for annotation. This Database can be supplied by users.
 #'
 #' @param sequence character string of th NMR pulse sequence.
 #' Values in: `"COSY"`, `"HMBC"`, `"HSQC"`, `"JRES"` ou `"TOCSY"`

@@ -2,7 +2,7 @@
 % Please edit documentation in R/annotation_rmn2d_all.R
 \name{annotation_rmn2d_all}
 \alias{annotation_rmn2d_all}
-\title{Annotation of complex 2D NMR sprectra from one or several 2D experiences}
+\title{2D NMR multiple annotations}
 \usage{
 annotation_rmn2d_all(
   cosy = 0,
@@ -25,30 +25,29 @@ annotation_rmn2d_all(
 \arguments{
 \item{cosy}{boolean indicating if COSY experience should be used to annotate}
 
-\item{matrice_cosy}{data frame with pairs of COSY experience for complex matrix
-if COSY is used for annotation}
+\item{matrice_cosy}{data frame with pairs of peaks for COSY experience for
+complex matrix if COSY is used for annotation}
 
 \item{hmbc}{boolean indicating if HMBC experience should be used to annotate}
 
-\item{matrice_hmbc}{data frame with pairs of HMBC experience for complex matrix
-if HMBC is used for annotation}
+\item{matrice_hmbc}{data frame with pairs of peaks for HMBC experience for
+complex matrix if HMBC is used for annotation}
 
 \item{hsqc}{boolean indicating if HSQC experience should be used to annotate}
 
-\item{matrice_hsqc}{data frame with pairs of HSQC experience for complex matrix
-if HSQC is used for annotation}
+\item{matrice_hsqc}{data frame with pairs of peaks for HSQC experience for
+complex matrix if HSQC is used for annotation}
 
 \item{jres}{boolean indicating if JRES experience should be used to annotate}
 
-\item{matrice_jres}{data frame with pairs of JRES experience for complex matrix
-if JRES is used for annotation}
+\item{matrice_jres}{data frame with pairs of peaks for JRES experience for
+complex matrix if JRES is used for annotation}
 
 \item{tocsy}{boolean indicating if TOCSY experience should be used to
 annotate}
 
-\item{matrice_tocsy}{data frame with pairs of TOCSY experience for complex
-matrix
-if TOCSY is used for annotation}
+\item{matrice_tocsy}{data frame with pairs of peaks for TOCSY experience for
+complex matrix if TOCSY is used for annotation}
 
 \item{tol_ppm1}{tolerance allowed on x-axis for ppm matching}
 
@@ -78,6 +77,7 @@ presence score (computed from each NMR experience)
 }
 \description{
 Annotation of complex 2D NMR sprectra from one or several 2D experiences
+based on databases of reference compounds.
 }
 \examples{
 \dontrun{

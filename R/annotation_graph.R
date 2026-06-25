@@ -1,5 +1,7 @@
-#' Title Graphical representation of annotated peak pairs in the raw spectrum
-#' The color of a dot depends on the presence score
+#' Annotation graphical display
+#'
+#' Graphical representation of annotated peak pairs in the raw spectrum.
+#' The color of a dot depends on the presence score.
 #'
 #' @param raw_data data.frame with pairs of ppm to annotate
 #' @param annotated_data data.farme with annotated metabolites +/- compounds
@@ -8,8 +10,6 @@
 #' @param nom_sequence 2D NMR to use for annotation
 #'
 #' @returns an object from the ggplot2 library
-#'
-#' @export
 #'
 #' @importFrom stringr str_to_lower
 #' @importFrom ggplot2 ggplot

@@ -2,8 +2,7 @@
 % Please edit documentation in R/get_reference_database.R
 \name{get_reference_database}
 \alias{get_reference_database}
-\title{Database with pairs of peaks lists for reference compounds to use for
-annotation}
+\title{Loading a Database}
 \usage{
 get_reference_database(sequence, bdd_standards = NULL)
 }
@@ -18,8 +17,8 @@ inner database based on peakforest is used.}
 A list of data frames with pairs of peaks for each reference compound
 }
 \description{
-Database with pairs of peaks lists for reference compounds to use for
-annotation
+Loading a Database with pairs of peaks lists for reference compounds to use
+for annotation. This Database can be supplied by users.
 }
 \details{
 Databases included in the package coming from a request to the METABOHUB

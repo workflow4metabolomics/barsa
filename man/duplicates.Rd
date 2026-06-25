@@ -2,7 +2,7 @@
 % Please edit documentation in R/duplicates.R
 \name{duplicates}
 \alias{duplicates}
-\title{Title Search for pairs of peaks assigned to multiple compounds in the DB}
+\title{Multiple assignments}
 \usage{
 duplicates(
   assigned_peak_pairs,
@@ -31,7 +31,10 @@ multiple-assigned pair and 3 columns
 }}
 }
 \description{
-Title Search for pairs of peaks assigned to multiple compounds in the DB
+Search for pairs of peaks corresponding to multiple reference compounds in
+the database. Search is preformed in an interval centered around peaks of
+pairs. The interval boundaries are calculated based on the tolerance allowed
+by the user.
 }
 \examples{
 \dontrun{

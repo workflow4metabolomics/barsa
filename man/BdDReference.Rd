@@ -8,21 +8,19 @@
 \alias{BdDReference_HSQC}
 \alias{BdDReference_JRES}
 \alias{BdDReference_TOCSY}
-\title{Bases de données de référence RMN 2D}
+\title{2D NMR databases}
 \format{
-Chaque objet est une liste. Chaque élément de la liste correspond
-à un métabolite ou composé de référence et contient un \code{data.frame} avec
-les variables suivantes :
+A list of reference databases. Each element is a data frame with the
+following variables:
 \describe{
-\item{ppm.dim1}{Déplacement chimique, en ppm, dans la première dimension.}
-\item{ppm.dim2}{Déplacement chimique, en ppm, dans la deuxième dimension.}
-\item{i}{Intensité du signal ou de la corrélation RMN.}
-\item{annotation}{Annotation de la corrélation ou du signal, par exemple les noyaux ou protons impliqués.}
-\item{type}{Type de corrélation ou de signal.}
-\item{source}{Source de l'information, lorsque disponible.}
+\item{ppm1}{Chemical shift in the first dimension.}
+\item{ppm2}{Chemical shift in the second dimension.}
+\item{i}{Signal intensity or NMR correlation. Optional.}
+\item{annotation}{Annotation of correlation or signal, for example the
+corresponding atom or correlation label.}
+\item{type}{Type of correlation or signal. Optional.}
+\item{source}{Information source, when available. Optional.}
 }
-
-An object of class \code{list} of length 90.
 
 An object of class \code{list} of length 97.
 
@@ -31,9 +29,6 @@ An object of class \code{list} of length 109.
 An object of class \code{list} of length 102.
 
 An object of class \code{list} of length 94.
-}
-\source{
-Données internes de référence du package.
 }
 \usage{
 BdDReference_COSY
@@ -47,27 +42,17 @@ BdDReference_JRES
 BdDReference_TOCSY
 }
 \description{
-Bases de données de références utilisées pour l'identification de
-métabolites à partir de différentes séquences RMN 2D.
+Description of reference Databases used for annotation of 2D NMR spectra.
 }
 \details{
-Les objets documentés correspondent à cinq séquences RMN 2D différentes :
+The package includes reference databases for COSY, HMBC, HSQC, JRES and TOCSY
+experiments.
 \describe{
-\item{\code{BdDReference_COSY}}{Base de référence pour les corrélations COSY.}
-\item{\code{BdDReference_HMBC}}{Base de référence pour les corrélations HMBC.}
-\item{\code{BdDReference_HSQC}}{Base de référence pour les corrélations HSQC.}
-\item{\code{BdDReference_JRES}}{Base de référence pour les données JRES.}
-\item{\code{BdDReference_TOCSY}}{Base de référence pour les corrélations TOCSY.}
+\item{\code{BdDReference_COSY}}{Reference database for COSY experiments.}
+\item{\code{BdDReference_HMBC}}{Reference database for HMBC experiments.}
+\item{\code{BdDReference_HSQC}}{Reference database for HSQC experiments.}
+\item{\code{BdDReference_JRES}}{Reference database for JRES experiments.}
+\item{\code{BdDReference_TOCSY}}{Reference database for TOCSY experiments.}
 }
-
-Les noms des éléments de chaque liste correspondent aux noms des
-métabolites ou composés de référence.
-}
-\examples{
-data(BdDReference_COSY)
-length(BdDReference_COSY)
-names(BdDReference_COSY)[1:5]
-head(BdDReference_COSY[[1]])
-
 }
 \keyword{datasets}

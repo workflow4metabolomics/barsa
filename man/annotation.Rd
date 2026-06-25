@@ -2,9 +2,7 @@
 % Please edit documentation in R/annotation.R
 \name{annotation}
 \alias{annotation}
-\title{Annotation of 2D NMR spectrum from complex biological matrix
-based on DB of reference compounds
-For a single NMR experience}
+\title{Peak pairs comparison}
 \usage{
 annotation(
   matrice_complexe,
@@ -32,9 +30,10 @@ data.frame with n rows (number of assigned pairs of peaks) and
 5 columns (ppm1, ppm2, theoricalLength, Metabolite, score)
 }
 \description{
-Annotation of 2D NMR spectrum from complex biological matrix
-based on DB of reference compounds
-For a single NMR experience
+Comparison of peak pairs from one 2D NMR spectrum and peak pairs from
+reference compounds included in a database. Search is preformed in an interval
+centered around peaks of pairs. The interval boundaries are calculated based
+on the tolerance allowed by the user.
 }
 \examples{
 \dontrun{

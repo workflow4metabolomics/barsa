@@ -2,8 +2,7 @@
 % Please edit documentation in R/annotation_graph.R
 \name{annotation_graph}
 \alias{annotation_graph}
-\title{Title Graphical representation of annotated peak pairs in the raw spectrum
-The color of a dot depends on the presence score}
+\title{Annotation graphical display}
 \usage{
 annotation_graph(raw_data, annotated_data, nom_sequence)
 }
@@ -20,8 +19,8 @@ pairs assigned to multiple compounds}
 an object from the ggplot2 library
 }
 \description{
-Title Graphical representation of annotated peak pairs in the raw spectrum
-The color of a dot depends on the presence score
+Graphical representation of annotated peak pairs in the raw spectrum.
+The color of a dot depends on the presence score.
 }
 \examples{
 \dontrun{

@@ -1,5 +1,7 @@
-#' Annotation of 2D NMR spectrum from complex biological matrix
-#' based on DB of reference compounds
+#' 2D NMR single annotation
+#'
+#' Annotation of 2D NMR spectrum from complex biological matrix, based on DB of
+#' reference compounds
 #' For a single NMR experience
 #'
 #' @param matrice_complexe data.frame with pairs of ppm to annotate

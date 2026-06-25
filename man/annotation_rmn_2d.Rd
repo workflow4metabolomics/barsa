@@ -2,9 +2,7 @@
 % Please edit documentation in R/annotation_rmn2d_one.R
 \name{annotation_rmn_2d}
 \alias{annotation_rmn_2d}
-\title{Annotation of 2D NMR spectrum from complex biological matrix
-based on DB of reference compounds
-For a single NMR experience}
+\title{2D NMR single annotation}
 \usage{
 annotation_rmn_2d(
   matrice_complexe,
@@ -44,8 +42,8 @@ peaks assigned to multiple compounds
 }
 }
 \description{
-Annotation of 2D NMR spectrum from complex biological matrix
-based on DB of reference compounds
+Annotation of 2D NMR spectrum from complex biological matrix, based on DB of
+reference compounds
 For a single NMR experience
 }
 \examples{

@@ -1,6 +1,9 @@
-#' Annotation of 2D NMR spectrum from complex biological matrix
-#' based on DB of reference compounds
-#' For a single NMR experience
+#' Peak pairs comparison
+#'
+#' Comparison of peak pairs from one 2D NMR spectrum and peak pairs from
+#' reference compounds included in a database. Search is preformed in an interval
+#' centered around peaks of pairs. The interval boundaries are calculated based
+#' on the tolerance allowed by the user.
 #'
 #' @param matrice_complexe data.frame with pairs of ppm to annotate
 #' @param bdd_standards R object containing a list of peak list of

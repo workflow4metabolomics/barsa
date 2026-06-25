@@ -1,4 +1,9 @@
-#' Title Search for pairs of peaks assigned to multiple compounds in the DB
+#' Multiple assignments
+#'
+#' Search for pairs of peaks corresponding to multiple reference compounds in
+#' the database. Search is preformed in an interval centered around peaks of
+#' pairs. The interval boundaries are calculated based on the tolerance allowed
+#' by the user.
 #'
 #' @param assigned_peak_pairs data.frame with n rows (number of assigned pairs
 #' of peaks) and 5 columns (ppm1, ppm2, theoricalLength, Metabolite, score)

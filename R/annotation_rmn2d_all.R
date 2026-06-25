@@ -3,7 +3,10 @@ mean_rm_na <- function(x) {
   round(mean(x, na.rm = TRUE), 4)
 }
 
+#' 2D NMR multiple annotations
+#'
 #' Annotation of complex 2D NMR sprectra from one or several 2D experiences
+#' based on databases of reference compounds.
 #'
 #' @param cosy boolean indicating if COSY experience should be used to annotate
 #' @param matrice_cosy data frame with pairs of peaks for COSY experience for
@@ -207,10 +210,12 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                                        averageScore > seuil_score, ]
   }
 
-  list(COSY = annotation_cosy,
-       HMBC = annotation_hmbc,
-       HSQC = annotation_hsqc,
-       JRES = annotation_jres,
-       TOCSY = annotation_tocsy,
-       combination = exp_combi_avg_score_seuil)
+  result <- list(COSY = annotation_cosy,
+                HMBC = annotation_hmbc,
+                HSQC = annotation_hsqc,
+                JRES = annotation_jres,
+                TOCSY = annotation_tocsy,
+                combination = exp_combi_avg_score_seuil)
+  result <- result[c(which_sequence_na, 6)]
+  result
 }
