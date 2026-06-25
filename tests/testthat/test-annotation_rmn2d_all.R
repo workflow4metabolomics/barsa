@@ -1,181 +1,148 @@
-test_that("mean_rm_na calcule une moyenne sans NA arrondie à 4 décimales", {
-  expect_equal(mean_rm_na(c(1, 2, NA, 4)), 2.3333)
-  expect_equal(mean_rm_na(c(0.123456, NA)), 0.1235)
-})
+test_that("annotation_rmn2d_all retourne seulement les séquences demandées et combination", {
+  testthat::local_mocked_bindings(
+    get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
-test_that("annotation_rmn2d_all retourne les sorties attendues sans expérience", {
-  res <- annotation_rmn2d_all()
+    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+                                 ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      list(
+        assigned_peak = data.frame(
+          Metabolite = c("Alanine", "Glucose"),
+          score = c(0.8, 0.4)
+        )
+      )
+    },
 
-  expect_type(res, "list")
-  expect_named(res, c("COSY", "HMBC", "HSQC", "JRES", "TOCSY", "combination"))
-  expect_s3_class(res$COSY, "data.frame")
-  expect_s3_class(res$combination, "data.frame")
-  expect_equal(nrow(res$combination), 0)
-})
-
-test_that("annotation_rmn2d_all fonctionne avec une seule expérience COSY", {
-  skip_if_not(exists("BdDReference_COSY"), "BdDReference_COSY indisponible")
-
-  matrice_cosy <- data.frame(
-    id = 1,
-    ppm2 = BdDReference_COSY[[1]][1, 1],
-    ppm1 = BdDReference_COSY[[1]][1, 2]
+#    BdDReference_COSY = NULL,
+#    BdDReference_HMBC = NULL,
+    .package = "barsa"
   )
 
   res <- annotation_rmn2d_all(
     cosy = 1,
-    matrice_cosy = matrice_cosy,
-    seuil_score = 0,
-    unicite = "NO"
-  )
-
-  expect_type(res, "list")
-  expect_s3_class(res$COSY$assigned_peak, "data.frame")
-  expect_s3_class(res$combination, "data.frame")
-
-  # Avec une seule expérience, la combinaison reste vide dans la fonction actuelle
-  expect_equal(nrow(res$combination), 0)
-})
-
-test_that("annotation_rmn2d_all fonctionne avec HMBC seul", {
-  skip_if_not(exists("BdDReference_HMBC"), "BdDReference_HMBC indisponible")
-
-  matrice_hmbc <- data.frame(
-    id = 1,
-    ppm2 = BdDReference_HMBC[[1]][1, 1],
-    ppm1 = BdDReference_HMBC[[1]][1, 2]
-  )
-
-  res <- annotation_rmn2d_all(
+    matrice_cosy = data.frame(),
     hmbc = 1,
-    matrice_hmbc = matrice_hmbc,
+    matrice_hmbc = data.frame(),
     seuil_score = 0,
     unicite = "NO"
   )
 
-  expect_type(res$HMBC, "list")
+  expect_named(res, c("COSY", "HMBC", "combination"))
+  expect_s3_class(res$COSY$assigned_peak, "data.frame")
   expect_s3_class(res$HMBC$assigned_peak, "data.frame")
-})
-
-test_that("annotation_rmn2d_all fonctionne avec HSQC seul", {
-  skip_if_not(exists("BdDReference_HSQC"), "BdDReference_HSQC indisponible")
-
-  matrice_hsqc <- data.frame(
-    id = 1,
-    ppm2 = BdDReference_HSQC[[1]][1, 1],
-    ppm1 = BdDReference_HSQC[[1]][1, 2]
-  )
-
-  res <- annotation_rmn2d_all(
-    hsqc = 1,
-    matrice_hmbc = matrice_hsqc,
-    seuil_score = 0,
-    unicite = "NO"
-  )
-
-  expect_type(res$HSQC, "list")
-  expect_s3_class(res$HSQC$assigned_peak, "data.frame")
-})
-
-test_that("annotation_rmn2d_all fonctionne avec JRES seul", {
-  skip_if_not(exists("BdDReference_JRES"), "BdDReference_JRES indisponible")
-
-  matrice_jres <- data.frame(
-    id = 1,
-    ppm2 = BdDReference_JRES[[1]][1, 1],
-    ppm1 = BdDReference_JRES[[1]][1, 2]
-  )
-
-  res <- annotation_rmn2d_all(
-    jres = 1,
-    matrice_jres = matrice_jres,
-    seuil_score = 0,
-    unicite = "NO"
-  )
-
-  expect_type(res$JRES, "list")
-  expect_s3_class(res$JRES$assigned_peak, "data.frame")
-})
-
-test_that("annotation_rmn2d_all calcule une combinaison avec deux expériences", {
-  skip_if_not(exists("BdDReference_COSY"), "BdDReference_COSY indisponible")
-  skip_if_not(exists("BdDReference_TOCSY"), "BdDReference_TOCSY indisponible")
-
-  matrice_cosy <- data.frame(
-    id = 1,
-    ppm2 = BdDReference_COSY[[1]][1, 1],
-    ppm1 = BdDReference_COSY[[1]][1, 2]
-  )
-
-  matrice_tocsy <- data.frame(
-    id = 1,
-    ppm2 = BdDReference_TOCSY[[1]][1, 1],
-    ppm1 = BdDReference_TOCSY[[1]][1, 2]
-  )
-
-  res <- annotation_rmn2d_all(
-    cosy = 1,
-    matrice_cosy = matrice_cosy,
-    tocsy = 1,
-    matrice_tocsy = matrice_tocsy,
-    seuil_score = 0,
-    unicite = "NO"
-  )
-
   expect_s3_class(res$combination, "data.frame")
-  expect_true(all(c("Metabolite", "averageScore") %in% names(res$combination)))
 })
 
-test_that("annotation_rmn2d_all applique le seuil_score sur averageScore", {
-  skip_if_not(exists("BdDReference_COSY"), "BdDReference_COSY indisponible")
-  skip_if_not(exists("BdDReference_TOCSY"), "BdDReference_TOCSY indisponible")
+test_that("combination contient les scores par sequence et averageScore", {
+  testthat::local_mocked_bindings(
+    get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
-  matrice_cosy <- data.frame(
-    id = 1,
-    ppm2 = BdDReference_COSY[[1]][1, 1],
-    ppm1 = BdDReference_COSY[[1]][1, 2]
-  )
+    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+                                 ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      if (nom_sequence == "COSY") {
+        assigned <- data.frame(
+          Metabolite = c("Alanine", "Glucose"),
+          score = c(0.8, 0.4)
+        )
+      } else if (nom_sequence == "HMBC") {
+        assigned <- data.frame(
+          Metabolite = c("Alanine", "Citrate"),
+          score = c(0.6, 0.9)
+        )
+      }
 
-  matrice_tocsy <- data.frame(
-    id = 1,
-    ppm2 = BdDReference_TOCSY[[1]][1, 1],
-    ppm1 = BdDReference_TOCSY[[1]][1, 2]
+      list(assigned_peak = assigned)
+    },
+
+#    BdDReference_COSY = NULL,
+#    BdDReference_HMBC = NULL,
+    .package = "barsa"
   )
 
   res <- annotation_rmn2d_all(
     cosy = 1,
-    matrice_cosy = matrice_cosy,
-    tocsy = 1,
-    matrice_tocsy = matrice_tocsy,
-    seuil_score = 1,
+    matrice_cosy = data.frame(),
+    hmbc = 1,
+    matrice_hmbc = data.frame(),
+    seuil_score = 0,
     unicite = "NO"
   )
 
-  expect_s3_class(res$combination, "data.frame")
-  expect_true(nrow(res$combination) == 0 || all(res$combination$averageScore > 1))
+  expect_named(
+    res$combination,
+    c("Metabolite", "score_COSY", "score_HMBC", "averageScore")
+  )
+
+  expect_equal(sort(res$combination$Metabolite), c("alanine", "citrate", "glucose"))
+
+  alanine <- res$combination[res$combination$Metabolite == "alanine", ]
+  expect_equal(alanine$averageScore, 0.7)
 })
 
-test_that("annotation_rmn2d_all retourne uniquement les expériences demandées comme listes annotées", {
-  skip_if_not(exists("BdDReference_COSY"), "BdDReference_COSY indisponible")
+test_that("seuil_score filtre sur averageScore strictement superieur", {
+  testthat::local_mocked_bindings(
+    get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
-  matrice_cosy <- data.frame(
-    id = 1,
-    ppm2 = BdDReference_COSY[[1]][1, 1],
-    ppm1 = BdDReference_COSY[[1]][1, 2]
+    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+                                 ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      if (nom_sequence == "COSY") {
+        assigned <- data.frame(
+          Metabolite = c("Alanine", "Glucose"),
+          score = c(0.8, 0.4)
+        )
+      } else {
+        assigned <- data.frame(
+          Metabolite = c("Alanine", "Citrate"),
+          score = c(0.6, 0.9)
+        )
+      }
+
+      list(assigned_peak = assigned)
+    },
+
+#    BdDReference_COSY = NULL,
+#    BdDReference_HMBC = NULL,
+    .package = "barsa"
   )
 
   res <- annotation_rmn2d_all(
     cosy = 1,
-    matrice_cosy = matrice_cosy,
-    hmbc = 0,
-    hsqc = 0,
-    jres = 0,
-    tocsy = 0
+    matrice_cosy = data.frame(),
+    hmbc = 1,
+    matrice_hmbc = data.frame(),
+    seuil_score = 0.7,
+    unicite = "NO"
   )
 
-  expect_type(res$COSY, "list")
-  expect_s3_class(res$HMBC, "data.frame")
-  expect_s3_class(res$HSQC, "data.frame")
-  expect_s3_class(res$JRES, "data.frame")
-  expect_s3_class(res$TOCSY, "data.frame")
+  expect_equal(res$combination$Metabolite, "citrate")
+  expect_equal(res$combination$averageScore, 0.9)
 })
+
+test_that("avec une seule sequence, combination est vide", {
+  testthat::local_mocked_bindings(
+    get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
+
+    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+                                 ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      list(
+        assigned_peak = data.frame(
+          Metabolite = c("Alanine"),
+          score = c(0.8)
+        )
+      )
+    },
+
+#    BdDReference_COSY = NULL,
+    .package = "barsa"
+  )
+
+  res <- annotation_rmn2d_all(
+    cosy = 1,
+    matrice_cosy = data.frame(),
+    seuil_score = 0,
+    unicite = "NO"
+  )
+
+  expect_named(res, c("COSY", "combination"))
+  expect_equal(nrow(res$combination), 0)
+})
+

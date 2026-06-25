@@ -3,3 +3,5 @@
 ^barsa\.Rproj$
 ^LICENSE\.md$
 ^dev$
+^doc$
+^Meta$
