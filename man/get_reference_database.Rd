@@ -2,46 +2,60 @@
 % Please edit documentation in R/get_reference_database.R
 \name{get_reference_database}
 \alias{get_reference_database}
-\title{Loading a Database}
+\title{Get a reference database for 2D NMR annotation}
 \usage{
 get_reference_database(sequence, bdd_standards = NULL)
 }
 \arguments{
-\item{sequence}{character string of th NMR pulse sequence.
-Values in: \code{"COSY"}, \code{"HMBC"}, \code{"HSQC"}, \code{"JRES"} ou \code{"TOCSY"}}
+\item{sequence}{Character string indicating the 2D NMR experiment. Accepted
+values are \code{"cosy"}, \code{"hmbc"}, \code{"hsqc"}, \code{"jres"} and
+\code{"tocsy"}.}
 
-\item{bdd_standards}{user-supplied database. If \code{NULL},
-inner database based on peakforest is used.}
+\item{bdd_standards}{Optional reference database supplied by the user. If
+\code{NULL}, the internal reference database corresponding to \code{sequence}
+is used.}
 }
 \value{
-A list of data frames with pairs of peaks for each reference compound
+A formatted reference database corresponding to the requested 2D NMR
+experiment.
 }
 \description{
-Loading a Database with pairs of peaks lists for reference compounds to use
-for annotation. This Database can be supplied by users.
+The package contains internal reference databases used for metabolite
+annotation of 2D NMR spectra. These databases are not intended to be accessed
+directly by users. They are used internally through this function and by the
+annotation functions of the package.
 }
 \details{
-Databases included in the package coming from a request to the METABOHUB
-PeakForest database are:
-\itemize{
-\item \code{BdDReference_COSY}
-\item \code{BdDReference_HSQC}
-\item \code{BdDReference_HMBC}
-\item \code{BdDReference_TOCSY}
-\item \code{BdDReference_JRES}
+Selects and formats the internal reference database associated with a 2D NMR
+experiment.
+
+The internal reference databases included in the package are:
+\describe{
+\item{\code{BdDReference_COSY}}{Reference database for COSY experiments.}
+\item{\code{BdDReference_HMBC}}{Reference database for HMBC experiments.}
+\item{\code{BdDReference_HSQC}}{Reference database for HSQC experiments.}
+\item{\code{BdDReference_JRES}}{Reference database for JRES experiments.}
+\item{\code{BdDReference_TOCSY}}{Reference database for TOCSY experiments.}
 }
+
+These databases are supports for the package annotation workflow. Users should
+preferably call higher-level annotation functions rather than manipulating the
+database objects directly.
 }
 \examples{
 \dontrun{
 # Load of the COSY DB included in the package
-bdd <- get_bdd_reference("COSY")
+bdd <- get_reference_database("cosy")
 
 # User-supplied database
-bdd <- get_bdd_reference(
-sequence = "COSY",
+bdd <- get_reference_database(
+sequence = "cosy",
 bdd_standards = my_database
 )
 }
 
+}
+\seealso{
+\code{\link{annotation_rmn_2d}}, \code{\link{annotation_rmn2d_all}}
 }
 \keyword{internal}

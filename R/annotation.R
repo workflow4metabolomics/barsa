@@ -1,17 +1,18 @@
 #' Peak pairs comparison
 #'
 #' Comparison of peak pairs from one 2D NMR spectrum and peak pairs from
-#' reference compounds included in a database. Search is preformed in an interval
+#' reference compounds included in a database. Search is performed in an interval
 #' centered around peaks of pairs. The interval boundaries are calculated based
 #' on the tolerance allowed by the user.
+#' This function is included in the annotation_rmn2d_one.R function.
 #'
 #' @param matrice_complexe data.frame with pairs of ppm to annotate
 #' @param bdd_standards R object containing a list of peak list of
 #' reference compounds
-#' @param nom_sequence A single 2D NMR experience to use for annotation, among
-#' "JRES", "COSY", "TOCSY", "HMBC", "HSQC"
+#' @param nom_sequence character string to indicate which 2D NMR experience to
+#' use for annotation. Value is in "JRES", "COSY", "TOCSY", "HMBC", "HSQC"
 #' @param ppm1_tol tolerance allowed on x-axis for ppm matching
-#' @param ppm2_tol tolerance allowed on y-axis for ppm matching#'
+#' @param ppm2_tol tolerance allowed on y-axis for ppm matching
 #'
 #' @returns data.frame with n rows (number of assigned pairs of peaks) and
 #' 5 columns (ppm1, ppm2, theoricalLength, Metabolite, score)

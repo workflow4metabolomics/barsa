@@ -1,13 +1,15 @@
-#' Annotation graphical display
+#' Graphical display of annotations
 #'
 #' Graphical representation of annotated peak pairs in the raw spectrum.
 #' The color of a dot depends on the presence score.
+#' This function is included in the annotation_rmn2d_one.R function.
 #'
 #' @param raw_data data.frame with pairs of ppm to annotate
-#' @param annotated_data data.farme with annotated metabolites +/- compounds
-#' with presence score lower than threshold and
-#' pairs assigned to multiple compounds
-#' @param nom_sequence 2D NMR to use for annotation
+#' @param annotated_data data.frame with annotated metabolites +/- compounds
+#' with presence score lower than threshold and pairs assigned to multiple
+#' compounds
+#' @param nom_sequence characer string  to indicate which 2D NMR to use for
+#' annotation
 #'
 #' @returns an object from the ggplot2 library
 #'

@@ -2,14 +2,14 @@
 % Please edit documentation in R/viridis.R
 \name{viridis}
 \alias{viridis}
-\title{Definition colours for annotation plots}
+\title{Definition colors for annotation plots}
 \usage{
 viridis(n, alpha = 1, begin = 0, end = 1, direction = 1, option = "D")
 }
 \arguments{
 \item{n}{number of colours to generate}
 
-\item{alpha}{transparency, a number from 0 to 1.}
+\item{alpha}{transparency, a number from 0 to 1}
 
 \item{begin}{corrected hue in from 0 to 1 at which the color map begins}
 
@@ -19,14 +19,14 @@ viridis(n, alpha = 1, begin = 0, end = 1, direction = 1, option = "D")
 colors are ordered from darkest to lightest. If -1, the order of colors is
 reversed}
 
-\item{option}{character string for color map option. Default is viridis.}
+\item{option}{character string for color map option. Default is viridis}
 }
 \value{
-a vector of colours codes.
+a vector of colors' codes.
 }
 \description{
-Definition coulours to use for the graphical representation of annotated peak
-pairs
+Definition colors to use for the graphical representation of annotated peak
+pairs. This functio is used in the annotation_graph.R function.
 }
 \details{
 Colors for map option are:

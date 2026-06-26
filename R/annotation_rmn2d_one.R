@@ -1,8 +1,8 @@
 #' 2D NMR single annotation
 #'
-#' Annotation of 2D NMR spectrum from complex biological matrix, based on DB of
-#' reference compounds
-#' For a single NMR experience
+#' Annotation of 2D NMR spectrum from complex biological matrix, based on
+#' database of reference compounds. For a single NMR experience.
+#' This function is included in the annotation_rmn2d_all.R function.
 #'
 #' @param matrice_complexe data.frame with pairs of ppm to annotate
 #' @param bdd_standards R object containing a list of peak list of

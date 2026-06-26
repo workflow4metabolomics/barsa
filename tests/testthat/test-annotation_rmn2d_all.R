@@ -11,9 +11,6 @@ test_that("annotation_rmn2d_all retourne seulement les séquences demandées et 
         )
       )
     },
-
-#    BdDReference_COSY = NULL,
-#    BdDReference_HMBC = NULL,
     .package = "barsa"
   )
 
@@ -52,9 +49,6 @@ test_that("combination contient les scores par sequence et averageScore", {
 
       list(assigned_peak = assigned)
     },
-
-#    BdDReference_COSY = NULL,
-#    BdDReference_HMBC = NULL,
     .package = "barsa"
   )
 
@@ -98,9 +92,6 @@ test_that("seuil_score filtre sur averageScore strictement superieur", {
 
       list(assigned_peak = assigned)
     },
-
-#    BdDReference_COSY = NULL,
-#    BdDReference_HMBC = NULL,
     .package = "barsa"
   )
 
@@ -130,8 +121,6 @@ test_that("avec une seule sequence, combination est vide", {
         )
       )
     },
-
-#    BdDReference_COSY = NULL,
     .package = "barsa"
   )
 

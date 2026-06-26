@@ -1,17 +1,10 @@
-test_that("BdDReference datasets have valid structure", {
-  expected_objects <- c(
-    "BdDReference_COSY",
-    "BdDReference_HMBC",
-    "BdDReference_HSQC",
-    "BdDReference_JRES",
-    "BdDReference_TOCSY"
-  )
+test_that("BdDReference internal databases have valid structure", {
+  sequences <- c("COSY", "HMBC", "HSQC", "JRES", "TOCSY")
 
   required_columns <- c("ppm.dim1", "ppm.dim2")
 
-  for (obj in expected_objects) {
-    data(list = obj, package = "barsa")
-    bdd <- get(obj)
+  for (sequence in sequences) {
+    bdd <- get_reference_database(sequence)
 
     expect_true(is.list(bdd))
     expect_true(length(bdd) > 0)
@@ -21,15 +14,11 @@ test_that("BdDReference datasets have valid structure", {
 
       missing_cols <- setdiff(required_columns, names(bdd[[metabolite]]))
 
-      if (length(missing_cols) > 0) {
-        stop(
-          "Missing required columns in ", obj, " - ", metabolite, ": ",
-          paste(missing_cols, collapse = ", "),
-          call. = FALSE
-        )
-      }
-
-      expect_equal(length(missing_cols), 0)
+      expect_equal(
+        missing_cols,
+        character(0),
+        info = paste("Missing required columns in", sequence, "-", metabolite)
+      )
     }
   }
 })

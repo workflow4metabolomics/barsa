@@ -20,19 +20,20 @@ reference compounds}
 
 \item{ppm1_tol}{tolerance allowed on x-axis for ppm matching}
 
-\item{ppm2_tol}{tolerance allowed on y-axis for ppm matching
-
-#' @return A list containing:
+\item{ppm2_tol}{tolerance allowed on y-axis for ppm matching}
+}
+\value{
+A list containing:
 \itemize{
 \item \code{common_met_ppm_all_list} - data.frame with repetition of
 each multiple-assigned pair with name of annotated compound, 3 columns
 \item \code{metabolites_all_unicite} - data.frame with one row per
 multiple-assigned pair and 3 columns
-}}
+}
 }
 \description{
 Search for pairs of peaks corresponding to multiple reference compounds in
-the database. Search is preformed in an interval centered around peaks of
+the database. Search is performed in an interval centered around peaks of
 pairs. The interval boundaries are calculated based on the tolerance allowed
 by the user.
 }

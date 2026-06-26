@@ -226,13 +226,14 @@ knitr::opts_chunk$set(
   comment = "#>"
 )
 
-data("BdDReference_COSY")
+bdd_cosy <- get_reference_database("cosy")
+
 cat("Example of 2 elements of the reference database for the COSY pulse sequence \n")
-BdDReference_COSY[c(3, 10)]
+bdd_cosy[c(3, 10)]
 ```
 
-This will load an data object of type `r class(BdDReference_COSY)` with
-`r length(BdDReference_COSY)` data frames corresponding to peak lists of reference 
+This will load an data object of type `r class(bdd_cosy)` with
+`r length(bdd_cosy)` data frames corresponding to peak lists of reference 
 compounds. The two first columns of data frames must correspond to ppm on the F2 
 and F1 dimensions respectively.
 
@@ -279,11 +280,11 @@ matrice_cosy <- system.file(
 matrice_cosy <- read_csv_file(matrice_cosy)
 
 # Load of the reference database
-data(BdDReference_COSY)
+bdd_cosy <- get_reference_database("cosy")
 
 # Annotation
 annotation_cosy <- annotation_rmn_2d(matrice_complexe = matrice_cosy,
-                                     bdd_standards = BdDReference_COSY,
+                                     bdd_standards = bdd_cosy,
                                      nom_sequence = "COSY",
                                      ppm1_tol = 0.01,
                                      ppm2_tol = 0.01,

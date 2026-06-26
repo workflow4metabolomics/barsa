@@ -42,9 +42,9 @@ peaks assigned to multiple compounds
 }
 }
 \description{
-Annotation of 2D NMR spectrum from complex biological matrix, based on DB of
-reference compounds
-For a single NMR experience
+Annotation of 2D NMR spectrum from complex biological matrix, based on
+database of reference compounds. For a single NMR experience.
+This function is included in the annotation_rmn2d_all.R function.
 }
 \examples{
 \dontrun{

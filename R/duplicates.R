@@ -1,7 +1,7 @@
 #' Multiple assignments
 #'
 #' Search for pairs of peaks corresponding to multiple reference compounds in
-#' the database. Search is preformed in an interval centered around peaks of
+#' the database. Search is performed in an interval centered around peaks of
 #' pairs. The interval boundaries are calculated based on the tolerance allowed
 #' by the user.
 #'
@@ -12,7 +12,7 @@
 #' @param ppm1_tol tolerance allowed on x-axis for ppm matching
 #' @param ppm2_tol tolerance allowed on y-axis for ppm matching
 #'
-#'#' @return A list containing:
+#' @return A list containing:
 #'   \itemize{
 #'     \item \code{common_met_ppm_all_list} - data.frame with repetition of
 #'     each multiple-assigned pair with name of annotated compound, 3 columns

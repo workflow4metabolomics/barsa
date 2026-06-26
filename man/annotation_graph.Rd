@@ -2,18 +2,19 @@
 % Please edit documentation in R/annotation_graph.R
 \name{annotation_graph}
 \alias{annotation_graph}
-\title{Annotation graphical display}
+\title{Graphical display of annotations}
 \usage{
 annotation_graph(raw_data, annotated_data, nom_sequence)
 }
 \arguments{
 \item{raw_data}{data.frame with pairs of ppm to annotate}
 
-\item{annotated_data}{data.farme with annotated metabolites +/- compounds
-with presence score lower than threshold and
-pairs assigned to multiple compounds}
+\item{annotated_data}{data.frame with annotated metabolites +/- compounds
+with presence score lower than threshold and pairs assigned to multiple
+compounds}
 
-\item{nom_sequence}{2D NMR to use for annotation}
+\item{nom_sequence}{characer string  to indicate which 2D NMR to use for
+annotation}
 }
 \value{
 an object from the ggplot2 library
@@ -21,6 +22,7 @@ an object from the ggplot2 library
 \description{
 Graphical representation of annotated peak pairs in the raw spectrum.
 The color of a dot depends on the presence score.
+This function is included in the annotation_rmn2d_one.R function.
 }
 \examples{
 \dontrun{

@@ -10,7 +10,7 @@ Author: Cecile Canlet [ctb], Coline Gardou [aut], Marie Tremblay Franco
     [aut, cre]
 Maintainer: Marie Tremblay Franco <marie.tremblay-franco@inrae.fr>
 Description: Annotation of 2D NMR peak lists acquired from COSY and/or
-    HMBC and/or HSQC and/or JRES ou TOCSY NMR pulse sequences, based on 2D
+    HMBC and/or HSQC and/or JRES and/or TOCSY NMR pulse sequences, based on 2D
     NMR peak lists of reference compounds.
 License: GPL (>= 3)
 Depends: 

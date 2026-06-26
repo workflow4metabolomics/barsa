@@ -18,12 +18,12 @@ annotation(
 \item{bdd_standards}{R object containing a list of peak list of
 reference compounds}
 
-\item{nom_sequence}{A single 2D NMR experience to use for annotation, among
-"JRES", "COSY", "TOCSY", "HMBC", "HSQC"}
+\item{nom_sequence}{character string to indicate which 2D NMR experience to
+use for annotation. Value is in "JRES", "COSY", "TOCSY", "HMBC", "HSQC"}
 
 \item{ppm1_tol}{tolerance allowed on x-axis for ppm matching}
 
-\item{ppm2_tol}{tolerance allowed on y-axis for ppm matching#'}
+\item{ppm2_tol}{tolerance allowed on y-axis for ppm matching}
 }
 \value{
 data.frame with n rows (number of assigned pairs of peaks) and
@@ -31,9 +31,10 @@ data.frame with n rows (number of assigned pairs of peaks) and
 }
 \description{
 Comparison of peak pairs from one 2D NMR spectrum and peak pairs from
-reference compounds included in a database. Search is preformed in an interval
+reference compounds included in a database. Search is performed in an interval
 centered around peaks of pairs. The interval boundaries are calculated based
 on the tolerance allowed by the user.
+This function is included in the annotation_rmn2d_one.R function.
 }
 \examples{
 \dontrun{
