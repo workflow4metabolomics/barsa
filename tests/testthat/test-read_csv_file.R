@@ -65,3 +65,33 @@ test_that("read_csv_file throws an error if file does not exist", {
     "cannot open|No such file|n'existe pas")
   )
 })
+
+test_that("read_csv_file rejects an invalid column separator", {
+  tmp <- tempfile(fileext = ".csv")
+  writeLines(c("A;B", "1;2"), tmp)
+
+  expect_error(
+    read_csv_file(tmp, sep = "x", dec = ",", header = TRUE),
+    "Column separator"
+  )
+})
+
+test_that("read_csv_file rejects an invalid decimal separator", {
+  tmp <- tempfile(fileext = ".csv")
+  writeLines(c("A;B", "1;2"), tmp)
+
+  expect_error(
+    read_csv_file(tmp, sep = ";", dec = "x", header = TRUE),
+    "Decimal separator"
+  )
+})
+
+test_that("read_csv_file rejects an invalid header value", {
+  tmp <- tempfile(fileext = ".csv")
+  writeLines(c("A;B", "1;2"), tmp)
+
+  expect_error(
+    read_csv_file(tmp, sep = ";", dec = ",", header = "yes"),
+    "column header"
+  )
+})
