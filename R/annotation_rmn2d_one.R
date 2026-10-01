@@ -82,7 +82,6 @@ annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
     unicity_all <- data.frame(
       ppm1 = numeric(),
       ppm2 = numeric(),
-      theoricalLength = numeric(),
       Metabolite = character(),
       annotated_pairs_count = numeric(),
       score = numeric()
@@ -90,11 +89,6 @@ annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
   } else {
     names(unicity_nb_pairs_cor) <- "annotated_pairs_count"
     unicity_all <- data.frame(unicity_all, unicity_nb_pairs_cor)
-
-    unicity_all <- data.frame(
-      unicity_all,
-      score = unicity_all$annotated_pairs_count / unicity_all$theoricalLength
-    )
   }
 
   ## Data creation with pairs and compound's's names assigned to several

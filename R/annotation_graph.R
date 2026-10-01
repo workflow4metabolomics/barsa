@@ -43,6 +43,14 @@
 annotation_graph <- function(raw_data, annotated_data, nom_sequence) {
   d1_ppm <- annotated_data[, 1]
   d2_ppm <- annotated_data[, 2]
+  score_col <- if ("score" %in% colnames(annotated_data)) "score" else 5
+  metabolite_col <- if ("Metabolite" %in% colnames(annotated_data)) {
+    "Metabolite"
+  } else if ("metabolite" %in% colnames(annotated_data)) {
+    "metabolite"
+  } else {
+    4
+  }
   if (nom_sequence == "HSQC" || nom_sequence == "HMBC") {
     atome <- "13C"
     indice_positif <- 1
@@ -56,7 +64,9 @@ annotation_graph <- function(raw_data, annotated_data, nom_sequence) {
   ppm1 <- as.numeric(raw_data[, 2])
   ppm2 <- as.numeric(raw_data[, 3])
 
-  nom_metabolite <- str_to_lower(substr(annotated_data[, 4], 3, 5))
+  nom_metabolite <- str_to_lower(substr(
+    as.character(annotated_data[, metabolite_col]), 3, 5
+  ))
   if (nrow(annotated_data) > 0) {
     ## Taches de correlations
     # Matrice biologique + Annotations
@@ -64,7 +74,7 @@ annotation_graph <- function(raw_data, annotated_data, nom_sequence) {
                  round(max(as.numeric(raw_data[, 2]))))
     max_y <- max(round(max(as.numeric(raw_data[, 3]))) + indice_positif,
                  round(max(as.numeric(raw_data[, 3]))))
-    prob_score <- as.factor(round(annotated_data[, 5], 2))
+    prob_score <- as.factor(round(as.numeric(annotated_data[, score_col]), 2))
     lgr <- length(unique(prob_score))
     sp <- ggplot(raw_data, aes(x = ppm1, y = ppm2))
     sp <- sp + geom_point(size = 2) +
