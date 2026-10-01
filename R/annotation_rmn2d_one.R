@@ -17,7 +17,9 @@
 #' @return A list containing:
 #'   \itemize{
 #'     \item \code{assigned_peak} - data frame with rows = assigned pairs of
-#'     peaks and 5 columns
+#'     peaks and 4 columns (\code{ppm1}, \code{ppm2}, \code{Metabolite},
+#'     \code{score}), or 5 columns when \code{unicite != "NO"}
+#'     (adding \code{annotated_pairs_count})
 #'     \item \code{common_assigned_peak} - data frame with rows = pairs of
 #'     peaks assigned to multiple compounds
 #'     \item \code{graph_annotations} - ggplot object containing annotated 2D NMR spectrum

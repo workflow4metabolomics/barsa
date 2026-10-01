@@ -15,7 +15,7 @@
 #' @param ppm2_tol tolerance allowed on y-axis for ppm matching
 #'
 #' @returns data.frame with n rows (number of assigned pairs of peaks) and
-#' 5 columns (ppm1, ppm2, theoricalLength, Metabolite, score)
+#' 4 columns (ppm1, ppm2, Metabolite, score)
 #'
 #' @export
 #'
