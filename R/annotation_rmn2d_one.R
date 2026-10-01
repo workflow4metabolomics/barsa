@@ -27,7 +27,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' annotation_cosy <- annotation_rmn_2d(
+#' annotation_cosy <- annotation_rmn2d_one(
 #'    matrice_complexe = matrice_cosy,
 #'    bdd_standards = BdDReference_COSY,
 #'    nom_sequence = "COSY",
@@ -39,7 +39,7 @@
 #' # Access to results
 #' assigned_peak_pairs
 #' }
-annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
+annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
                               ppm1_tol = 0.01, ppm2_tol = 0.01,
                               seuil_score = 0, unicite = "NO") {
 

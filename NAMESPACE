@@ -2,7 +2,7 @@
 
 export(annotation)
 export(annotation_rmn2d_all)
-export(annotation_rmn_2d)
+export(annotation_rmn2d_one)
 export(duplicates)
 export(get_reference_database)
 export(read_csv_file)

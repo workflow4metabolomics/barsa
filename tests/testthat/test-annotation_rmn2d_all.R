@@ -2,7 +2,7 @@ test_that("annotation_rmn2d_all retourne seulement les séquences demandées et 
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
-    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
                                  ppm1_tol, ppm2_tol, seuil_score, unicite) {
       list(
         assigned_peak = data.frame(
@@ -33,7 +33,7 @@ test_that("combination contient les scores par sequence et averageScore", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
-    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
                                  ppm1_tol, ppm2_tol, seuil_score, unicite) {
       if (nom_sequence == "COSY") {
         assigned <- data.frame(
@@ -76,7 +76,7 @@ test_that("seuil_score filtre sur averageScore strictement superieur", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
-    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
                                  ppm1_tol, ppm2_tol, seuil_score, unicite) {
       if (nom_sequence == "COSY") {
         assigned <- data.frame(
@@ -112,7 +112,7 @@ test_that("avec une seule sequence, combination est vide", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
-    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
                                  ppm1_tol, ppm2_tol, seuil_score, unicite) {
       list(
         assigned_peak = data.frame(
