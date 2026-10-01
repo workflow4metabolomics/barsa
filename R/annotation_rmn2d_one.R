@@ -130,7 +130,7 @@ annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
 
 
   # Graphical_display
-  graph_annotations <- annotation_graph(raw_data = assigned_peak_pairs,
+  graph_annotations <- annotation_graph(raw_data = matrice_complexe,
                                         annotated_data = data_to_use,
                                         nom_sequence)
 
