@@ -313,7 +313,6 @@ kable(annotation_cosy[[1]][1:5, ])
 table_description <- data.frame(Column = names(annotation_cosy[[1]]),
                                 Description = c("Chemical shift on F2 dimension",
                                                 "Chemical shift on F1 dimension",
-                                                "Number of expected peaks",
                                                 "Annotated metabolite",
                                                 "Presence score"))
 kable(table_description)
