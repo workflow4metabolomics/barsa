@@ -46,7 +46,6 @@ duplicates <- function(assigned_peak_pairs, bdd_standards,
   common_metabolites_ppm_list <- data.frame()
   common_met_ppm_all_list1 <- data.frame()
   common_met_ppm_all_list <- data.frame()
-  assigned_peak_pairs <- assigned_peak_pairs[,  - 3]
   metabolites_all_unicite <- data.frame()
 
   ## Loop over all annotated pairs to search duplicates
