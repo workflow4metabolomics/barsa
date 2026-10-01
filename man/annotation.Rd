@@ -27,7 +27,7 @@ use for annotation. Value is in "JRES", "COSY", "TOCSY", "HMBC", "HSQC"}
 }
 \value{
 data.frame with n rows (number of assigned pairs of peaks) and
-5 columns (ppm1, ppm2, theoricalLength, Metabolite, score)
+4 columns (ppm1, ppm2, Metabolite, score)
 }
 \description{
 Comparison of peak pairs from one 2D NMR spectrum and peak pairs from
