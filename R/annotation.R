@@ -79,9 +79,7 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
             annotated_ppm_list <- data.frame(ppm1 =
                                                ppm1_m[which_metabolite_in[a]],
                                              ppm2 =
-                                               ppm2_m[which_metabolite_in[a]],
-                                             theoricalLength =
-                                               nb_peaks_metabolite)
+                                               ppm2_m[which_metabolite_in[a]])
             annotated_ppm_ref <- rbind(annotated_ppm_ref, annotated_ppm_list)
           }
         }
@@ -118,7 +116,6 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
     return(data.frame(
       ppm1 = numeric(),
       ppm2 = numeric(),
-      theoricalLength = numeric(),
       Metabolite = character(),
       score = numeric()
     ))
