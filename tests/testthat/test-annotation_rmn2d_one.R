@@ -1,4 +1,4 @@
-test_that("annotation_rmn_2d retourne une liste avec les trois sorties attendues", {
+test_that("annotation_rmn2d_one retourne une liste avec les trois sorties attendues", {
   matrice_complexe <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -9,7 +9,7 @@ test_that("annotation_rmn_2d retourne une liste avec les trois sorties attendues
     Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40)
   )
 
-  res <- annotation_rmn_2d(
+  res <- annotation_rmn2d_one(
     matrice_complexe = matrice_complexe,
     bdd_standards = bdd_standards,
     nom_sequence = "COSY"
@@ -22,7 +22,7 @@ test_that("annotation_rmn_2d retourne une liste avec les trois sorties attendues
   expect_s3_class(res$graph_annotations, "ggplot")
 })
 
-test_that("annotation_rmn_2d retourne les pics annotés quand unicite = NO", {
+test_that("annotation_rmn2d_one retourne les pics annotés quand unicite = NO", {
   matrice_complexe <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -33,7 +33,7 @@ test_that("annotation_rmn_2d retourne les pics annotés quand unicite = NO", {
     Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40)
   )
 
-  res <- annotation_rmn_2d(
+  res <- annotation_rmn2d_one(
     matrice_complexe,
     bdd_standards,
     nom_sequence = "COSY",
@@ -47,7 +47,7 @@ test_that("annotation_rmn_2d retourne les pics annotés quand unicite = NO", {
   expect_equal(res$assigned_peak$score, 1)
 })
 
-test_that("annotation_rmn_2d filtre les résultats selon seuil_score", {
+test_that("annotation_rmn2d_one filtre les résultats selon seuil_score", {
   matrice_complexe <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -61,7 +61,7 @@ test_that("annotation_rmn_2d filtre les résultats selon seuil_score", {
     )
   )
 
-  res <- annotation_rmn_2d(
+  res <- annotation_rmn2d_one(
     matrice_complexe,
     bdd_standards,
     nom_sequence = "COSY",
@@ -73,7 +73,7 @@ test_that("annotation_rmn_2d filtre les résultats selon seuil_score", {
   expect_equal(nrow(res$assigned_peak), 0)
 })
 
-test_that("annotation_rmn_2d conserve les résultats si score >= seuil_score", {
+test_that("annotation_rmn2d_one conserve les résultats si score >= seuil_score", {
   matrice_complexe <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -87,7 +87,7 @@ test_that("annotation_rmn_2d conserve les résultats si score >= seuil_score", {
     )
   )
 
-  res <- annotation_rmn_2d(
+  res <- annotation_rmn2d_one(
     matrice_complexe,
     bdd_standards,
     nom_sequence = "COSY",
@@ -99,7 +99,7 @@ test_that("annotation_rmn_2d conserve les résultats si score >= seuil_score", {
   expect_equal(res$assigned_peak$score, 0.5)
 })
 
-test_that("annotation_rmn_2d identifie les pics assignés à plusieurs métabolites", {
+test_that("annotation_rmn2d_one identifie les pics assignés à plusieurs métabolites", {
   matrice_complexe <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -111,7 +111,7 @@ test_that("annotation_rmn_2d identifie les pics assignés à plusieurs métaboli
     Lactate = data.frame(ppm1 = 1.20, ppm2 = 3.40)
   )
 
-  res <- annotation_rmn_2d(
+  res <- annotation_rmn2d_one(
     matrice_complexe,
     bdd_standards,
     nom_sequence = "COSY",
@@ -128,7 +128,7 @@ test_that("annotation_rmn_2d identifie les pics assignés à plusieurs métaboli
   expect_true(grepl("Lactate", common_unique$common_metabolites))
 })
 
-test_that("annotation_rmn_2d avec unicite != NO retire les pics communs", {
+test_that("annotation_rmn2d_one avec unicite != NO retire les pics communs", {
   matrice_complexe <- data.frame(
     id = 1:2,
     ppm2 = c(1.20, 2.10),
@@ -146,7 +146,7 @@ test_that("annotation_rmn_2d avec unicite != NO retire les pics communs", {
     )
   )
 
-  res <- annotation_rmn_2d(
+  res <- annotation_rmn2d_one(
     matrice_complexe,
     bdd_standards,
     nom_sequence = "COSY",
@@ -160,7 +160,7 @@ test_that("annotation_rmn_2d avec unicite != NO retire les pics communs", {
   ))
 })
 
-test_that("annotation_rmn_2d retourne un data.frame vide si aucun pic n'est annoté", {
+test_that("annotation_rmn2d_one retourne un data.frame vide si aucun pic n'est annoté", {
   matrice_complexe <- data.frame(
     id = 1,
     ppm2 = 9.99,
@@ -171,7 +171,7 @@ test_that("annotation_rmn_2d retourne un data.frame vide si aucun pic n'est anno
     Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40)
   )
 
-  res <- annotation_rmn_2d(
+  res <- annotation_rmn2d_one(
     matrice_complexe,
     bdd_standards,
     nom_sequence = "COSY"
@@ -184,7 +184,7 @@ test_that("annotation_rmn_2d retourne un data.frame vide si aucun pic n'est anno
   expect_true(is.null(res$graph_annotations) || inherits(res$graph_annotations, "ggplot"))
   })
 
-test_that("annotation_rmn_2d transmet correctement les tolérances à annotation", {
+test_that("annotation_rmn2d_one transmet correctement les tolérances à annotation", {
   matrice_complexe <- data.frame(
     id = 1,
     ppm2 = 1.205,
@@ -195,7 +195,7 @@ test_that("annotation_rmn_2d transmet correctement les tolérances à annotation
     Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40)
   )
 
-  res_strict <- annotation_rmn_2d(
+  res_strict <- annotation_rmn2d_one(
     matrice_complexe,
     bdd_standards,
     nom_sequence = "COSY",
@@ -203,7 +203,7 @@ test_that("annotation_rmn_2d transmet correctement les tolérances à annotation
     ppm2_tol = 0.001
   )
 
-  res_loose <- annotation_rmn_2d(
+  res_loose <- annotation_rmn2d_one(
     matrice_complexe,
     bdd_standards,
     nom_sequence = "COSY",

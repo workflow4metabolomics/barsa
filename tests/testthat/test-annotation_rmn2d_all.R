@@ -2,7 +2,7 @@ test_that("annotation_rmn2d_all retourne seulement les séquences demandées et 
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
-    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
                                  ppm1_tol, ppm2_tol, seuil_score, unicite) {
       list(
         assigned_peak = data.frame(
@@ -33,7 +33,7 @@ test_that("combination contient les scores par sequence et averageScore", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
-    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
                                  ppm1_tol, ppm2_tol, seuil_score, unicite) {
       if (nom_sequence == "COSY") {
         assigned <- data.frame(
@@ -76,7 +76,7 @@ test_that("seuil_score filtre sur averageScore strictement superieur", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
-    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
                                  ppm1_tol, ppm2_tol, seuil_score, unicite) {
       if (nom_sequence == "COSY") {
         assigned <- data.frame(
@@ -112,7 +112,7 @@ test_that("avec une seule sequence, combination est vide", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
-    annotation_rmn_2d = function(matrice_complexe, bdd_standards, nom_sequence,
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
                                  ppm1_tol, ppm2_tol, seuil_score, unicite) {
       list(
         assigned_peak = data.frame(
@@ -132,6 +132,72 @@ test_that("avec une seule sequence, combination est vide", {
   )
 
   expect_named(res, c("COSY", "combination"))
+  expect_equal(nrow(res$combination), 0)
+})
+
+test_that("annotation_rmn2d_all gère une seule séquence HSQC", {
+  testthat::local_mocked_bindings(
+    get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
+                                    ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      list(assigned_peak = data.frame(Metabolite = "Alanine", score = 0.8))
+    },
+    .package = "barsa"
+  )
+
+  res <- annotation_rmn2d_all(
+    hsqc = 1,
+    matrice_hsqc = data.frame(),
+    seuil_score = 0,
+    unicite = "NO"
+  )
+
+  expect_named(res, c("HSQC", "combination"))
+  expect_equal(res$HSQC$assigned_peak$Metabolite, "Alanine")
+  expect_equal(nrow(res$combination), 0)
+})
+
+test_that("annotation_rmn2d_all gère une seule séquence JRES", {
+  testthat::local_mocked_bindings(
+    get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
+                                    ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      list(assigned_peak = data.frame(Metabolite = "Citrate", score = 0.9))
+    },
+    .package = "barsa"
+  )
+
+  res <- annotation_rmn2d_all(
+    jres = 1,
+    matrice_jres = data.frame(),
+    seuil_score = 0,
+    unicite = "NO"
+  )
+
+  expect_named(res, c("JRES", "combination"))
+  expect_equal(res$JRES$assigned_peak$Metabolite, "Citrate")
+  expect_equal(nrow(res$combination), 0)
+})
+
+test_that("annotation_rmn2d_all gère une seule séquence TOCSY", {
+  testthat::local_mocked_bindings(
+    get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
+                                    ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      list(assigned_peak = data.frame(Metabolite = "Glucose", score = 0.7))
+    },
+    .package = "barsa"
+  )
+
+  res <- annotation_rmn2d_all(
+    tocsy = 1,
+    matrice_tocsy = data.frame(),
+    seuil_score = 0,
+    unicite = "NO"
+  )
+
+  expect_named(res, c("TOCSY", "combination"))
+  expect_equal(res$TOCSY$assigned_peak$Metabolite, "Glucose")
   expect_equal(nrow(res$combination), 0)
 })
 

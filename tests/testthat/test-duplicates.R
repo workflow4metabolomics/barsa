@@ -2,7 +2,6 @@ test_that("duplicates returns a list with two data.frames", {
   assigned_peak_pairs <- data.frame(
     ppm1 = c(1.00),
     ppm2 = c(2.00),
-    theoricalLength = c(1),
     Metabolite = c("Met_A"),
     score = c(0.95)
   )
@@ -29,7 +28,6 @@ test_that("duplicates detects peak pairs assigned to another metabolite", {
   assigned_peak_pairs <- data.frame(
     ppm1 = c(1.00),
     ppm2 = c(2.00),
-    theoricalLength = c(1),
     Metabolite = c("Met_A"),
     score = c(0.95)
   )
@@ -60,7 +58,6 @@ test_that("duplicates does not report the same assigned metabolite as duplicate"
   assigned_peak_pairs <- data.frame(
     ppm1 = c(1.00),
     ppm2 = c(2.00),
-    theoricalLength = c(1),
     Metabolite = c("Met_A"),
     score = c(0.95)
   )
@@ -84,7 +81,6 @@ test_that("duplicates respects ppm tolerances", {
   assigned_peak_pairs <- data.frame(
     ppm1 = c(1.00),
     ppm2 = c(2.00),
-    theoricalLength = c(1),
     Metabolite = c("Met_A"),
     score = c(0.95)
   )
@@ -109,7 +105,6 @@ test_that("duplicates works with several assigned peak pairs", {
   assigned_peak_pairs <- data.frame(
     ppm1 = c(1.00, 3.00),
     ppm2 = c(2.00, 4.00),
-    theoricalLength = c(1, 1),
     Metabolite = c("Met_A", "Met_C"),
     score = c(0.95, 0.80)
   )

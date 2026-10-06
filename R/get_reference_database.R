@@ -34,7 +34,7 @@
 #' A formatted reference database corresponding to the requested 2D NMR
 #' experiment.
 #'
-#' @seealso \code{\link{annotation_rmn_2d}}, \code{\link{annotation_rmn2d_all}}
+#' @seealso \code{\link{annotation_rmn2d_one}}, \code{\link{annotation_rmn2d_all}}
 #'
 #' @export
 #' @examples

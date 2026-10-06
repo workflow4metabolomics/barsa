@@ -13,7 +13,7 @@ duplicates(
 }
 \arguments{
 \item{assigned_peak_pairs}{data.frame with n rows (number of assigned pairs
-of peaks) and 5 columns (ppm1, ppm2, theoricalLength, Metabolite, score)}
+of peaks) and 4 columns (ppm1, ppm2, Metabolite, score)}
 
 \item{bdd_standards}{R object containing a list of peak list of
 reference compounds}

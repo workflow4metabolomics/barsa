@@ -17,7 +17,9 @@
 #' @return A list containing:
 #'   \itemize{
 #'     \item \code{assigned_peak} - data frame with rows = assigned pairs of
-#'     peaks and 5 columns
+#'     peaks and 4 columns (\code{ppm1}, \code{ppm2}, \code{Metabolite},
+#'     \code{score}), or 5 columns when \code{unicite != "NO"}
+#'     (adding \code{annotated_pairs_count})
 #'     \item \code{common_assigned_peak} - data frame with rows = pairs of
 #'     peaks assigned to multiple compounds
 #'     \item \code{graph_annotations} - ggplot object containing annotated 2D NMR spectrum
@@ -27,7 +29,7 @@
 #'
 #' @examples
 #' \dontrun{
-#' annotation_cosy <- annotation_rmn_2d(
+#' annotation_cosy <- annotation_rmn2d_one(
 #'    matrice_complexe = matrice_cosy,
 #'    bdd_standards = BdDReference_COSY,
 #'    nom_sequence = "COSY",
@@ -39,7 +41,7 @@
 #' # Access to results
 #' assigned_peak_pairs
 #' }
-annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
+annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
                               ppm1_tol = 0.01, ppm2_tol = 0.01,
                               seuil_score = 0, unicite = "NO") {
 
@@ -82,7 +84,6 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
     unicity_all <- data.frame(
       ppm1 = numeric(),
       ppm2 = numeric(),
-      theoricalLength = numeric(),
       Metabolite = character(),
       annotated_pairs_count = numeric(),
       score = numeric()
@@ -90,11 +91,6 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
   } else {
     names(unicity_nb_pairs_cor) <- "annotated_pairs_count"
     unicity_all <- data.frame(unicity_all, unicity_nb_pairs_cor)
-
-    unicity_all <- data.frame(
-      unicity_all,
-      score = unicity_all$annotated_pairs_count / unicity_all$theoricalLength
-    )
   }
 
   ## Data creation with pairs and compound's's names assigned to several
@@ -134,7 +130,7 @@ annotation_rmn_2d <- function(matrice_complexe, bdd_standards, nom_sequence,
 
 
   # Graphical_display
-  graph_annotations <- annotation_graph(raw_data = assigned_peak_pairs,
+  graph_annotations <- annotation_graph(raw_data = matrice_complexe,
                                         annotated_data = data_to_use,
                                         nom_sequence)
 

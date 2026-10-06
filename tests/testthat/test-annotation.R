@@ -15,7 +15,6 @@ test_that("annotation retourne les pics appariés pour un métabolite", {
   expect_equal(nrow(res), 1)
   expect_equal(res$ppm1, 1.20)
   expect_equal(res$ppm2, 3.40)
-  expect_equal(res$theoricalLength, 1)
   expect_equal(res$Metabolite, "Glucose")
   expect_equal(res$score, 1)
 })
@@ -84,7 +83,6 @@ test_that("annotation calcule correctement le score de présence", {
 
   expect_equal(nrow(res), 2)
   expect_equal(unique(res$score), 0.5)
-  expect_equal(unique(res$theoricalLength), 4)
 })
 
 test_that("annotation supprime les doublons pour un même métabolite", {
@@ -179,6 +177,7 @@ test_that("annotation retourne les colonnes attendues", {
 
   expect_named(
     res,
-    c("ppm1", "ppm2", "theoricalLength", "Metabolite", "score")
+    c("ppm1", "ppm2", "Metabolite", "score")
   )
+  expect_false("theoricalLength" %in% colnames(res))
 })

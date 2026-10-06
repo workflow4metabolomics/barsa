@@ -6,7 +6,7 @@
 #' by the user.
 #'
 #' @param assigned_peak_pairs data.frame with n rows (number of assigned pairs
-#' of peaks) and 5 columns (ppm1, ppm2, theoricalLength, Metabolite, score)
+#' of peaks) and 4 columns (ppm1, ppm2, Metabolite, score)
 #' @param bdd_standards R object containing a list of peak list of
 #' reference compounds
 #' @param ppm1_tol tolerance allowed on x-axis for ppm matching
@@ -46,7 +46,6 @@ duplicates <- function(assigned_peak_pairs, bdd_standards,
   common_metabolites_ppm_list <- data.frame()
   common_met_ppm_all_list1 <- data.frame()
   common_met_ppm_all_list <- data.frame()
-  assigned_peak_pairs <- assigned_peak_pairs[,  - 3]
   metabolites_all_unicite <- data.frame()
 
   ## Loop over all annotated pairs to search duplicates
