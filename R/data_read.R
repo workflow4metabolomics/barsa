@@ -5,7 +5,7 @@
 #' biological sample.
 #'
 #' @param file path to the csv file
-#' @param sep column sepator. Default is ";"
+#' @param sep column separator. Default is ";"
 #' @param dec decimal separator. Default is "."
 #' @param header column header
 #'
@@ -31,14 +31,13 @@
 #'
 #' @export
 #'
-read_csv_file <- function(file, sep = ";", dec = ",", header = TRUE) {
+read_csv_file <- function(file, sep = ";", dec = ".", header = TRUE) {
   if (!file.exists(file)) {
     stop("File does not exist: ", file, call. = FALSE)
   }
 
   if (!(sep %in% c(",", ";", "\t", "|", ":", " "))) {
-    stop("Column separator must be one of the following ',', ';', '\t', '|',
-         ':', ' '")
+    stop("Column separator must be one of the following ',', ';', '\\t', '|', ':', ' '")
   }
 
   if (!(dec %in% c(",", "."))) {

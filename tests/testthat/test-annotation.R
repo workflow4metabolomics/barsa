@@ -181,3 +181,24 @@ test_that("annotation retourne les colonnes attendues", {
   )
   expect_false("theoricalLength" %in% colnames(res))
 })
+
+test_that("annotation tryCatch ne bloque pas l'annotation sur une ligne en erreur", {
+  matrice_complexe <- data.frame(
+    id = 1:2,
+    ppm2 = c(1.20, 2.10),
+    ppm1 = c(NA, 4.20)
+  )
+
+  bdd_standards <- list(
+    Lactate = data.frame(ppm1 = 2.10, ppm2 = 4.20),
+    Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40)
+  )
+
+  expect_message(
+    res <- annotation(matrice_complexe, bdd_standards, nom_sequence = "COSY"),
+    "Error processing peak pair for metabolite"
+  )
+
+  expect_equal(nrow(res), 1)
+  expect_equal(res$Metabolite, "Lactate")
+})

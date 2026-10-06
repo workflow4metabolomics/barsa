@@ -58,35 +58,24 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
     for (p in seq_along(matrice_complexe[, 1])) {
       ppm_annotation_f1 <- as.numeric(matrice_complexe[p, 3])
       ppm_annotation_f2 <- as.numeric(matrice_complexe[p, 2])
-      e <- simpleMessage("end of file")
+      metabolites <- match.arg(nom_sequence, c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))
       tryCatch({
-        if (!is.na(ppm_annotation_f1)) {
-          annotations <- unique.data.frame(
-                                           rbind(annotations,
-                                                 matrice_complexe[p, ]))
+        matched <- (ppm1_m >= (ppm_annotation_f2 - ppm1_tol) &
+          ppm1_m <= (ppm_annotation_f2 + ppm1_tol) &
+          ppm2_m >= (ppm_annotation_f1 - ppm2_tol) &
+          ppm2_m <= (ppm_annotation_f1 + ppm2_tol))
+        if (any(matched)) {
+          annotated_ppm_list <- data.frame(
+            ppm1 = ppm1_m[matched],
+            ppm2 = ppm2_m[matched]
+          )
+          annotated_ppm_ref <- rbind(annotated_ppm_ref, annotated_ppm_list)
         }
-
-        # Matching between pair of complex matrix and
-        # pairs of reference compound allowing left and right tolerances
-        metabolite_in <- (ppm1_m >= (ppm_annotation_f2 - ppm1_tol) &
-                            ppm1_m <= (ppm_annotation_f2 + ppm1_tol) &
-                            ppm2_m >= (ppm_annotation_f1 - ppm2_tol) &
-                            ppm2_m <= (ppm_annotation_f1 + ppm2_tol))
-        which_metabolite_in <- which(metabolite_in)
-        # At least one annotated pair
-        if (length(which_metabolite_in) > 0) {
-          for (a in seq_along(which_metabolite_in)) {
-            annotated_ppm_list <- data.frame(ppm1 =
-                                               ppm1_m[which_metabolite_in[a]],
-                                             ppm2 =
-                                               ppm2_m[which_metabolite_in[a]])
-            annotated_ppm_ref <- rbind(annotated_ppm_ref, annotated_ppm_list)
-          }
-        }
-      }#, error = function(e) {
-#        cat("End of file \n")
-#      }
-)
+      }, error = function(e) {
+        message("Error processing peak pair for metabolite \"",
+                metabolite_name, "\":\n", conditionMessage(e))
+        ## do not abort the whole annotation on a single bad row
+      })
     }
 
     # At least one annotated pair
