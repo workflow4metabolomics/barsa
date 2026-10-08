@@ -60,8 +60,8 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
   }
 
   # Initialization
-  annotations <- data.frame()
-  assigned_peak_pairs <- data.frame()
+  assigned_peak_list <- vector("list", length(bdd_standards))
+  seq_p <- seq_len(nrow(matrice_complexe))
 
   ## Loop over metabolites in the reference DB
   for (i in seq_along(bdd_standards)) {
@@ -72,14 +72,11 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
     nb_peaks_metabolite <- length(ppm1_m)
     metabolite_name <- names(bdd_standards[i])
 
-    ## Initialisation
-    presence_score <- 0
-    annotated_ppm_ref <- data.frame()
-    annotated_ppm_list <- data.frame()
-    annotated_peak_length <- 0
-
-    ## Loop over pairs of ppm for the matrix to annotate
-    for (p in seq_along(matrice_complexe[, 1])) {
+    ## Loop over pairs of ppm for the matrix to annotate.
+    ## Results are collected in a pre-allocated list to avoid growing a data.frame
+    ## with rbind on every match.
+    annotated_ppm_list <- vector("list", length(seq_p))
+    for (p in seq_p) {
       ppm_annotation_f1 <- as.numeric(matrice_complexe[p, 3])
       ppm_annotation_f2 <- as.numeric(matrice_complexe[p, 2])
       tryCatch({
@@ -88,11 +85,10 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
           ppm2_m >= (ppm_annotation_f1 - ppm2_tol) &
           ppm2_m <= (ppm_annotation_f1 + ppm2_tol))
         if (any(matched)) {
-          annotated_ppm_list <- data.frame(
+          annotated_ppm_list[[p]] <- data.frame(
             ppm1 = ppm1_m[matched],
             ppm2 = ppm2_m[matched]
           )
-          annotated_ppm_ref <- rbind(annotated_ppm_ref, annotated_ppm_list)
         }
       }, error = function(e) {
         message("Error processing peak pair for metabolite \"",
@@ -101,8 +97,10 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
       })
     }
 
+    annotated_ppm_ref <- do.call(rbind, annotated_ppm_list)
+
     # At least one annotated pair
-    if (nrow(annotated_ppm_ref) >= 1) {
+    if (!is.null(annotated_ppm_ref)) {
       ## Number of annotated pairs
       annotated_peak_length <- nrow(annotated_ppm_ref)
 
@@ -117,14 +115,16 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
       presence_score <- round(annotated_peak_length / nb_peaks_metabolite, 4)
 
       ## Concatenation of annotated pairs
-      assigned_peak_pairs <- rbind(assigned_peak_pairs,
-                                   cbind(annotated_ppm_ref,
-                                         data.frame(Metabolite = metabolite_name,
-                                                    score = presence_score)))
+      assigned_peak_list[[i]] <- cbind(annotated_ppm_ref,
+                                       data.frame(Metabolite = metabolite_name,
+                                                  score = presence_score))
     }
   }
+
+  assigned_peak_pairs <- do.call(rbind, assigned_peak_list)
+
   ## TEST OF EXISTENCE OF ssigned_peak_pairs: is there one annotated pair?
-  if (nrow(assigned_peak_pairs) == 0) {
+  if (is.null(assigned_peak_pairs) || nrow(assigned_peak_pairs) == 0) {
     return(data.frame(
       ppm1 = numeric(),
       ppm2 = numeric(),

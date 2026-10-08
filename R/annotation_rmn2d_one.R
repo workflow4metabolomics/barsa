@@ -104,13 +104,6 @@ annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
                                    liste_totale_2d_unicite[, 2] %in%
                                      metabolites_all_unicite[, 2]), ]
 
-  unicity_nb_pairs_cor <- data.frame()
-  for (g in seq_along(unicity_all[[1]])) {
-    metabolite_unicity <- (unicity_all$Metabolite == unicity_all$Metabolite[g])
-    which_metabolite_unicity <- which(metabolite_unicity)
-    nb_occurence <- length(which_metabolite_unicity)
-    unicity_nb_pairs_cor <- rbind.data.frame(unicity_nb_pairs_cor, nb_occurence)
-  }
   if (nrow(unicity_all) == 0) {
     unicity_all <- data.frame(
       ppm1 = numeric(),
@@ -120,34 +113,31 @@ annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
       score = numeric()
     )
   } else {
-    names(unicity_nb_pairs_cor) <- "annotated_pairs_count"
-    unicity_all <- data.frame(unicity_all, unicity_nb_pairs_cor)
+    ## Number of annotated pairs per metabolite, assigned to each corresponding
+    ## row (vectorised instead of a per-row rbind loop)
+    counts <- as.numeric(table(unicity_all$Metabolite)[unicity_all$Metabolite])
+    unicity_all$annotated_pairs_count <- counts
   }
 
   ## Data creation with pairs and compound's's names assigned to several
   ## compounds
   common_pairs_metabolites <- data.frame()
-  common_metabolites <- data.frame()
   if (nrow(common_ppm_list) != 0) {
-    for (o in seq_along(common_ppm_list[, 1])) {
-      tf6 <- (common_met_ppm_all_list$ppm1 == common_ppm_list[o, 1] &
-                common_met_ppm_all_list$ppm2 == common_ppm_list[o, 2])
-      w6 <- which(tf6)
-      w6
-
-      for (s in seq_along(w6)) {
-        metabolite_add <- data.frame(nom_metabolite =
-                                       common_met_ppm_all_list[w6[s], 3])
-        common_metabolites <- paste(common_metabolites,
-                                    metabolite_add[1, ], sep = " ")
+    common_pairs_metabolites <- do.call(rbind, lapply(
+      seq_len(nrow(common_ppm_list)),
+      function(o) {
+        tf6 <- (common_met_ppm_all_list$ppm1 == common_ppm_list[o, 1] &
+                  common_met_ppm_all_list$ppm2 == common_ppm_list[o, 2])
+        data.frame(
+          ppm1 = common_ppm_list[o, 1],
+          ppm2 = common_ppm_list[o, 2],
+          common_metabolites = paste(
+            common_met_ppm_all_list$nom_metabolite[tf6],
+            collapse = " "
+          )
+        )
       }
-      liste_metabo_ppm <- cbind.data.frame(ppm1 = common_ppm_list[o, 1],
-                                           ppm2 = common_ppm_list[o, 2],
-                                           common_metabolites)
-      common_pairs_metabolites <- rbind.data.frame(common_pairs_metabolites,
-                                                   liste_metabo_ppm)
-      common_metabolites <- data.frame()
-    }
+    ))
   }
 
   # Final data to return

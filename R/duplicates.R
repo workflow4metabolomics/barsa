@@ -55,67 +55,63 @@ duplicates <- function(assigned_peak_pairs, bdd_standards,
     stop("`ppm2_tol` must be a single positive numeric value")
   }
 
-  # Initialisation
-  common_ppm <- data.frame()
-  common_ppm_list <- data.frame()
-  metabolite_add <- data.frame()
-  metabolite_add_list <- data.frame()
-  common_metabolites <- data.frame()
-  common_metabolites_ppm_list <- data.frame()
-  common_met_ppm_all_list1 <- data.frame()
-  common_met_ppm_all_list <- data.frame()
-  metabolites_all_unicite <- data.frame()
+  # Initialisation: pre-allocated lists to avoid growing data.frames with rbind
+  n_pairs <- nrow(assigned_peak_pairs)
+  n_met <- length(bdd_standards)
+  common_met_list <- vector("list", n_pairs)
+  metabolites_unicite_list <- vector("list", n_pairs)
 
   ## Loop over all annotated pairs to search duplicates
-  for (j in seq_along(assigned_peak_pairs$ppm1)) {
-    ## Loop over reference compouns in the DB
-    for (i in seq_along(bdd_standards)) {
+  for (j in seq_len(n_pairs)) {
+    pair_ppm1 <- assigned_peak_pairs[j, 1]
+    pair_ppm2 <- assigned_peak_pairs[j, 2]
+    assigned_metabolite <- assigned_peak_pairs[j, 3]
+
+    ## Loop over reference compounds in the DB
+    competing <- character(0)
+    for (i in seq_len(n_met)) {
       ppm_metabolite_bdd <- bdd_standards[[i]]
       ppm1_m <- ppm_metabolite_bdd[, 1]
       ppm2_m <- ppm_metabolite_bdd[, 2]
       metabolite_name <- names(bdd_standards[i])
 
-      metabolites_in_all <- (ppm1_m >= (assigned_peak_pairs[j, 1] - ppm1_tol) &
-                               ppm1_m <= (assigned_peak_pairs[j, 1] +
-                                            ppm1_tol) &
-                               ppm2_m >= (assigned_peak_pairs[j, 2] -
-                                            ppm2_tol) &
-                               ppm2_m <= (assigned_peak_pairs[j, 2] +
-                                            ppm2_tol))
-      which_metabolites_in_all <- which(metabolites_in_all)
+      metabolites_in_all <- (ppm1_m >= (pair_ppm1 - ppm1_tol) &
+        ppm1_m <= (pair_ppm1 + ppm1_tol) &
+        ppm2_m >= (pair_ppm2 - ppm2_tol) &
+        ppm2_m <= (pair_ppm2 + ppm2_tol))
 
-      if (metabolite_name != assigned_peak_pairs[j, 3] &&
-            length(which_metabolites_in_all) > 0) {
-        metabolites_all_unicite <- rbind(metabolites_all_unicite,
-                                         assigned_peak_pairs[j, 1:4])
-        common_ppm <- data.frame(ppm1 = assigned_peak_pairs[j, 1],
-                                 ppm2 = assigned_peak_pairs[j, 2])
-        common_ppm_list <- rbind.data.frame(common_ppm_list, common_ppm)
-        common_ppm_list <- unique(common_ppm_list)
-        metabolite_add <- data.frame(nom_metabolite = metabolite_name)
-        metabolite_add_list <- rbind.data.frame(metabolite_add_list,
-                                                metabolite_add)
-        common_metabolites <- rbind(data.frame(nom_metabolite =
-                                                 assigned_peak_pairs[j, 3]),
-                                    metabolite_add_list)
-        common_metabolites_ppm_list <- cbind.data.frame(common_ppm,
-                                                        common_metabolites)
-        common_met_ppm_all_list1 <- rbind(common_met_ppm_all_list1,
-                                          common_metabolites_ppm_list)
-        common_met_ppm_all_list1 <- unique.data.frame(common_met_ppm_all_list1)
+      if (metabolite_name != assigned_metabolite &&
+            any(metabolites_in_all)) {
+        competing <- c(competing, metabolite_name)
       }
     }
-    common_met_ppm_all_list <- rbind.data.frame(common_met_ppm_all_list,
-                                                common_met_ppm_all_list1)
-    common_met_ppm_all_list <- unique.data.frame(common_met_ppm_all_list)
 
-    #initialisation des data.frame
-    common_ppm <- data.frame()
-    metabolite_add <- data.frame()
-    metabolite_add_list <- data.frame()
-    common_metabolites <- data.frame()
-    common_metabolites_ppm_list <- data.frame()
-    common_met_ppm_all_list1 <- data.frame()
+    ## Only keep pairs assigned to several compounds
+    if (length(competing) > 0) {
+      metabolites_unicite_list[[j]] <- assigned_peak_pairs[
+        rep(j, length(competing)), 1:4, drop = FALSE
+      ]
+      common_met_list[[j]] <- data.frame(
+        ppm1 = pair_ppm1,
+        ppm2 = pair_ppm2,
+        nom_metabolite = c(assigned_metabolite, competing)
+      )
+    }
+  }
+
+  common_met_ppm_all_list <- unique.data.frame(do.call(rbind, common_met_list))
+  metabolites_all_unicite <- do.call(rbind, metabolites_unicite_list)
+
+  ## Handle the case where nothing matched
+  if (is.null(common_met_ppm_all_list)) {
+    common_met_ppm_all_list <- data.frame(
+      ppm1 = numeric(),
+      ppm2 = numeric(),
+      nom_metabolite = character()
+    )
+  }
+  if (is.null(metabolites_all_unicite)) {
+    metabolites_all_unicite <- assigned_peak_pairs[0, 1:4, drop = FALSE]
   }
 
   ## Ouputs

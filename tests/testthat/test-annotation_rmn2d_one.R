@@ -215,6 +215,28 @@ test_that("annotation_rmn2d_one transmet correctement les tolérances à annotat
   expect_equal(nrow(res_loose$assigned_peak), 1)
 })
 
+test_that("annotation_rmn2d_one calcule annotated_pairs_count quand unicite != NO", {
+  matrice_complexe <- data.frame(
+    id = 1:2,
+    ppm2 = c(1.20, 2.10),
+    ppm1 = c(3.40, 4.20)
+  )
+
+  bdd_standards <- list(
+    Glucose = data.frame(
+      ppm1 = c(1.20, 2.10, 5.00, 6.00),
+      ppm2 = c(3.40, 4.20, 7.00, 8.00)
+    )
+  )
+
+  res <- annotation_rmn2d_one(
+    matrice_complexe, bdd_standards, nom_sequence = "COSY",
+    unicite = "YES"
+  )
+
+  expect_identical(unique(res$assigned_peak$annotated_pairs_count), 2)
+})
+
 test_that("annotation_rmn2d_one valide ses arguments", {
   matrice_complexe <- data.frame(id = 1, ppm2 = 1.20, ppm1 = 3.40)
   bdd_standards <- list(Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40))
