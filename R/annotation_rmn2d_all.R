@@ -79,6 +79,39 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                  tol_ppm2_c = 0.5,
                                  seuil_score = 0,
                                  unicite = "NO") {
+  ## Argument validation
+  booleans <- list(cosy = cosy, hmbc = hmbc, hsqc = hsqc,
+                   jres = jres, tocsy = tocsy)
+  if (!all(unlist(booleans) %in% c(0, 1, TRUE, FALSE))) {
+    stop("`cosy`, `hmbc`, `hsqc`, `jres` and `tocsy` must be logical or 0/1 values")
+  }
+  if (!is.numeric(tol_ppm1) || length(tol_ppm1) != 1 || tol_ppm1 <= 0) {
+    stop("`tol_ppm1` must be a single positive numeric value")
+  }
+  if (!is.numeric(tol_ppm2_jres) || length(tol_ppm2_jres) != 1 ||
+      tol_ppm2_jres <= 0) {
+    stop("`tol_ppm2_jres` must be a single positive numeric value")
+  }
+  if (!is.numeric(tol_ppm2_c) || length(tol_ppm2_c) != 1 || tol_ppm2_c <= 0) {
+    stop("`tol_ppm2_c` must be a single positive numeric value")
+  }
+  if (!is.numeric(seuil_score) || length(seuil_score) != 1) {
+    stop("`seuil_score` must be a single numeric value")
+  }
+  if (!is.character(unicite) || length(unicite) != 1 ||
+      !(unicite %in% c("NO", "YES"))) {
+    stop("`unicite` must be a single character string, one of \"NO\" or \"YES\"")
+  }
+
+  matrice_args <- list(cosy = matrice_cosy, hmbc = matrice_hmbc,
+                       hsqc = matrice_hsqc, jres = matrice_jres,
+                       tocsy = matrice_tocsy)
+  for (nm in names(booleans)) {
+    if (isTRUE(booleans[[nm]] == 1) && is.null(matrice_args[[nm]])) {
+      stop("`matrice_", nm, "` must be provided when `", nm, " = 1`")
+    }
+  }
+
   ## Initialization
   options(max.print = 999999999)
   annotation_cosy <- data.frame()

@@ -52,6 +52,13 @@
 #' @keywords internal
 #'
 get_reference_database <- function(sequence, bdd_standards = NULL) {
+  if (!is.character(sequence) || length(sequence) != 1) {
+    stop("`sequence` must be a single character string, e.g. \"cosy\"")
+  }
+  if (!is.null(bdd_standards) && !is.list(bdd_standards)) {
+    stop("`bdd_standards` must be NULL or a list of peak lists of reference compounds")
+  }
+
   if (!is.null(bdd_standards)) {
     return(bdd_standards)
   }

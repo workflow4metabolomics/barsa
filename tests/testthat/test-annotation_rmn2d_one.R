@@ -214,3 +214,27 @@ test_that("annotation_rmn2d_one transmet correctement les tolérances à annotat
   expect_equal(nrow(res_strict$assigned_peak), 0)
   expect_equal(nrow(res_loose$assigned_peak), 1)
 })
+
+test_that("annotation_rmn2d_one valide ses arguments", {
+  matrice_complexe <- data.frame(id = 1, ppm2 = 1.20, ppm1 = 3.40)
+  bdd_standards <- list(Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40))
+
+  expect_error(annotation_rmn2d_one(1, bdd_standards, "COSY"),
+               "`matrice_complexe` must be a data.frame")
+  expect_error(annotation_rmn2d_one(matrice_complexe, 1, "COSY"),
+               "`bdd_standards` must be a list")
+  expect_error(annotation_rmn2d_one(matrice_complexe, bdd_standards, "INVALID"),
+               "`nom_sequence` must be one of")
+  expect_error(annotation_rmn2d_one(matrice_complexe, bdd_standards, "COSY",
+                                    ppm1_tol = -1),
+               "`ppm1_tol` must be a single positive numeric value")
+  expect_error(annotation_rmn2d_one(matrice_complexe, bdd_standards, "COSY",
+                                    ppm2_tol = "x"),
+               "`ppm2_tol` must be a single positive numeric value")
+  expect_error(annotation_rmn2d_one(matrice_complexe, bdd_standards, "COSY",
+                                    seuil_score = "a"),
+               "`seuil_score` must be a single numeric value")
+  expect_error(annotation_rmn2d_one(matrice_complexe, bdd_standards, "COSY",
+                                    unicite = "MAYBE"),
+               "`unicite` must be a single character string")
+})

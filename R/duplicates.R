@@ -37,6 +37,24 @@
 duplicates <- function(assigned_peak_pairs, bdd_standards,
                        ppm1_tol = 0.01, ppm2_tol = 0.01) {
 
+  ## Argument validation
+  if (!is.data.frame(assigned_peak_pairs)) {
+    stop("`assigned_peak_pairs` must be a data.frame")
+  }
+  if (!all(c("ppm1", "ppm2", "Metabolite", "score") %in%
+           colnames(assigned_peak_pairs))) {
+    stop("`assigned_peak_pairs` must contain the columns: ppm1, ppm2, Metabolite, score")
+  }
+  if (!is.list(bdd_standards)) {
+    stop("`bdd_standards` must be a list of peak lists of reference compounds")
+  }
+  if (!is.numeric(ppm1_tol) || length(ppm1_tol) != 1 || ppm1_tol <= 0) {
+    stop("`ppm1_tol` must be a single positive numeric value")
+  }
+  if (!is.numeric(ppm2_tol) || length(ppm2_tol) != 1 || ppm2_tol <= 0) {
+    stop("`ppm2_tol` must be a single positive numeric value")
+  }
+
   # Initialisation
   common_ppm <- data.frame()
   common_ppm_list <- data.frame()

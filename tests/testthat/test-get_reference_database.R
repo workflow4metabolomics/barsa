@@ -82,3 +82,12 @@ test_that("get_reference_database throws an error for unsupported sequence", {
     "Unsupported NMR sequence"
   )
 })
+
+test_that("get_reference_database valide ses arguments", {
+  expect_error(get_reference_database(123),
+               "`sequence` must be a single character string")
+  expect_error(get_reference_database(c("cosy", "hmbc")),
+               "`sequence` must be a single character string")
+  expect_error(get_reference_database("cosy", bdd_standards = 1),
+               "`bdd_standards` must be NULL or a list")
+})

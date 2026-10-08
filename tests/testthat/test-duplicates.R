@@ -128,3 +128,29 @@ test_that("duplicates works with several assigned peak pairs", {
   expect_true("Met_B" %in% common_met_ppm_all_list$nom_metabolite)
   expect_true("Met_D" %in% common_met_ppm_all_list$nom_metabolite)
 })
+
+test_that("duplicates valide ses arguments", {
+  assigned_peak_pairs <- data.frame(
+    ppm1 = c(1.00, 3.00),
+    ppm2 = c(2.00, 4.00),
+    Metabolite = c("Met_A", "Met_C"),
+    score = c(0.95, 0.80)
+  )
+
+  bdd_standards <- list(
+    Met_A = data.frame(ppm.dim1 = 1.00, ppm.dim2 = 2.00)
+  )
+
+  expect_error(duplicates(1, bdd_standards),
+               "`assigned_peak_pairs` must be a data.frame")
+  expect_error(
+    duplicates(data.frame(a = 1, b = 2), bdd_standards),
+    "`assigned_peak_pairs` must contain the columns"
+  )
+  expect_error(duplicates(assigned_peak_pairs, 1),
+               "`bdd_standards` must be a list")
+  expect_error(duplicates(assigned_peak_pairs, bdd_standards, ppm1_tol = -1),
+               "`ppm1_tol` must be a single positive numeric value")
+  expect_error(duplicates(assigned_peak_pairs, bdd_standards, ppm2_tol = "x"),
+               "`ppm2_tol` must be a single positive numeric value")
+})

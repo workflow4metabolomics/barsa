@@ -45,6 +45,37 @@ annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
                               ppm1_tol = 0.01, ppm2_tol = 0.01,
                               seuil_score = 0, unicite = "NO") {
 
+  ## Argument validation
+  if (!is.data.frame(matrice_complexe)) {
+    stop("`matrice_complexe` must be a data.frame")
+  }
+  if (ncol(matrice_complexe) < 3) {
+    stop("`matrice_complexe` must have at least 3 columns (Peak, F2.ppm, F1.ppm)")
+  }
+  if (!is.list(bdd_standards)) {
+    stop("`bdd_standards` must be a list of peak lists of reference compounds")
+  }
+  if (!is.character(nom_sequence) || length(nom_sequence) != 1) {
+    stop("`nom_sequence` must be a single character string, e.g. \"COSY\"")
+  }
+  if (!(nom_sequence %in% c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))) {
+    stop("`nom_sequence` must be one of \"JRES\", \"COSY\", \"TOCSY\", \"HMBC\", \"HSQC\"")
+  }
+  nom_sequence <- match.arg(nom_sequence, c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))
+  if (!is.numeric(ppm1_tol) || length(ppm1_tol) != 1 || ppm1_tol <= 0) {
+    stop("`ppm1_tol` must be a single positive numeric value")
+  }
+  if (!is.numeric(ppm2_tol) || length(ppm2_tol) != 1 || ppm2_tol <= 0) {
+    stop("`ppm2_tol` must be a single positive numeric value")
+  }
+  if (!is.numeric(seuil_score) || length(seuil_score) != 1) {
+    stop("`seuil_score` must be a single numeric value")
+  }
+  if (!is.character(unicite) || length(unicite) != 1 ||
+      !(unicite %in% c("NO", "YES"))) {
+    stop("`unicite` must be a single character string, one of \"NO\" or \"YES\"")
+  }
+
   ## ANNOTATION OF LIST OF PEAK PAIRS FROM DB
   assigned_peak_pairs <- annotation(matrice_complexe,
                                     bdd_standards,

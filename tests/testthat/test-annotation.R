@@ -202,3 +202,25 @@ test_that("annotation tryCatch ne bloque pas l'annotation sur une ligne en erreu
   expect_equal(nrow(res), 1)
   expect_equal(res$Metabolite, "Lactate")
 })
+
+test_that("annotation valide ses arguments", {
+  matrice_complexe <- data.frame(id = 1, ppm2 = 1.20, ppm1 = 3.40)
+  bdd_standards <- list(Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40))
+
+  expect_error(annotation(1, bdd_standards, "COSY"),
+               "`matrice_complexe` must be a data.frame")
+  expect_error(annotation(data.frame(id = 1), bdd_standards, "COSY"),
+               "`matrice_complexe` must have at least 3 columns")
+  expect_error(annotation(matrice_complexe, 1, "COSY"),
+               "`bdd_standards` must be a list")
+  expect_error(annotation(matrice_complexe, bdd_standards, 123),
+               "`nom_sequence` must be a single character string")
+  expect_error(annotation(matrice_complexe, bdd_standards, "INVALID"),
+               "`nom_sequence` must be one of")
+  expect_error(annotation(matrice_complexe, bdd_standards, "COSY",
+                          ppm1_tol = -1),
+               "`ppm1_tol` must be a single positive numeric value")
+  expect_error(annotation(matrice_complexe, bdd_standards, "COSY",
+                          ppm2_tol = "a"),
+               "`ppm2_tol` must be a single positive numeric value")
+})

@@ -201,3 +201,23 @@ test_that("annotation_rmn2d_all gère une seule séquence TOCSY", {
   expect_equal(nrow(res$combination), 0)
 })
 
+test_that("annotation_rmn2d_all valide ses arguments", {
+  expect_error(annotation_rmn2d_all(cosy = 2),
+               "`cosy`, `hmbc`, `hsqc`, `jres` and `tocsy` must be logical or 0/1")
+  expect_error(annotation_rmn2d_all(tol_ppm1 = -1),
+               "`tol_ppm1` must be a single positive numeric value")
+  expect_error(annotation_rmn2d_all(tol_ppm2_jres = "x"),
+               "`tol_ppm2_jres` must be a single positive numeric value")
+  expect_error(annotation_rmn2d_all(tol_ppm2_c = 0),
+               "`tol_ppm2_c` must be a single positive numeric value")
+  expect_error(annotation_rmn2d_all(seuil_score = c(0.5, 0.6)),
+               "`seuil_score` must be a single numeric value")
+  expect_error(annotation_rmn2d_all(unicite = "MAYBE"),
+               "`unicite` must be a single character string")
+})
+
+test_that("annotation_rmn2d_all exige la matrice lorsqu'une séquence est activée", {
+  expect_error(annotation_rmn2d_all(cosy = 1, matrice_cosy = NULL),
+               "`matrice_cosy` must be provided when `cosy = 1`")
+})
+

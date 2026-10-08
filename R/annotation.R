@@ -35,6 +35,30 @@
 annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
                        ppm1_tol = 0.01, ppm2_tol = 0.01) {
 
+  ## Argument validation
+  if (!is.data.frame(matrice_complexe)) {
+    stop("`matrice_complexe` must be a data.frame")
+  }
+  if (ncol(matrice_complexe) < 3) {
+    stop("`matrice_complexe` must have at least 3 columns (Peak, F2.ppm, F1.ppm)")
+  }
+  if (!is.list(bdd_standards)) {
+    stop("`bdd_standards` must be a list of peak lists of reference compounds")
+  }
+  if (!is.character(nom_sequence) || length(nom_sequence) != 1) {
+    stop("`nom_sequence` must be a single character string, e.g. \"COSY\"")
+  }
+  if (!(nom_sequence %in% c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))) {
+    stop("`nom_sequence` must be one of \"JRES\", \"COSY\", \"TOCSY\", \"HMBC\", \"HSQC\"")
+  }
+  nom_sequence <- match.arg(nom_sequence, c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))
+  if (!is.numeric(ppm1_tol) || length(ppm1_tol) != 1 || ppm1_tol <= 0) {
+    stop("`ppm1_tol` must be a single positive numeric value")
+  }
+  if (!is.numeric(ppm2_tol) || length(ppm2_tol) != 1 || ppm2_tol <= 0) {
+    stop("`ppm2_tol` must be a single positive numeric value")
+  }
+
   # Initialization
   annotations <- data.frame()
   assigned_peak_pairs <- data.frame()
@@ -58,7 +82,6 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
     for (p in seq_along(matrice_complexe[, 1])) {
       ppm_annotation_f1 <- as.numeric(matrice_complexe[p, 3])
       ppm_annotation_f2 <- as.numeric(matrice_complexe[p, 2])
-      metabolites <- match.arg(nom_sequence, c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))
       tryCatch({
         matched <- (ppm1_m >= (ppm_annotation_f2 - ppm1_tol) &
           ppm1_m <= (ppm_annotation_f2 + ppm1_tol) &
