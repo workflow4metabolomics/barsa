@@ -45,13 +45,7 @@ annotation <- function(data_matrix, database_standards, sequence_name,
   if (!is.list(database_standards)) {
     stop("`database_standards` must be a list of peak lists of reference compounds")
   }
-  if (!is.character(sequence_name) || length(sequence_name) != 1) {
-    stop("`sequence_name` must be a single character string, e.g. \"COSY\"")
-  }
-  if (!(sequence_name %in% c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))) {
-    stop("`sequence_name` must be one of \"JRES\", \"COSY\", \"TOCSY\", \"HMBC\", \"HSQC\"")
-  }
-  sequence_name <- match.arg(sequence_name, c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))
+  sequence_name <- validate_sequence_name(sequence_name)
   if (!is.numeric(ppm1_tol) || length(ppm1_tol) != 1 || ppm1_tol <= 0) {
     stop("`ppm1_tol` must be a single positive numeric value")
   }

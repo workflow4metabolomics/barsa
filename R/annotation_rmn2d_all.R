@@ -125,6 +125,13 @@ annotation_rmn2d_all <- function(cosy = FALSE, data_cosy = NULL,
   annotation_jres <- data.frame()
   annotation_tocsy <- data.frame()
 
+  ## Sequence name validation (done once, out of the experience blocks)
+  seq_cosy  <- validate_sequence_name("COSY")
+  seq_hmbc  <- validate_sequence_name("HMBC")
+  seq_hsqc  <- validate_sequence_name("HSQC")
+  seq_jres  <- validate_sequence_name("JRES")
+  seq_tocsy <- validate_sequence_name("TOCSY")
+
   cosy_annotations <- "NA"
   hmbc_annotations <- "NA"
   hsqc_annotations <- "NA"
@@ -139,7 +146,7 @@ annotation_rmn2d_all <- function(cosy = FALSE, data_cosy = NULL,
     BdDReference_COSY <- get_reference_database("cosy",  BdDReference_COSY)
     annotation_cosy <- annotation_rmn2d_one(data_matrix = data_cosy,
                                          database_standards = BdDReference_COSY,
-                                         sequence_name = "COSY",
+                                         sequence_name = seq_cosy,
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm1,
                                          score_threshold = threshold_combined,
@@ -155,7 +162,7 @@ annotation_rmn2d_all <- function(cosy = FALSE, data_cosy = NULL,
     BdDReference_HMBC <- get_reference_database("hmbc",  BdDReference_HMBC)
     annotation_hmbc <- annotation_rmn2d_one(data_matrix = data_hmbc,
                                          database_standards = BdDReference_HMBC,
-                                         sequence_name = "HMBC",
+                                         sequence_name = seq_hmbc,
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm2_c,
                                          score_threshold = threshold_combined,
@@ -171,7 +178,7 @@ annotation_rmn2d_all <- function(cosy = FALSE, data_cosy = NULL,
     BdDReference_HSQC <- get_reference_database("hsqc",  BdDReference_HSQC)
     annotation_hsqc <- annotation_rmn2d_one(data_matrix = data_hsqc,
                                          database_standards = BdDReference_HSQC,
-                                         sequence_name = "HSQC",
+                                         sequence_name = seq_hsqc,
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm2_c,
                                          score_threshold = threshold_combined,
@@ -188,7 +195,7 @@ annotation_rmn2d_all <- function(cosy = FALSE, data_cosy = NULL,
     BdDReference_JRES <- get_reference_database("jres",  BdDReference_JRES)
     annotation_jres <- annotation_rmn2d_one(data_matrix = data_jres,
                                          database_standards = BdDReference_JRES,
-                                         sequence_name = "JRES",
+                                         sequence_name = seq_jres,
                                          ppm1_tol = tol_ppm1,
                                          ppm2_tol = tol_ppm2_jres,
                                          score_threshold = threshold_combined,
@@ -205,7 +212,7 @@ annotation_rmn2d_all <- function(cosy = FALSE, data_cosy = NULL,
     BdDReference_TOCSY <- get_reference_database("tocsy",  BdDReference_TOCSY)
     annotation_tocsy <- annotation_rmn2d_one(data_matrix = data_tocsy,
                                           database_standards = BdDReference_TOCSY,
-                                          sequence_name = "TOCSY",
+                                          sequence_name = seq_tocsy,
                                           ppm1_tol = tol_ppm1,
                                           ppm2_tol = tol_ppm1,
                                           score_threshold = threshold_combined,
