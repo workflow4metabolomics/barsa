@@ -87,8 +87,8 @@ annotation_rmn2d_one <- function(data_matrix, database_standards, sequence_name,
   duplicate_pairs <- duplicates(assigned_peak_pairs,
                                  database_standards,
                                  ppm1_tol, ppm2_tol)
-  common_peaks_list <- duplicate_pairs[[1]]
-  metabolites_all <- duplicate_pairs[[2]]
+  common_peaks_list <- duplicate_pairs$common_peaks
+  metabolites_all <- duplicate_pairs$metabolites_all
 
   if (nrow(metabolites_all) == 0) {
     common_ppm_list <- data.frame(ppm1 = numeric(), ppm2 = numeric())

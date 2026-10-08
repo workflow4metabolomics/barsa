@@ -20,8 +20,8 @@ test_that("duplicates returns a list with two data.frames", {
 
   expect_true(is.list(res))
   expect_equal(length(res), 2)
-  expect_true(is.data.frame(res[[1]]))
-  expect_true(is.data.frame(res[[2]]))
+  expect_true(is.data.frame(res$common_peaks))
+  expect_true(is.data.frame(res$metabolites_all))
 })
 
 test_that("duplicates detects peak pairs assigned to another metabolite", {
@@ -44,8 +44,8 @@ test_that("duplicates detects peak pairs assigned to another metabolite", {
     ppm2_tol = 0.01
   )
 
-  common_peaks_list <- res[[1]]
-  metabolites_all <- res[[2]]
+  common_peaks_list <- res$common_peaks
+  metabolites_all <- res$metabolites_all
 
   expect_true(nrow(common_peaks_list) > 0)
   expect_true(nrow(metabolites_all) > 0)
@@ -73,8 +73,8 @@ test_that("duplicates does not report the same assigned metabolite as duplicate"
     ppm2_tol = 0.01
   )
 
-  expect_equal(nrow(res[[1]]), 0)
-  expect_equal(nrow(res[[2]]), 0)
+  expect_equal(nrow(res$common_peaks), 0)
+  expect_equal(nrow(res$metabolites_all), 0)
 })
 
 test_that("duplicates respects ppm tolerances", {
@@ -97,8 +97,8 @@ test_that("duplicates respects ppm tolerances", {
     ppm2_tol = 0.01
   )
 
-  expect_equal(nrow(res[[1]]), 0)
-  expect_equal(nrow(res[[2]]), 0)
+  expect_equal(nrow(res$common_peaks), 0)
+  expect_equal(nrow(res$metabolites_all), 0)
 })
 
 test_that("duplicates works with several assigned peak pairs", {
@@ -123,7 +123,7 @@ test_that("duplicates works with several assigned peak pairs", {
     ppm2_tol = 0.01
   )
 
-  common_peaks_list <- res[[1]]
+  common_peaks_list <- res$common_peaks
 
   expect_true("Met_B" %in% common_peaks_list$metabolite_name)
   expect_true("Met_D" %in% common_peaks_list$metabolite_name)

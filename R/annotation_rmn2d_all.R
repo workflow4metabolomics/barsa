@@ -221,8 +221,10 @@ annotation_rmn2d_all <- function(cosy = FALSE, data_cosy = NULL,
   ## CONCATENATION OF ANNOTATIONS WITH ALL EXPERIENCES
   thresholded_avg_score <- data.frame()
 
+  sequence_names <- c("COSY", "HMBC", "HSQC", "JRES", "TOCSY")
   data_2d <- list(cosy_annotations, hmbc_annotations, hsqc_annotations,
                   jres_annotations, tocsy_annotations)
+  names(data_2d) <- sequence_names
   which_sequence_na <- which(vapply(data_2d, is.data.frame, logical(1)))
   data_2d <- data_2d[which_sequence_na]
 
@@ -250,6 +252,6 @@ annotation_rmn2d_all <- function(cosy = FALSE, data_cosy = NULL,
                 JRES = annotation_jres,
                 TOCSY = annotation_tocsy,
                 combination = thresholded_avg_score)
-  result <- result[c(which_sequence_na, 6)]
+  result <- result[c(sequence_names[which_sequence_na], "combination")]
   result
 }

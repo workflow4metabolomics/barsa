@@ -14,7 +14,7 @@
 #'
 #' @return A list containing:
 #'   \itemize{
-#'     \item \code{common_peaks_list} - data.frame with repetition of
+#'     \item \code{common_peaks} - data.frame with repetition of
 #'     each multiple-assigned pair with name of annotated compound, 3 columns
 #'     \item \code{metabolites_all} - data.frame with one row per
 #'     multiple-assigned pair and 3 columns
@@ -29,10 +29,10 @@
 #'    database_standards = BdDReference_COSY,
 #'    ppm1_tol = 0.01,
 #'    ppm2_tol = 0.01
-#')
+#' )
 #' # Access to duplicated pairs
-#' common_peaks_list <- duplicate_pairs[[1]]
-#' metabolites_all <- duplicate_pairs[[2]]
+#' common_peaks_list <- duplicate_pairs$common_peaks
+#' metabolites_all <- duplicate_pairs$metabolites_all
 #' }
 duplicates <- function(assigned_peak_pairs, database_standards,
                        ppm1_tol = 0.01, ppm2_tol = 0.01) {
@@ -115,5 +115,5 @@ duplicates <- function(assigned_peak_pairs, database_standards,
   }
 
   ## Ouputs
-  list(common_peaks_list, metabolites_all)
+  list(common_peaks = common_peaks_list, metabolites_all = metabolites_all)
 }
