@@ -15,9 +15,9 @@ test_that("annotation_rmn2d_all retourne seulement les séquences demandées et 
   )
 
   res <- annotation_rmn2d_all(
-    cosy = 1,
+    cosy = TRUE,
     matrice_cosy = data.frame(),
-    hmbc = 1,
+    hmbc = TRUE,
     matrice_hmbc = data.frame(),
     seuil_score = 0,
     unicite = "NO"
@@ -53,9 +53,9 @@ test_that("combination contient les scores par sequence et averageScore", {
   )
 
   res <- annotation_rmn2d_all(
-    cosy = 1,
+    cosy = TRUE,
     matrice_cosy = data.frame(),
-    hmbc = 1,
+    hmbc = TRUE,
     matrice_hmbc = data.frame(),
     seuil_score = 0,
     unicite = "NO"
@@ -96,9 +96,9 @@ test_that("seuil_score filtre sur averageScore strictement superieur", {
   )
 
   res <- annotation_rmn2d_all(
-    cosy = 1,
+    cosy = TRUE,
     matrice_cosy = data.frame(),
-    hmbc = 1,
+    hmbc = TRUE,
     matrice_hmbc = data.frame(),
     seuil_score = 0.7,
     unicite = "NO"
@@ -125,7 +125,7 @@ test_that("avec une seule sequence, combination est vide", {
   )
 
   res <- annotation_rmn2d_all(
-    cosy = 1,
+    cosy = TRUE,
     matrice_cosy = data.frame(),
     seuil_score = 0,
     unicite = "NO"
@@ -146,7 +146,7 @@ test_that("annotation_rmn2d_all gère une seule séquence HSQC", {
   )
 
   res <- annotation_rmn2d_all(
-    hsqc = 1,
+    hsqc = TRUE,
     matrice_hsqc = data.frame(),
     seuil_score = 0,
     unicite = "NO"
@@ -168,7 +168,7 @@ test_that("annotation_rmn2d_all gère une seule séquence JRES", {
   )
 
   res <- annotation_rmn2d_all(
-    jres = 1,
+    jres = TRUE,
     matrice_jres = data.frame(),
     seuil_score = 0,
     unicite = "NO"
@@ -190,7 +190,7 @@ test_that("annotation_rmn2d_all gère une seule séquence TOCSY", {
   )
 
   res <- annotation_rmn2d_all(
-    tocsy = 1,
+    tocsy = TRUE,
     matrice_tocsy = data.frame(),
     seuil_score = 0,
     unicite = "NO"
@@ -203,7 +203,7 @@ test_that("annotation_rmn2d_all gère une seule séquence TOCSY", {
 
 test_that("annotation_rmn2d_all valide ses arguments", {
   expect_error(annotation_rmn2d_all(cosy = 2),
-               "`cosy`, `hmbc`, `hsqc`, `jres` and `tocsy` must be logical or 0/1")
+               "`cosy`, `hmbc`, `hsqc`, `jres` and `tocsy` must be logical values")
   expect_error(annotation_rmn2d_all(tol_ppm1 = -1),
                "`tol_ppm1` must be a single positive numeric value")
   expect_error(annotation_rmn2d_all(tol_ppm2_jres = "x"),
@@ -217,7 +217,7 @@ test_that("annotation_rmn2d_all valide ses arguments", {
 })
 
 test_that("annotation_rmn2d_all exige la matrice lorsqu'une séquence est activée", {
-  expect_error(annotation_rmn2d_all(cosy = 1, matrice_cosy = NULL),
-               "`matrice_cosy` must be provided when `cosy = 1`")
+  expect_error(annotation_rmn2d_all(cosy = TRUE, matrice_cosy = NULL),
+               "`matrice_cosy` must be provided when `cosy = TRUE`")
 })
 

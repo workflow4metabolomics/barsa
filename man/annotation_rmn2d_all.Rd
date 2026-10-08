@@ -5,15 +5,15 @@
 \title{2D NMR multiple annotations}
 \usage{
 annotation_rmn2d_all(
-  cosy = 0,
+  cosy = FALSE,
   matrice_cosy = NULL,
-  hmbc = 0,
+  hmbc = FALSE,
   matrice_hmbc = NULL,
-  hsqc = 0,
+  hsqc = FALSE,
   matrice_hsqc = NULL,
-  jres = 0,
+  jres = FALSE,
   matrice_jres = NULL,
-  tocsy = 0,
+  tocsy = FALSE,
   matrice_tocsy = NULL,
   tol_ppm1 = 0.01,
   tol_ppm2_jres = 0.002,
@@ -23,28 +23,32 @@ annotation_rmn2d_all(
 )
 }
 \arguments{
-\item{cosy}{boolean indicating if COSY experience should be used to annotate}
+\item{cosy}{logical indicating if COSY experience should be used to annotate.
+Default is FALSE}
 
 \item{matrice_cosy}{data frame with pairs of peaks for COSY experience for
 complex matrix if COSY is used for annotation}
 
-\item{hmbc}{boolean indicating if HMBC experience should be used to annotate}
+\item{hmbc}{logical indicating if HMBC experience should be used to annotate.
+Default is FALSE}
 
 \item{matrice_hmbc}{data frame with pairs of peaks for HMBC experience for
 complex matrix if HMBC is used for annotation}
 
-\item{hsqc}{boolean indicating if HSQC experience should be used to annotate}
+\item{hsqc}{logical indicating if HSQC experience should be used to annotate.
+Default is FALSE}
 
 \item{matrice_hsqc}{data frame with pairs of peaks for HSQC experience for
 complex matrix if HSQC is used for annotation}
 
-\item{jres}{boolean indicating if JRES experience should be used to annotate}
+\item{jres}{logical indicating if JRES experience should be used to annotate.
+Default is FALSE}
 
 \item{matrice_jres}{data frame with pairs of peaks for JRES experience for
 complex matrix if JRES is used for annotation}
 
-\item{tocsy}{boolean indicating if TOCSY experience should be used to
-annotate}
+\item{tocsy}{logical indicating if TOCSY experience should be used to
+annotate. Default is FALSE}
 
 \item{matrice_tocsy}{data frame with pairs of peaks for TOCSY experience for
 complex matrix if TOCSY is used for annotation}
@@ -82,15 +86,15 @@ based on databases of reference compounds.
 \examples{
 \dontrun{
 annotation_all <- annotation_rmn2d_all(
-   cosy = 1,
+   cosy = TRUE,
    matrice_cosy = matrice_cosy,
-   hmbc = 1,
+   hmbc = TRUE,
    matrice_hmbc = matrice_hmbc,
-   hsqc = 1,
+   hsqc = TRUE,
    matrice_hsqc = matrice_hsqc,
-   jres = 1,
+   jres = TRUE,
    matrice_jres = matrice_jres,
-   tocsy = 1,
+   tocsy = TRUE,
    matrice_tocsy = matrice_tocsy,
    tol_ppm1 = 0.01,
    tol_ppm2_jres = 0.002,

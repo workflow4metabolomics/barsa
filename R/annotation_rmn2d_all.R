@@ -8,20 +8,24 @@ mean_rm_na <- function(x) {
 #' Annotation of complex 2D NMR sprectra from one or several 2D experiences
 #' based on databases of reference compounds.
 #'
-#' @param cosy boolean indicating if COSY experience should be used to annotate
+#' @param cosy logical indicating if COSY experience should be used to annotate.
+#' Default is FALSE
 #' @param matrice_cosy data frame with pairs of peaks for COSY experience for
 #' complex matrix if COSY is used for annotation
-#' @param hmbc boolean indicating if HMBC experience should be used to annotate
+#' @param hmbc logical indicating if HMBC experience should be used to annotate.
+#' Default is FALSE
 #' @param matrice_hmbc data frame with pairs of peaks for HMBC experience for
 #' complex matrix if HMBC is used for annotation
-#' @param hsqc boolean indicating if HSQC experience should be used to annotate
+#' @param hsqc logical indicating if HSQC experience should be used to annotate.
+#' Default is FALSE
 #' @param matrice_hsqc data frame with pairs of peaks for HSQC experience for
 #' complex matrix if HSQC is used for annotation
-#' @param jres boolean indicating if JRES experience should be used to annotate
+#' @param jres logical indicating if JRES experience should be used to annotate.
+#' Default is FALSE
 #' @param matrice_jres data frame with pairs of peaks for JRES experience for
 #' complex matrix if JRES is used for annotation
-#' @param tocsy boolean indicating if TOCSY experience should be used to
-#' annotate
+#' @param tocsy logical indicating if TOCSY experience should be used to
+#' annotate. Default is FALSE
 #' @param matrice_tocsy data frame with pairs of peaks for TOCSY experience for
 #' complex matrix if TOCSY is used for annotation
 #' @param tol_ppm1 tolerance allowed on x-axis for ppm matching
@@ -50,15 +54,15 @@ mean_rm_na <- function(x) {
 #' @examples
 #' \dontrun{
 #' annotation_all <- annotation_rmn2d_all(
-#'    cosy = 1,
+#'    cosy = TRUE,
 #'    matrice_cosy = matrice_cosy,
-#'    hmbc = 1,
+#'    hmbc = TRUE,
 #'    matrice_hmbc = matrice_hmbc,
-#'    hsqc = 1,
+#'    hsqc = TRUE,
 #'    matrice_hsqc = matrice_hsqc,
-#'    jres = 1,
+#'    jres = TRUE,
 #'    matrice_jres = matrice_jres,
-#'    tocsy = 1,
+#'    tocsy = TRUE,
 #'    matrice_tocsy = matrice_tocsy,
 #'    tol_ppm1 = 0.01,
 #'    tol_ppm2_jres = 0.002,
@@ -69,11 +73,11 @@ mean_rm_na <- function(x) {
 #' annotations <- annotation_all[[1]]
 #' comination <- annotation_all$combination
 #' }
-annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
-                                 hmbc = 0, matrice_hmbc = NULL,
-                                 hsqc = 0, matrice_hsqc = NULL,
-                                 jres = 0, matrice_jres = NULL,
-                                 tocsy = 0, matrice_tocsy = NULL,
+annotation_rmn2d_all <- function(cosy = FALSE, matrice_cosy = NULL,
+                                 hmbc = FALSE, matrice_hmbc = NULL,
+                                 hsqc = FALSE, matrice_hsqc = NULL,
+                                 jres = FALSE, matrice_jres = NULL,
+                                 tocsy = FALSE, matrice_tocsy = NULL,
                                  tol_ppm1 = 0.01,
                                  tol_ppm2_jres = 0.002,
                                  tol_ppm2_c = 0.5,
@@ -82,8 +86,9 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   ## Argument validation
   booleans <- list(cosy = cosy, hmbc = hmbc, hsqc = hsqc,
                    jres = jres, tocsy = tocsy)
-  if (!all(unlist(booleans) %in% c(0, 1, TRUE, FALSE))) {
-    stop("`cosy`, `hmbc`, `hsqc`, `jres` and `tocsy` must be logical or 0/1 values")
+  if (!all(vapply(booleans, is.logical, logical(1))) ||
+      !all(lengths(booleans) == 1)) {
+    stop("`cosy`, `hmbc`, `hsqc`, `jres` and `tocsy` must be logical values")
   }
   if (!is.numeric(tol_ppm1) || length(tol_ppm1) != 1 || tol_ppm1 <= 0) {
     stop("`tol_ppm1` must be a single positive numeric value")
@@ -107,8 +112,8 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                        hsqc = matrice_hsqc, jres = matrice_jres,
                        tocsy = matrice_tocsy)
   for (nm in names(booleans)) {
-    if (isTRUE(booleans[[nm]] == 1) && is.null(matrice_args[[nm]])) {
-      stop("`matrice_", nm, "` must be provided when `", nm, " = 1`")
+    if (isTRUE(booleans[[nm]]) && is.null(matrice_args[[nm]])) {
+      stop("`matrice_", nm, "` must be provided when `", nm, " = TRUE`")
     }
   }
 
@@ -130,7 +135,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   seuil_several_2d <- seuil_score
 
   ## Annotation of complex matrix based on requested experience(s)
-  if (cosy == 1) {
+  if (cosy) {
     BdDReference_COSY <- get_reference_database("cosy",  BdDReference_COSY)
     annotation_cosy <- annotation_rmn2d_one(matrice_complexe = matrice_cosy,
                                          bdd_standards = BdDReference_COSY,
@@ -146,7 +151,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
     data_cosy <- unique.data.frame(data_cosy)
   }
 
-  if (hmbc == 1) {
+  if (hmbc) {
     BdDReference_HMBC <- get_reference_database("hmbc",  BdDReference_HMBC)
     annotation_hmbc <- annotation_rmn2d_one(matrice_complexe = matrice_hmbc,
                                          bdd_standards = BdDReference_HMBC,
@@ -162,7 +167,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
     data_hmbc <- unique.data.frame(data_hmbc)
   }
 
-  if (hsqc == 1) {
+  if (hsqc) {
     BdDReference_HSQC <- get_reference_database("hsqc",  BdDReference_HSQC)
     annotation_hsqc <- annotation_rmn2d_one(matrice_complexe = matrice_hsqc,
                                          bdd_standards = BdDReference_HSQC,
@@ -179,7 +184,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
     data_hsqc <- unique.data.frame(data_hsqc)
   }
 
-  if (jres == 1) {
+  if (jres) {
     BdDReference_JRES <- get_reference_database("jres",  BdDReference_JRES)
     annotation_jres <- annotation_rmn2d_one(matrice_complexe = matrice_jres,
                                          bdd_standards = BdDReference_JRES,
@@ -196,7 +201,7 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
     data_jres <- unique.data.frame(data_jres)
   }
 
-  if (tocsy == 1) {
+  if (tocsy) {
     BdDReference_TOCSY <- get_reference_database("tocsy",  BdDReference_TOCSY)
     annotation_tocsy <- annotation_rmn2d_one(matrice_complexe = matrice_tocsy,
                                           bdd_standards = BdDReference_TOCSY,
