@@ -83,7 +83,7 @@ test_that("get_reference_database throws an error for unsupported sequence", {
   )
 })
 
-test_that("get_reference_database valide ses arguments", {
+test_that("get_reference_database validates its arguments", {
   expect_error(get_reference_database(123),
                "`sequence` must be a single character string")
   expect_error(get_reference_database(c("cosy", "hmbc")),

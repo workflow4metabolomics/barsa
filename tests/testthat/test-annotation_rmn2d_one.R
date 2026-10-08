@@ -1,4 +1,4 @@
-test_that("annotation_rmn2d_one retourne une liste avec les trois sorties attendues", {
+test_that("annotation_rmn2d_one returns a list with the three expected outputs", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -22,7 +22,7 @@ test_that("annotation_rmn2d_one retourne une liste avec les trois sorties attend
   expect_s3_class(res$graph_annotations, "ggplot")
 })
 
-test_that("annotation_rmn2d_one retourne les pics annotés quand unicity = NO", {
+test_that("annotation_rmn2d_one returns annotated peaks when unicity = NO", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -47,7 +47,7 @@ test_that("annotation_rmn2d_one retourne les pics annotés quand unicity = NO", 
   expect_equal(res$assigned_peak$score, 1)
 })
 
-test_that("annotation_rmn2d_one filtre les résultats selon score_threshold", {
+test_that("annotation_rmn2d_one filters results by score_threshold", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -73,7 +73,7 @@ test_that("annotation_rmn2d_one filtre les résultats selon score_threshold", {
   expect_equal(nrow(res$assigned_peak), 0)
 })
 
-test_that("annotation_rmn2d_one conserve les résultats si score >= score_threshold", {
+test_that("annotation_rmn2d_one keeps results when score >= score_threshold", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -99,7 +99,7 @@ test_that("annotation_rmn2d_one conserve les résultats si score >= score_thresh
   expect_equal(res$assigned_peak$score, 0.5)
 })
 
-test_that("annotation_rmn2d_one identifie les pics assignés à plusieurs métabolites", {
+test_that("annotation_rmn2d_one identifies peaks assigned to several metabolites", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -128,7 +128,7 @@ test_that("annotation_rmn2d_one identifie les pics assignés à plusieurs métab
   expect_true(grepl("Lactate", common_unique$common_metabolites))
 })
 
-test_that("annotation_rmn2d_one avec unicity != NO retire les pics communs", {
+test_that("annotation_rmn2d_one with unicity != NO removes common peaks", {
   data_matrix <- data.frame(
     id = 1:2,
     ppm2 = c(1.20, 2.10),
@@ -160,7 +160,7 @@ test_that("annotation_rmn2d_one avec unicity != NO retire les pics communs", {
   ))
 })
 
-test_that("annotation_rmn2d_one retourne un data.frame vide si aucun pic n'est annoté", {
+test_that("annotation_rmn2d_one returns an empty data.frame if no peak is annotated", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 9.99,
@@ -184,7 +184,7 @@ test_that("annotation_rmn2d_one retourne un data.frame vide si aucun pic n'est a
   expect_true(is.null(res$graph_annotations) || inherits(res$graph_annotations, "ggplot"))
   })
 
-test_that("annotation_rmn2d_one transmet correctement les tolérances à annotation", {
+test_that("annotation_rmn2d_one correctly forwards tolerances to annotation", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.205,
@@ -215,7 +215,7 @@ test_that("annotation_rmn2d_one transmet correctement les tolérances à annotat
   expect_equal(nrow(res_loose$assigned_peak), 1)
 })
 
-test_that("annotation_rmn2d_one calcule annotated_pairs_count quand unicity != NO", {
+test_that("annotation_rmn2d_one computes annotated_pairs_count when unicity != NO", {
   data_matrix <- data.frame(
     id = 1:2,
     ppm2 = c(1.20, 2.10),
@@ -237,7 +237,7 @@ test_that("annotation_rmn2d_one calcule annotated_pairs_count quand unicity != N
   expect_identical(unique(res$assigned_peak$annotated_pairs_count), 2)
 })
 
-test_that("annotation_rmn2d_one valide ses arguments", {
+test_that("annotation_rmn2d_one validates its arguments", {
   data_matrix <- data.frame(id = 1, ppm2 = 1.20, ppm1 = 3.40)
   database_standards <- list(Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40))
 

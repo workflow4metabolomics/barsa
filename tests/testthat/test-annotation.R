@@ -1,4 +1,4 @@
-test_that("annotation retourne les pics appariés pour un métabolite", {
+test_that("annotation returns matched peaks for one metabolite", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -19,7 +19,7 @@ test_that("annotation retourne les pics appariés pour un métabolite", {
   expect_equal(res$score, 1)
 })
 
-test_that("annotation respecte les tolérances ppm1_tol et ppm2_tol", {
+test_that("annotation respects ppm1_tol and ppm2_tol tolerances", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.205,
@@ -42,7 +42,7 @@ test_that("annotation respecte les tolérances ppm1_tol et ppm2_tol", {
   expect_equal(res$Metabolite, "Lactate")
 })
 
-test_that("annotation ne retourne rien si les pics sont hors tolérance", {
+test_that("annotation returns nothing if peaks are out of tolerance", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.50,
@@ -65,7 +65,7 @@ test_that("annotation ne retourne rien si les pics sont hors tolérance", {
   expect_equal(nrow(res), 0)
 })
 
-test_that("annotation calcule correctement le score de présence", {
+test_that("annotation correctly computes the presence score", {
   data_matrix <- data.frame(
     id = 1:2,
     ppm2 = c(1.20, 2.10),
@@ -85,7 +85,7 @@ test_that("annotation calcule correctement le score de présence", {
   expect_equal(unique(res$score), 0.5)
 })
 
-test_that("annotation supprime les doublons pour un même métabolite", {
+test_that("annotation removes duplicates for the same metabolite", {
   data_matrix <- data.frame(
     id = 1:2,
     ppm2 = c(1.20, 1.20),
@@ -107,7 +107,7 @@ test_that("annotation supprime les doublons pour un même métabolite", {
   expect_equal(res$score, 0.5)
 })
 
-test_that("annotation annote plusieurs métabolites", {
+test_that("annotation annotates several metabolites", {
   data_matrix <- data.frame(
     id = 1:2,
     ppm2 = c(1.20, 2.10),
@@ -126,7 +126,7 @@ test_that("annotation annote plusieurs métabolites", {
   expect_true(all(res$score == 1))
 })
 
-test_that("annotation arrondit ppm1 et ppm2 à 4 décimales", {
+test_that("annotation rounds ppm1 and ppm2 to 4 decimals", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.234567,
@@ -143,7 +143,7 @@ test_that("annotation arrondit ppm1 et ppm2 à 4 décimales", {
   expect_equal(res$ppm2, 3.4568)
 })
 
-test_that("annotation ignore les lignes avec ppm_annotation_f1 NA", {
+test_that("annotation ignores rows with ppm_annotation_f1 NA", {
   data_matrix <- data.frame(
     id = 1:2,
     ppm2 = c(1.20, 2.10),
@@ -162,7 +162,7 @@ test_that("annotation ignore les lignes avec ppm_annotation_f1 NA", {
   expect_equal(res$Metabolite, "Lactate")
 })
 
-test_that("annotation retourne les colonnes attendues", {
+test_that("annotation returns the expected columns", {
   data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
@@ -182,7 +182,7 @@ test_that("annotation retourne les colonnes attendues", {
   expect_false("theoricalLength" %in% colnames(res))
 })
 
-test_that("annotation tryCatch ne bloque pas l'annotation sur une ligne en erreur", {
+test_that("annotation tryCatch does not stop annotation on an error row", {
   data_matrix <- data.frame(
     id = 1:2,
     ppm2 = c(1.20, 2.10),
@@ -203,7 +203,7 @@ test_that("annotation tryCatch ne bloque pas l'annotation sur une ligne en erreu
   expect_equal(res$Metabolite, "Lactate")
 })
 
-test_that("annotation valide ses arguments", {
+test_that("annotation validates its arguments", {
   data_matrix <- data.frame(id = 1, ppm2 = 1.20, ppm1 = 3.40)
   database_standards <- list(Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40))
 

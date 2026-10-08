@@ -1,4 +1,4 @@
-test_that("annotation_rmn2d_all retourne seulement les séquences demandées et combination", {
+test_that("annotation_rmn2d_all returns only the requested sequences and combination", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
@@ -29,7 +29,7 @@ test_that("annotation_rmn2d_all retourne seulement les séquences demandées et 
   expect_s3_class(res$combination, "data.frame")
 })
 
-test_that("combination contient les scores par sequence et averageScore", {
+test_that("combination contains scores per sequence and averageScore", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
@@ -72,7 +72,7 @@ test_that("combination contient les scores par sequence et averageScore", {
   expect_equal(alanine$averageScore, 0.7)
 })
 
-test_that("score_threshold filtre sur averageScore strictement superieur", {
+test_that("score_threshold filters on strictly greater averageScore", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
@@ -108,7 +108,7 @@ test_that("score_threshold filtre sur averageScore strictement superieur", {
   expect_equal(res$combination$averageScore, 0.9)
 })
 
-test_that("avec une seule sequence, combination est vide", {
+test_that("with a single sequence, combination is empty", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
@@ -135,7 +135,7 @@ test_that("avec une seule sequence, combination est vide", {
   expect_equal(nrow(res$combination), 0)
 })
 
-test_that("annotation_rmn2d_all gère une seule séquence HSQC", {
+test_that("annotation_rmn2d_all handles a single HSQC sequence", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
     annotation_rmn2d_one = function(data_matrix, database_standards, sequence_name,
@@ -157,7 +157,7 @@ test_that("annotation_rmn2d_all gère une seule séquence HSQC", {
   expect_equal(nrow(res$combination), 0)
 })
 
-test_that("annotation_rmn2d_all gère une seule séquence JRES", {
+test_that("annotation_rmn2d_all handles a single JRES sequence", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
     annotation_rmn2d_one = function(data_matrix, database_standards, sequence_name,
@@ -179,7 +179,7 @@ test_that("annotation_rmn2d_all gère une seule séquence JRES", {
   expect_equal(nrow(res$combination), 0)
 })
 
-test_that("annotation_rmn2d_all gère une seule séquence TOCSY", {
+test_that("annotation_rmn2d_all handles a single TOCSY sequence", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
     annotation_rmn2d_one = function(data_matrix, database_standards, sequence_name,
@@ -201,7 +201,7 @@ test_that("annotation_rmn2d_all gère une seule séquence TOCSY", {
   expect_equal(nrow(res$combination), 0)
 })
 
-test_that("annotation_rmn2d_all valide ses arguments", {
+test_that("annotation_rmn2d_all validates its arguments", {
   expect_error(annotation_rmn2d_all(cosy = 2),
                "`cosy`, `hmbc`, `hsqc`, `jres` and `tocsy` must be logical values")
   expect_error(annotation_rmn2d_all(tol_ppm1 = -1),
@@ -216,7 +216,7 @@ test_that("annotation_rmn2d_all valide ses arguments", {
                "`unicity` must be a single character string")
 })
 
-test_that("annotation_rmn2d_all exige la matrice lorsqu'une séquence est activée", {
+test_that("annotation_rmn2d_all requires the data when a sequence is enabled", {
   expect_error(annotation_rmn2d_all(cosy = TRUE, data_cosy = NULL),
                "`data_cosy` must be provided when `cosy = TRUE`")
 })

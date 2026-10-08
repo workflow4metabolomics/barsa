@@ -129,7 +129,7 @@ test_that("duplicates works with several assigned peak pairs", {
   expect_true("Met_D" %in% common_peaks_list$metabolite_name)
 })
 
-test_that("duplicates valide ses arguments", {
+test_that("duplicates validates its arguments", {
   assigned_peak_pairs <- data.frame(
     ppm1 = c(1.00, 3.00),
     ppm2 = c(2.00, 4.00),
