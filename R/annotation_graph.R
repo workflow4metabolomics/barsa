@@ -13,7 +13,6 @@
 #'
 #' @returns an object from the ggplot2 library
 #'
-#' @importFrom stringr str_to_lower
 #' @importFrom ggplot2 ggplot
 #' @importFrom ggplot2 aes
 #' @importFrom ggplot2 geom_point
@@ -64,7 +63,7 @@ annotation_graph <- function(raw_data, annotated_data, nom_sequence) {
   ppm1 <- as.numeric(raw_data[, 2])
   ppm2 <- as.numeric(raw_data[, 3])
 
-  nom_metabolite <- str_to_lower(substr(
+  nom_metabolite <- tolower(substr(
     as.character(annotated_data[, metabolite_col]), 3, 5
   ))
   if (nrow(annotated_data) > 0) {

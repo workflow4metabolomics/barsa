@@ -4,12 +4,12 @@
 \alias{read_csv_file}
 \title{Reading a .csv file}
 \usage{
-read_csv_file(file, sep = ";", dec = ",", header = TRUE)
+read_csv_file(file, sep = ";", dec = ".", header = TRUE)
 }
 \arguments{
 \item{file}{path to the csv file}
 
-\item{sep}{column sepator. Default is ";"}
+\item{sep}{column separator. Default is ";"}
 
 \item{dec}{decimal separator. Default is "."}
 

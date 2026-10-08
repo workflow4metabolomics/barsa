@@ -18,7 +18,6 @@ Depends:
 Imports: 
     ggplot2,
     grDevices,
-    stringr,
     utils,
     viridisLite
 Suggests: 
