@@ -4,21 +4,21 @@
 #' database of reference compounds. For a single NMR experience.
 #' This function is included in the annotation_rmn2d_all.R function.
 #'
-#' @param matrice_complexe data.frame with pairs of ppm to annotate
-#' @param bdd_standards R object containing a list of peak list of
+#' @param data_matrix data.frame with pairs of ppm to annotate
+#' @param database_standards R object containing a list of peak list of
 #' reference compounds
-#' @param nom_sequence 2D NMR to use for annotation "JRES", "COSY", "TOCSY",
+#' @param sequence_name 2D NMR to use for annotation "JRES", "COSY", "TOCSY",
 #' "HMBC", "HSQC"
 #' @param ppm1_tol tolerance allowed on x-axis for ppm matching
 #' @param ppm2_tol tolerance allowed on y-axis for ppm matching
-#' @param seuil_score threshold on score
-#' @param unicite boolean for removal of ppm assigned to several metabolites
+#' @param score_threshold threshold on score
+#' @param unicity boolean for removal of ppm assigned to several metabolites
 #'
 #' @return A list containing:
 #'   \itemize{
 #'     \item \code{assigned_peak} - data frame with rows = assigned pairs of
 #'     peaks and 4 columns (\code{ppm1}, \code{ppm2}, \code{Metabolite},
-#'     \code{score}), or 5 columns when \code{unicite != "NO"}
+#'     \code{score}), or 5 columns when \code{unicity != "NO"}
 #'     (adding \code{annotated_pairs_count})
 #'     \item \code{common_assigned_peak} - data frame with rows = pairs of
 #'     peaks assigned to multiple compounds
@@ -30,79 +30,79 @@
 #' @examples
 #' \dontrun{
 #' annotation_cosy <- annotation_rmn2d_one(
-#'    matrice_complexe = matrice_cosy,
-#'    bdd_standards = BdDReference_COSY,
-#'    nom_sequence = "COSY",
+#'    data_matrix = data_cosy,
+#'    database_standards = BdDReference_COSY,
+#'    sequence_name = "COSY",
 #'    ppm1_tol = 0.01,
 #'    ppm2_tol = 0.01,
-#'    seuil_score = 0,
-#'    unicite = "NO"
+#'    score_threshold = 0,
+#'    unicity = "NO"
 #')
 #' # Access to results
 #' assigned_peak_pairs
 #' }
-annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
+annotation_rmn2d_one <- function(data_matrix, database_standards, sequence_name,
                               ppm1_tol = 0.01, ppm2_tol = 0.01,
-                              seuil_score = 0, unicite = "NO") {
+                              score_threshold = 0, unicity = "NO") {
 
   ## Argument validation
-  if (!is.data.frame(matrice_complexe)) {
-    stop("`matrice_complexe` must be a data.frame")
+  if (!is.data.frame(data_matrix)) {
+    stop("`data_matrix` must be a data.frame")
   }
-  if (ncol(matrice_complexe) < 3) {
-    stop("`matrice_complexe` must have at least 3 columns (Peak, F2.ppm, F1.ppm)")
+  if (ncol(data_matrix) < 3) {
+    stop("`data_matrix` must have at least 3 columns (Peak, F2.ppm, F1.ppm)")
   }
-  if (!is.list(bdd_standards)) {
-    stop("`bdd_standards` must be a list of peak lists of reference compounds")
+  if (!is.list(database_standards)) {
+    stop("`database_standards` must be a list of peak lists of reference compounds")
   }
-  if (!is.character(nom_sequence) || length(nom_sequence) != 1) {
-    stop("`nom_sequence` must be a single character string, e.g. \"COSY\"")
+  if (!is.character(sequence_name) || length(sequence_name) != 1) {
+    stop("`sequence_name` must be a single character string, e.g. \"COSY\"")
   }
-  if (!(nom_sequence %in% c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))) {
-    stop("`nom_sequence` must be one of \"JRES\", \"COSY\", \"TOCSY\", \"HMBC\", \"HSQC\"")
+  if (!(sequence_name %in% c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))) {
+    stop("`sequence_name` must be one of \"JRES\", \"COSY\", \"TOCSY\", \"HMBC\", \"HSQC\"")
   }
-  nom_sequence <- match.arg(nom_sequence, c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))
+  sequence_name <- match.arg(sequence_name, c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))
   if (!is.numeric(ppm1_tol) || length(ppm1_tol) != 1 || ppm1_tol <= 0) {
     stop("`ppm1_tol` must be a single positive numeric value")
   }
   if (!is.numeric(ppm2_tol) || length(ppm2_tol) != 1 || ppm2_tol <= 0) {
     stop("`ppm2_tol` must be a single positive numeric value")
   }
-  if (!is.numeric(seuil_score) || length(seuil_score) != 1) {
-    stop("`seuil_score` must be a single numeric value")
+  if (!is.numeric(score_threshold) || length(score_threshold) != 1) {
+    stop("`score_threshold` must be a single numeric value")
   }
-  if (!is.character(unicite) || length(unicite) != 1 ||
-      !(unicite %in% c("NO", "YES"))) {
-    stop("`unicite` must be a single character string, one of \"NO\" or \"YES\"")
+  if (!is.character(unicity) || length(unicity) != 1 ||
+      !(unicity %in% c("NO", "YES"))) {
+    stop("`unicity` must be a single character string, one of \"NO\" or \"YES\"")
   }
 
   ## ANNOTATION OF LIST OF PEAK PAIRS FROM DB
-  assigned_peak_pairs <- annotation(matrice_complexe,
-                                    bdd_standards,
-                                    nom_sequence,
+  assigned_peak_pairs <- annotation(data_matrix,
+                                    database_standards,
+                                    sequence_name,
                                     ppm1_tol,
                                     ppm2_tol)
 
   ## SEARCH OF PAIR DUPLICATES
-  duplicates_pairs <- duplicates(assigned_peak_pairs,
-                                 bdd_standards,
+  duplicate_pairs <- duplicates(assigned_peak_pairs,
+                                 database_standards,
                                  ppm1_tol, ppm2_tol)
-  common_met_ppm_all_list <- duplicates_pairs[[1]]
-  metabolites_all_unicite <- duplicates_pairs[[2]]
+  common_peaks_list <- duplicate_pairs[[1]]
+  metabolites_all <- duplicate_pairs[[2]]
 
-  if (nrow(metabolites_all_unicite) == 0) {
+  if (nrow(metabolites_all) == 0) {
     common_ppm_list <- data.frame(ppm1 = numeric(), ppm2 = numeric())
   } else {
-    common_ppm_list <- metabolites_all_unicite[, 1:2]
+    common_ppm_list <- metabolites_all[, 1:2]
   }
 
-  liste_totale_2d_unicite <- assigned_peak_pairs[, 1:4]
-  unicity_all <- liste_totale_2d_unicite
-  if (nrow(liste_totale_2d_unicite) != 0 && nrow(metabolites_all_unicite) != 0)
-    unicity_all <- unicity_all[!(liste_totale_2d_unicite[, 1] %in%
-                                   metabolites_all_unicite[, 1] &
-                                   liste_totale_2d_unicite[, 2] %in%
-                                     metabolites_all_unicite[, 2]), ]
+  total_pairs_2d <- assigned_peak_pairs[, 1:4]
+  unicity_all <- total_pairs_2d
+  if (nrow(total_pairs_2d) != 0 && nrow(metabolites_all) != 0)
+    unicity_all <- unicity_all[!(total_pairs_2d[, 1] %in%
+                                   metabolites_all[, 1] &
+                                   total_pairs_2d[, 2] %in%
+                                     metabolites_all[, 2]), ]
 
   if (nrow(unicity_all) == 0) {
     unicity_all <- data.frame(
@@ -126,13 +126,13 @@ annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
     common_pairs_metabolites <- do.call(rbind, lapply(
       seq_len(nrow(common_ppm_list)),
       function(o) {
-        tf6 <- (common_met_ppm_all_list$ppm1 == common_ppm_list[o, 1] &
-                  common_met_ppm_all_list$ppm2 == common_ppm_list[o, 2])
+        tf6 <- (common_peaks_list$ppm1 == common_ppm_list[o, 1] &
+                  common_peaks_list$ppm2 == common_ppm_list[o, 2])
         data.frame(
           ppm1 = common_ppm_list[o, 1],
           ppm2 = common_ppm_list[o, 2],
           common_metabolites = paste(
-            common_met_ppm_all_list$nom_metabolite[tf6],
+            common_peaks_list$metabolite_name[tf6],
             collapse = " "
           )
         )
@@ -141,19 +141,19 @@ annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
   }
 
   # Final data to return
-  if (unicite == "NO") {
+  if (unicity == "NO") {
     data_to_use <- assigned_peak_pairs
   } else {
     data_to_use <- unicity_all
   }
   ## Deletion of compounds with score lower than threshold
-  data_to_use <- data_to_use[data_to_use$score >= seuil_score, ]
+  data_to_use <- data_to_use[data_to_use$score >= score_threshold, ]
 
 
   # Graphical_display
-  graph_annotations <- annotation_graph(raw_data = matrice_complexe,
+  graph_annotations <- annotation_graph(raw_data = data_matrix,
                                         annotated_data = data_to_use,
-                                        nom_sequence)
+                                        sequence_name)
 
   ## OUTPUTS
   # List containing results

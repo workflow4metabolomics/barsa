@@ -4,14 +4,14 @@
 \alias{get_reference_database}
 \title{Get a reference database for 2D NMR annotation}
 \usage{
-get_reference_database(sequence, bdd_standards = NULL)
+get_reference_database(sequence, database_standards = NULL)
 }
 \arguments{
 \item{sequence}{Character string indicating the 2D NMR experiment. Accepted
 values are \code{"cosy"}, \code{"hmbc"}, \code{"hsqc"}, \code{"jres"} and
 \code{"tocsy"}.}
 
-\item{bdd_standards}{Optional reference database supplied by the user. If
+\item{database_standards}{Optional reference database supplied by the user. If
 \code{NULL}, the internal reference database corresponding to \code{sequence}
 is used.}
 }
@@ -45,12 +45,12 @@ database objects directly.
 \examples{
 \dontrun{
 # Load of the COSY DB included in the package
-bdd <- get_reference_database("cosy")
+db <- get_reference_database("cosy")
 
 # User-supplied database
-bdd <- get_reference_database(
+db <- get_reference_database(
 sequence = "cosy",
-bdd_standards = my_database
+database_standards = my_database
 )
 }
 

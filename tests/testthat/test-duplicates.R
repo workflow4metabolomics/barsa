@@ -6,14 +6,14 @@ test_that("duplicates returns a list with two data.frames", {
     score = c(0.95)
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Met_A = data.frame(ppm.dim1 = 1.00, ppm.dim2 = 2.00),
     Met_B = data.frame(ppm.dim1 = 1.00, ppm.dim2 = 2.00)
   )
 
   res <- duplicates(
     assigned_peak_pairs,
-    bdd_standards,
+    database_standards,
     ppm1_tol = 0.01,
     ppm2_tol = 0.01
   )
@@ -32,26 +32,26 @@ test_that("duplicates detects peak pairs assigned to another metabolite", {
     score = c(0.95)
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Met_A = data.frame(ppm.dim1 = 1.00, ppm.dim2 = 2.00),
     Met_B = data.frame(ppm.dim1 = 1.005, ppm.dim2 = 2.005)
   )
 
   res <- duplicates(
     assigned_peak_pairs,
-    bdd_standards,
+    database_standards,
     ppm1_tol = 0.01,
     ppm2_tol = 0.01
   )
 
-  common_met_ppm_all_list <- res[[1]]
-  metabolites_all_unicite <- res[[2]]
+  common_peaks_list <- res[[1]]
+  metabolites_all <- res[[2]]
 
-  expect_true(nrow(common_met_ppm_all_list) > 0)
-  expect_true(nrow(metabolites_all_unicite) > 0)
+  expect_true(nrow(common_peaks_list) > 0)
+  expect_true(nrow(metabolites_all) > 0)
 
-  expect_true("Met_A" %in% common_met_ppm_all_list$nom_metabolite)
-  expect_true("Met_B" %in% common_met_ppm_all_list$nom_metabolite)
+  expect_true("Met_A" %in% common_peaks_list$metabolite_name)
+  expect_true("Met_B" %in% common_peaks_list$metabolite_name)
 })
 
 test_that("duplicates does not report the same assigned metabolite as duplicate", {
@@ -62,13 +62,13 @@ test_that("duplicates does not report the same assigned metabolite as duplicate"
     score = c(0.95)
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Met_A = data.frame(ppm.dim1 = 1.00, ppm.dim2 = 2.00)
   )
 
   res <- duplicates(
     assigned_peak_pairs,
-    bdd_standards,
+    database_standards,
     ppm1_tol = 0.01,
     ppm2_tol = 0.01
   )
@@ -85,14 +85,14 @@ test_that("duplicates respects ppm tolerances", {
     score = c(0.95)
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Met_A = data.frame(ppm.dim1 = 1.00, ppm.dim2 = 2.00),
     Met_B = data.frame(ppm.dim1 = 1.05, ppm.dim2 = 2.05)
   )
 
   res <- duplicates(
     assigned_peak_pairs,
-    bdd_standards,
+    database_standards,
     ppm1_tol = 0.01,
     ppm2_tol = 0.01
   )
@@ -109,7 +109,7 @@ test_that("duplicates works with several assigned peak pairs", {
     score = c(0.95, 0.80)
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Met_A = data.frame(ppm.dim1 = 1.00, ppm.dim2 = 2.00),
     Met_B = data.frame(ppm.dim1 = 1.005, ppm.dim2 = 2.005),
     Met_C = data.frame(ppm.dim1 = 3.00, ppm.dim2 = 4.00),
@@ -118,15 +118,15 @@ test_that("duplicates works with several assigned peak pairs", {
 
   res <- duplicates(
     assigned_peak_pairs,
-    bdd_standards,
+    database_standards,
     ppm1_tol = 0.01,
     ppm2_tol = 0.01
   )
 
-  common_met_ppm_all_list <- res[[1]]
+  common_peaks_list <- res[[1]]
 
-  expect_true("Met_B" %in% common_met_ppm_all_list$nom_metabolite)
-  expect_true("Met_D" %in% common_met_ppm_all_list$nom_metabolite)
+  expect_true("Met_B" %in% common_peaks_list$metabolite_name)
+  expect_true("Met_D" %in% common_peaks_list$metabolite_name)
 })
 
 test_that("duplicates valide ses arguments", {
@@ -137,20 +137,20 @@ test_that("duplicates valide ses arguments", {
     score = c(0.95, 0.80)
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Met_A = data.frame(ppm.dim1 = 1.00, ppm.dim2 = 2.00)
   )
 
-  expect_error(duplicates(1, bdd_standards),
+  expect_error(duplicates(1, database_standards),
                "`assigned_peak_pairs` must be a data.frame")
   expect_error(
-    duplicates(data.frame(a = 1, b = 2), bdd_standards),
+    duplicates(data.frame(a = 1, b = 2), database_standards),
     "`assigned_peak_pairs` must contain the columns"
   )
   expect_error(duplicates(assigned_peak_pairs, 1),
-               "`bdd_standards` must be a list")
-  expect_error(duplicates(assigned_peak_pairs, bdd_standards, ppm1_tol = -1),
+               "`database_standards` must be a list")
+  expect_error(duplicates(assigned_peak_pairs, database_standards, ppm1_tol = -1),
                "`ppm1_tol` must be a single positive numeric value")
-  expect_error(duplicates(assigned_peak_pairs, bdd_standards, ppm2_tol = "x"),
+  expect_error(duplicates(assigned_peak_pairs, database_standards, ppm2_tol = "x"),
                "`ppm2_tol` must be a single positive numeric value")
 })

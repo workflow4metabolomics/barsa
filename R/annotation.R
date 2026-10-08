@@ -6,10 +6,10 @@
 #' on the tolerance allowed by the user.
 #' This function is included in the annotation_rmn2d_one.R function.
 #'
-#' @param matrice_complexe data.frame with pairs of ppm to annotate
-#' @param bdd_standards R object containing a list of peak list of
+#' @param data_matrix data.frame with pairs of ppm to annotate
+#' @param database_standards R object containing a list of peak list of
 #' reference compounds
-#' @param nom_sequence character string to indicate which 2D NMR experience to
+#' @param sequence_name character string to indicate which 2D NMR experience to
 #' use for annotation. Value is in "JRES", "COSY", "TOCSY", "HMBC", "HSQC"
 #' @param ppm1_tol tolerance allowed on x-axis for ppm matching
 #' @param ppm2_tol tolerance allowed on y-axis for ppm matching
@@ -22,9 +22,9 @@
 #' @examples
 #' \dontrun{
 #' assigned_peak_pairs <- annotation(
-#'    matrice_cosy,
-#'    bdd_standards = BdDReference_COSY,
-#'    nom_sequence = "COSY",
+#'    data_cosy,
+#'    database_standards = BdDReference_COSY,
+#'    sequence_name = "COSY",
 #'    ppm1_tol = 0.01,
 #'    ppm2_tol = 0.01
 #')
@@ -32,26 +32,26 @@
 #' # Access annotated pairs of peaks
 #' assigned_peak_pairs
 #' }
-annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
+annotation <- function(data_matrix, database_standards, sequence_name,
                        ppm1_tol = 0.01, ppm2_tol = 0.01) {
 
   ## Argument validation
-  if (!is.data.frame(matrice_complexe)) {
-    stop("`matrice_complexe` must be a data.frame")
+  if (!is.data.frame(data_matrix)) {
+    stop("`data_matrix` must be a data.frame")
   }
-  if (ncol(matrice_complexe) < 3) {
-    stop("`matrice_complexe` must have at least 3 columns (Peak, F2.ppm, F1.ppm)")
+  if (ncol(data_matrix) < 3) {
+    stop("`data_matrix` must have at least 3 columns (Peak, F2.ppm, F1.ppm)")
   }
-  if (!is.list(bdd_standards)) {
-    stop("`bdd_standards` must be a list of peak lists of reference compounds")
+  if (!is.list(database_standards)) {
+    stop("`database_standards` must be a list of peak lists of reference compounds")
   }
-  if (!is.character(nom_sequence) || length(nom_sequence) != 1) {
-    stop("`nom_sequence` must be a single character string, e.g. \"COSY\"")
+  if (!is.character(sequence_name) || length(sequence_name) != 1) {
+    stop("`sequence_name` must be a single character string, e.g. \"COSY\"")
   }
-  if (!(nom_sequence %in% c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))) {
-    stop("`nom_sequence` must be one of \"JRES\", \"COSY\", \"TOCSY\", \"HMBC\", \"HSQC\"")
+  if (!(sequence_name %in% c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))) {
+    stop("`sequence_name` must be one of \"JRES\", \"COSY\", \"TOCSY\", \"HMBC\", \"HSQC\"")
   }
-  nom_sequence <- match.arg(nom_sequence, c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))
+  sequence_name <- match.arg(sequence_name, c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))
   if (!is.numeric(ppm1_tol) || length(ppm1_tol) != 1 || ppm1_tol <= 0) {
     stop("`ppm1_tol` must be a single positive numeric value")
   }
@@ -60,25 +60,25 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
   }
 
   # Initialization
-  assigned_peak_list <- vector("list", length(bdd_standards))
-  seq_p <- seq_len(nrow(matrice_complexe))
+  assigned_peak_list <- vector("list", length(database_standards))
+  seq_p <- seq_len(nrow(data_matrix))
 
   ## Loop over metabolites in the reference DB
-  for (i in seq_along(bdd_standards)) {
+  for (i in seq_along(database_standards)) {
     ## Informations on current metabolite
-    current_metabolite <- bdd_standards[[i]]
+    current_metabolite <- database_standards[[i]]
     ppm1_m <- current_metabolite[, 1]
     ppm2_m <- current_metabolite[, 2]
     nb_peaks_metabolite <- length(ppm1_m)
-    metabolite_name <- names(bdd_standards[i])
+    metabolite_name <- names(database_standards[i])
 
     ## Loop over pairs of ppm for the matrix to annotate.
     ## Results are collected in a pre-allocated list to avoid growing a data.frame
     ## with rbind on every match.
     annotated_ppm_list <- vector("list", length(seq_p))
     for (p in seq_p) {
-      ppm_annotation_f1 <- as.numeric(matrice_complexe[p, 3])
-      ppm_annotation_f2 <- as.numeric(matrice_complexe[p, 2])
+      ppm_annotation_f1 <- as.numeric(data_matrix[p, 3])
+      ppm_annotation_f2 <- as.numeric(data_matrix[p, 2])
       tryCatch({
         matched <- (ppm1_m >= (ppm_annotation_f2 - ppm1_tol) &
           ppm1_m <= (ppm_annotation_f2 + ppm1_tol) &

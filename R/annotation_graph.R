@@ -8,7 +8,7 @@
 #' @param annotated_data data.frame with annotated metabolites +/- compounds
 #' with presence score lower than threshold and pairs assigned to multiple
 #' compounds
-#' @param nom_sequence characer string  to indicate which 2D NMR to use for
+#' @param sequence_name characer string  to indicate which 2D NMR to use for
 #' annotation
 #'
 #' @returns an object from the ggplot2 library
@@ -36,10 +36,10 @@
 #' load(annotated_data)
 #' annotation_graph(raw_data,
 #'                  annotated_data,
-#'                  nom_sequence = "COSY")
+#'                  sequence_name = "COSY")
 #' }
 #'
-annotation_graph <- function(raw_data, annotated_data, nom_sequence) {
+annotation_graph <- function(raw_data, annotated_data, sequence_name) {
   d1_ppm <- annotated_data[, 1]
   d2_ppm <- annotated_data[, 2]
   score_col <- if ("score" %in% colnames(annotated_data)) "score" else 5
@@ -50,41 +50,41 @@ annotation_graph <- function(raw_data, annotated_data, nom_sequence) {
   } else {
     4
   }
-  if (nom_sequence == "HSQC" || nom_sequence == "HMBC") {
-    atome <- "13C"
-    indice_positif <- 1
-    indice_negatif <- -10
+  if (sequence_name == "HSQC" || sequence_name == "HMBC") {
+    atom <- "13C"
+    positive_offset <- 1
+    negative_offset <- -10
   } else {
-    atome <- "1H"
-    indice_positif <- 0.5
-    indice_negatif <- -0.5
+    atom <- "1H"
+    positive_offset <- 0.5
+    negative_offset <- -0.5
   }
 
   ppm1 <- as.numeric(raw_data[, 2])
   ppm2 <- as.numeric(raw_data[, 3])
 
-  nom_metabolite <- tolower(substr(
+  metabolite_name <- tolower(substr(
     as.character(annotated_data[, metabolite_col]), 3, 5
   ))
   if (nrow(annotated_data) > 0) {
-    ## Taches de correlations
-    # Matrice biologique + Annotations
+    ## Correlation peaks
+    # Biological matrix + Annotations
     max_x <- max(round(max(as.numeric(raw_data[, 2]))) + 0.5,
                  round(max(as.numeric(raw_data[, 2]))))
-    max_y <- max(round(max(as.numeric(raw_data[, 3]))) + indice_positif,
+    max_y <- max(round(max(as.numeric(raw_data[, 3]))) + positive_offset,
                  round(max(as.numeric(raw_data[, 3]))))
     prob_score <- as.factor(round(as.numeric(annotated_data[, score_col]), 2))
     lgr <- length(unique(prob_score))
     sp <- ggplot(raw_data, aes(x = ppm1, y = ppm2))
     sp <- sp + geom_point(size = 2) +
       scale_x_reverse(breaks = seq(max_x, 0,  -0.5)) +
-      scale_y_reverse(breaks = seq(max_y, 0, indice_negatif)) +
+      scale_y_reverse(breaks = seq(max_y, 0, negative_offset)) +
       xlab("1H chemical shift (ppm)") +
-      ylab(paste(atome, " chemical shift (ppm)")) +
-      ggtitle(nom_sequence) +
+      ylab(paste(atom, " chemical shift (ppm)")) +
+      ggtitle(sequence_name) +
       geom_text(data = annotated_data,
                 aes(d1_ppm, d2_ppm,
-                    label = nom_metabolite, col = prob_score),
+                    label = metabolite_name, col = prob_score),
                 size = 4, hjust = 0, nudge_x = 0.02, vjust = 0, nudge_y = 0.2) +
       scale_colour_manual(values = viridis(lgr))
     sp

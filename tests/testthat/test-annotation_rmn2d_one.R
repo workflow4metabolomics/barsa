@@ -1,18 +1,18 @@
 test_that("annotation_rmn2d_one retourne une liste avec les trois sorties attendues", {
-  matrice_complexe <- data.frame(
+  data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
     ppm1 = 3.40
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40)
   )
 
   res <- annotation_rmn2d_one(
-    matrice_complexe = matrice_complexe,
-    bdd_standards = bdd_standards,
-    nom_sequence = "COSY"
+    data_matrix = data_matrix,
+    database_standards = database_standards,
+    sequence_name = "COSY"
   )
 
   expect_type(res, "list")
@@ -22,22 +22,22 @@ test_that("annotation_rmn2d_one retourne une liste avec les trois sorties attend
   expect_s3_class(res$graph_annotations, "ggplot")
 })
 
-test_that("annotation_rmn2d_one retourne les pics annotés quand unicite = NO", {
-  matrice_complexe <- data.frame(
+test_that("annotation_rmn2d_one retourne les pics annotés quand unicity = NO", {
+  data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
     ppm1 = 3.40
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40)
   )
 
   res <- annotation_rmn2d_one(
-    matrice_complexe,
-    bdd_standards,
-    nom_sequence = "COSY",
-    unicite = "NO"
+    data_matrix,
+    database_standards,
+    sequence_name = "COSY",
+    unicity = "NO"
   )
 
   expect_equal(nrow(res$assigned_peak), 1)
@@ -47,14 +47,14 @@ test_that("annotation_rmn2d_one retourne les pics annotés quand unicite = NO", 
   expect_equal(res$assigned_peak$score, 1)
 })
 
-test_that("annotation_rmn2d_one filtre les résultats selon seuil_score", {
-  matrice_complexe <- data.frame(
+test_that("annotation_rmn2d_one filtre les résultats selon score_threshold", {
+  data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
     ppm1 = 3.40
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Glucose = data.frame(
       ppm1 = c(1.20, 2.10),
       ppm2 = c(3.40, 4.20)
@@ -62,25 +62,25 @@ test_that("annotation_rmn2d_one filtre les résultats selon seuil_score", {
   )
 
   res <- annotation_rmn2d_one(
-    matrice_complexe,
-    bdd_standards,
-    nom_sequence = "COSY",
-    seuil_score = 0.75,
-    unicite = "NO"
+    data_matrix,
+    database_standards,
+    sequence_name = "COSY",
+    score_threshold = 0.75,
+    unicity = "NO"
   )
 
   expect_s3_class(res$assigned_peak, "data.frame")
   expect_equal(nrow(res$assigned_peak), 0)
 })
 
-test_that("annotation_rmn2d_one conserve les résultats si score >= seuil_score", {
-  matrice_complexe <- data.frame(
+test_that("annotation_rmn2d_one conserve les résultats si score >= score_threshold", {
+  data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
     ppm1 = 3.40
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Glucose = data.frame(
       ppm1 = c(1.20, 2.10),
       ppm2 = c(3.40, 4.20)
@@ -88,11 +88,11 @@ test_that("annotation_rmn2d_one conserve les résultats si score >= seuil_score"
   )
 
   res <- annotation_rmn2d_one(
-    matrice_complexe,
-    bdd_standards,
-    nom_sequence = "COSY",
-    seuil_score = 0.5,
-    unicite = "NO"
+    data_matrix,
+    database_standards,
+    sequence_name = "COSY",
+    score_threshold = 0.5,
+    unicity = "NO"
   )
 
   expect_equal(nrow(res$assigned_peak), 1)
@@ -100,22 +100,22 @@ test_that("annotation_rmn2d_one conserve les résultats si score >= seuil_score"
 })
 
 test_that("annotation_rmn2d_one identifie les pics assignés à plusieurs métabolites", {
-  matrice_complexe <- data.frame(
+  data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.20,
     ppm1 = 3.40
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40),
     Lactate = data.frame(ppm1 = 1.20, ppm2 = 3.40)
   )
 
   res <- annotation_rmn2d_one(
-    matrice_complexe,
-    bdd_standards,
-    nom_sequence = "COSY",
-    unicite = "NO"
+    data_matrix,
+    database_standards,
+    sequence_name = "COSY",
+    unicity = "NO"
   )
 
   expect_equal(nrow(res$assigned_peak), 2)
@@ -128,14 +128,14 @@ test_that("annotation_rmn2d_one identifie les pics assignés à plusieurs métab
   expect_true(grepl("Lactate", common_unique$common_metabolites))
 })
 
-test_that("annotation_rmn2d_one avec unicite != NO retire les pics communs", {
-  matrice_complexe <- data.frame(
+test_that("annotation_rmn2d_one avec unicity != NO retire les pics communs", {
+  data_matrix <- data.frame(
     id = 1:2,
     ppm2 = c(1.20, 2.10),
     ppm1 = c(3.40, 4.20)
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Glucose = data.frame(
       ppm1 = c(1.20, 2.10),
       ppm2 = c(3.40, 4.20)
@@ -147,10 +147,10 @@ test_that("annotation_rmn2d_one avec unicite != NO retire les pics communs", {
   )
 
   res <- annotation_rmn2d_one(
-    matrice_complexe,
-    bdd_standards,
-    nom_sequence = "COSY",
-    unicite = "YES"
+    data_matrix,
+    database_standards,
+    sequence_name = "COSY",
+    unicity = "YES"
   )
 
   expect_s3_class(res$assigned_peak, "data.frame")
@@ -161,20 +161,20 @@ test_that("annotation_rmn2d_one avec unicite != NO retire les pics communs", {
 })
 
 test_that("annotation_rmn2d_one retourne un data.frame vide si aucun pic n'est annoté", {
-  matrice_complexe <- data.frame(
+  data_matrix <- data.frame(
     id = 1,
     ppm2 = 9.99,
     ppm1 = 9.99
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40)
   )
 
   res <- annotation_rmn2d_one(
-    matrice_complexe,
-    bdd_standards,
-    nom_sequence = "COSY"
+    data_matrix,
+    database_standards,
+    sequence_name = "COSY"
   )
 
   expect_s3_class(res$assigned_peak, "data.frame")
@@ -185,28 +185,28 @@ test_that("annotation_rmn2d_one retourne un data.frame vide si aucun pic n'est a
   })
 
 test_that("annotation_rmn2d_one transmet correctement les tolérances à annotation", {
-  matrice_complexe <- data.frame(
+  data_matrix <- data.frame(
     id = 1,
     ppm2 = 1.205,
     ppm1 = 3.405
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40)
   )
 
   res_strict <- annotation_rmn2d_one(
-    matrice_complexe,
-    bdd_standards,
-    nom_sequence = "COSY",
+    data_matrix,
+    database_standards,
+    sequence_name = "COSY",
     ppm1_tol = 0.001,
     ppm2_tol = 0.001
   )
 
   res_loose <- annotation_rmn2d_one(
-    matrice_complexe,
-    bdd_standards,
-    nom_sequence = "COSY",
+    data_matrix,
+    database_standards,
+    sequence_name = "COSY",
     ppm1_tol = 0.01,
     ppm2_tol = 0.01
   )
@@ -215,14 +215,14 @@ test_that("annotation_rmn2d_one transmet correctement les tolérances à annotat
   expect_equal(nrow(res_loose$assigned_peak), 1)
 })
 
-test_that("annotation_rmn2d_one calcule annotated_pairs_count quand unicite != NO", {
-  matrice_complexe <- data.frame(
+test_that("annotation_rmn2d_one calcule annotated_pairs_count quand unicity != NO", {
+  data_matrix <- data.frame(
     id = 1:2,
     ppm2 = c(1.20, 2.10),
     ppm1 = c(3.40, 4.20)
   )
 
-  bdd_standards <- list(
+  database_standards <- list(
     Glucose = data.frame(
       ppm1 = c(1.20, 2.10, 5.00, 6.00),
       ppm2 = c(3.40, 4.20, 7.00, 8.00)
@@ -230,33 +230,33 @@ test_that("annotation_rmn2d_one calcule annotated_pairs_count quand unicite != N
   )
 
   res <- annotation_rmn2d_one(
-    matrice_complexe, bdd_standards, nom_sequence = "COSY",
-    unicite = "YES"
+    data_matrix, database_standards, sequence_name = "COSY",
+    unicity = "YES"
   )
 
   expect_identical(unique(res$assigned_peak$annotated_pairs_count), 2)
 })
 
 test_that("annotation_rmn2d_one valide ses arguments", {
-  matrice_complexe <- data.frame(id = 1, ppm2 = 1.20, ppm1 = 3.40)
-  bdd_standards <- list(Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40))
+  data_matrix <- data.frame(id = 1, ppm2 = 1.20, ppm1 = 3.40)
+  database_standards <- list(Glucose = data.frame(ppm1 = 1.20, ppm2 = 3.40))
 
-  expect_error(annotation_rmn2d_one(1, bdd_standards, "COSY"),
-               "`matrice_complexe` must be a data.frame")
-  expect_error(annotation_rmn2d_one(matrice_complexe, 1, "COSY"),
-               "`bdd_standards` must be a list")
-  expect_error(annotation_rmn2d_one(matrice_complexe, bdd_standards, "INVALID"),
-               "`nom_sequence` must be one of")
-  expect_error(annotation_rmn2d_one(matrice_complexe, bdd_standards, "COSY",
+  expect_error(annotation_rmn2d_one(1, database_standards, "COSY"),
+               "`data_matrix` must be a data.frame")
+  expect_error(annotation_rmn2d_one(data_matrix, 1, "COSY"),
+               "`database_standards` must be a list")
+  expect_error(annotation_rmn2d_one(data_matrix, database_standards, "INVALID"),
+               "`sequence_name` must be one of")
+  expect_error(annotation_rmn2d_one(data_matrix, database_standards, "COSY",
                                     ppm1_tol = -1),
                "`ppm1_tol` must be a single positive numeric value")
-  expect_error(annotation_rmn2d_one(matrice_complexe, bdd_standards, "COSY",
+  expect_error(annotation_rmn2d_one(data_matrix, database_standards, "COSY",
                                     ppm2_tol = "x"),
                "`ppm2_tol` must be a single positive numeric value")
-  expect_error(annotation_rmn2d_one(matrice_complexe, bdd_standards, "COSY",
-                                    seuil_score = "a"),
-               "`seuil_score` must be a single numeric value")
-  expect_error(annotation_rmn2d_one(matrice_complexe, bdd_standards, "COSY",
-                                    unicite = "MAYBE"),
-               "`unicite` must be a single character string")
+  expect_error(annotation_rmn2d_one(data_matrix, database_standards, "COSY",
+                                    score_threshold = "a"),
+               "`score_threshold` must be a single numeric value")
+  expect_error(annotation_rmn2d_one(data_matrix, database_standards, "COSY",
+                                    unicity = "MAYBE"),
+               "`unicity` must be a single character string")
 })

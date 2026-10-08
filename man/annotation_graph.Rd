@@ -4,7 +4,7 @@
 \alias{annotation_graph}
 \title{Graphical display of annotations}
 \usage{
-annotation_graph(raw_data, annotated_data, nom_sequence)
+annotation_graph(raw_data, annotated_data, sequence_name)
 }
 \arguments{
 \item{raw_data}{data.frame with pairs of ppm to annotate}
@@ -13,7 +13,7 @@ annotation_graph(raw_data, annotated_data, nom_sequence)
 with presence score lower than threshold and pairs assigned to multiple
 compounds}
 
-\item{nom_sequence}{characer string  to indicate which 2D NMR to use for
+\item{sequence_name}{characer string  to indicate which 2D NMR to use for
 annotation}
 }
 \value{
@@ -36,7 +36,7 @@ annotated_data <- system.file(inst/"extdata",
 load(annotated_data)
 annotation_graph(raw_data,
                  annotated_data,
-                 nom_sequence = "COSY")
+                 sequence_name = "COSY")
 }
 
 }

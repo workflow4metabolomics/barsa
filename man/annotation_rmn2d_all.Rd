@@ -6,51 +6,51 @@
 \usage{
 annotation_rmn2d_all(
   cosy = FALSE,
-  matrice_cosy = NULL,
+  data_cosy = NULL,
   hmbc = FALSE,
-  matrice_hmbc = NULL,
+  data_hmbc = NULL,
   hsqc = FALSE,
-  matrice_hsqc = NULL,
+  data_hsqc = NULL,
   jres = FALSE,
-  matrice_jres = NULL,
+  data_jres = NULL,
   tocsy = FALSE,
-  matrice_tocsy = NULL,
+  data_tocsy = NULL,
   tol_ppm1 = 0.01,
   tol_ppm2_jres = 0.002,
   tol_ppm2_c = 0.5,
-  seuil_score = 0,
-  unicite = "NO"
+  score_threshold = 0,
+  unicity = "NO"
 )
 }
 \arguments{
 \item{cosy}{logical indicating if COSY experience should be used to annotate.
 Default is FALSE}
 
-\item{matrice_cosy}{data frame with pairs of peaks for COSY experience for
+\item{data_cosy}{data frame with pairs of peaks for COSY experience for
 complex matrix if COSY is used for annotation}
 
 \item{hmbc}{logical indicating if HMBC experience should be used to annotate.
 Default is FALSE}
 
-\item{matrice_hmbc}{data frame with pairs of peaks for HMBC experience for
+\item{data_hmbc}{data frame with pairs of peaks for HMBC experience for
 complex matrix if HMBC is used for annotation}
 
 \item{hsqc}{logical indicating if HSQC experience should be used to annotate.
 Default is FALSE}
 
-\item{matrice_hsqc}{data frame with pairs of peaks for HSQC experience for
+\item{data_hsqc}{data frame with pairs of peaks for HSQC experience for
 complex matrix if HSQC is used for annotation}
 
 \item{jres}{logical indicating if JRES experience should be used to annotate.
 Default is FALSE}
 
-\item{matrice_jres}{data frame with pairs of peaks for JRES experience for
+\item{data_jres}{data frame with pairs of peaks for JRES experience for
 complex matrix if JRES is used for annotation}
 
 \item{tocsy}{logical indicating if TOCSY experience should be used to
 annotate. Default is FALSE}
 
-\item{matrice_tocsy}{data frame with pairs of peaks for TOCSY experience for
+\item{data_tocsy}{data frame with pairs of peaks for TOCSY experience for
 complex matrix if TOCSY is used for annotation}
 
 \item{tol_ppm1}{tolerance allowed on x-axis for ppm matching}
@@ -61,10 +61,10 @@ experience}
 \item{tol_ppm2_c}{tolerance allowed on y-axis for ppm matching for 13C
 experience}
 
-\item{seuil_score}{threshold on presence score_ Deletion of metabolites with
+\item{score_threshold}{threshold on presence score_ Deletion of metabolites with
 presence score lower then this threshold}
 
-\item{unicite}{boolean indicating if duplicates pairs shold be remove}
+\item{unicity}{boolean indicating if duplicates pairs shold be remove}
 }
 \value{
 A list containing:
@@ -87,22 +87,22 @@ based on databases of reference compounds.
 \dontrun{
 annotation_all <- annotation_rmn2d_all(
    cosy = TRUE,
-   matrice_cosy = matrice_cosy,
+   data_cosy = data_cosy,
    hmbc = TRUE,
-   matrice_hmbc = matrice_hmbc,
+   data_hmbc = data_hmbc,
    hsqc = TRUE,
-   matrice_hsqc = matrice_hsqc,
+   data_hsqc = data_hsqc,
    jres = TRUE,
-   matrice_jres = matrice_jres,
+   data_jres = data_jres,
    tocsy = TRUE,
-   matrice_tocsy = matrice_tocsy,
+   data_tocsy = data_tocsy,
    tol_ppm1 = 0.01,
    tol_ppm2_jres = 0.002,
    tol_ppm2_c = 0.5,
-   seuil_score = 0,
-   unicite = "NO")
+   score_threshold = 0,
+   unicity = "NO")
 # Access to results
 annotations <- annotation_all[[1]]
-comination <- annotation_all$combination
+combination <- annotation_all$combination
 }
 }

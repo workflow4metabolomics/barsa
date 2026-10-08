@@ -5,20 +5,20 @@
 \title{Peak pairs comparison}
 \usage{
 annotation(
-  matrice_complexe,
-  bdd_standards,
-  nom_sequence,
+  data_matrix,
+  database_standards,
+  sequence_name,
   ppm1_tol = 0.01,
   ppm2_tol = 0.01
 )
 }
 \arguments{
-\item{matrice_complexe}{data.frame with pairs of ppm to annotate}
+\item{data_matrix}{data.frame with pairs of ppm to annotate}
 
-\item{bdd_standards}{R object containing a list of peak list of
+\item{database_standards}{R object containing a list of peak list of
 reference compounds}
 
-\item{nom_sequence}{character string to indicate which 2D NMR experience to
+\item{sequence_name}{character string to indicate which 2D NMR experience to
 use for annotation. Value is in "JRES", "COSY", "TOCSY", "HMBC", "HSQC"}
 
 \item{ppm1_tol}{tolerance allowed on x-axis for ppm matching}
@@ -39,9 +39,9 @@ This function is included in the annotation_rmn2d_one.R function.
 \examples{
 \dontrun{
 assigned_peak_pairs <- annotation(
-   matrice_cosy,
-   bdd_standards = BdDReference_COSY,
-   nom_sequence = "COSY",
+   data_cosy,
+   database_standards = BdDReference_COSY,
+   sequence_name = "COSY",
    ppm1_tol = 0.01,
    ppm2_tol = 0.01
 )

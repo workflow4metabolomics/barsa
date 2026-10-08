@@ -5,38 +5,38 @@
 \title{2D NMR single annotation}
 \usage{
 annotation_rmn2d_one(
-  matrice_complexe,
-  bdd_standards,
-  nom_sequence,
+  data_matrix,
+  database_standards,
+  sequence_name,
   ppm1_tol = 0.01,
   ppm2_tol = 0.01,
-  seuil_score = 0,
-  unicite = "NO"
+  score_threshold = 0,
+  unicity = "NO"
 )
 }
 \arguments{
-\item{matrice_complexe}{data.frame with pairs of ppm to annotate}
+\item{data_matrix}{data.frame with pairs of ppm to annotate}
 
-\item{bdd_standards}{R object containing a list of peak list of
+\item{database_standards}{R object containing a list of peak list of
 reference compounds}
 
-\item{nom_sequence}{2D NMR to use for annotation "JRES", "COSY", "TOCSY",
+\item{sequence_name}{2D NMR to use for annotation "JRES", "COSY", "TOCSY",
 "HMBC", "HSQC"}
 
 \item{ppm1_tol}{tolerance allowed on x-axis for ppm matching}
 
 \item{ppm2_tol}{tolerance allowed on y-axis for ppm matching}
 
-\item{seuil_score}{threshold on score}
+\item{score_threshold}{threshold on score}
 
-\item{unicite}{boolean for removal of ppm assigned to several metabolites}
+\item{unicity}{boolean for removal of ppm assigned to several metabolites}
 }
 \value{
 A list containing:
 \itemize{
 \item \code{assigned_peak} - data frame with rows = assigned pairs of
 peaks and 4 columns (\code{ppm1}, \code{ppm2}, \code{Metabolite},
-\code{score}), or 5 columns when \code{unicite != "NO"}
+\code{score}), or 5 columns when \code{unicity != "NO"}
 (adding \code{annotated_pairs_count})
 \item \code{common_assigned_peak} - data frame with rows = pairs of
 peaks assigned to multiple compounds
@@ -51,13 +51,13 @@ This function is included in the annotation_rmn2d_all.R function.
 \examples{
 \dontrun{
 annotation_cosy <- annotation_rmn2d_one(
-   matrice_complexe = matrice_cosy,
-   bdd_standards = BdDReference_COSY,
-   nom_sequence = "COSY",
+   data_matrix = data_cosy,
+   database_standards = BdDReference_COSY,
+   sequence_name = "COSY",
    ppm1_tol = 0.01,
    ppm2_tol = 0.01,
-   seuil_score = 0,
-   unicite = "NO"
+   score_threshold = 0,
+   unicity = "NO"
 )
 # Access to results
 assigned_peak_pairs

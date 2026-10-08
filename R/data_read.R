@@ -24,9 +24,9 @@
 #'
 #' @examples
 #' \dontrun{
-#' fichier <- "liste_pics_COSY.csv"
-#' matrice_cosy <- read_csv_file(fichier)
-#' head(matrice_cosy)
+#' file <- "liste_pics_COSY.csv"
+#' data_cosy <- read_csv_file(file)
+#' head(data_cosy)
 #' }
 #'
 #' @export

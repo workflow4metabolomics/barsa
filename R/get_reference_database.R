@@ -12,7 +12,7 @@
 #' @param sequence Character string indicating the 2D NMR experiment. Accepted
 #' values are \code{"cosy"}, \code{"hmbc"}, \code{"hsqc"}, \code{"jres"} and
 #' \code{"tocsy"}.
-#' @param bdd_standards Optional reference database supplied by the user. If
+#' @param database_standards Optional reference database supplied by the user. If
 #' \code{NULL}, the internal reference database corresponding to \code{sequence}
 #' is used.
 #'
@@ -40,27 +40,27 @@
 #' @examples
 #' \dontrun{
 #' # Load of the COSY DB included in the package
-#' bdd <- get_reference_database("cosy")
+#' db <- get_reference_database("cosy")
 #'
 #' # User-supplied database
-#' bdd <- get_reference_database(
+#' db <- get_reference_database(
 #' sequence = "cosy",
-#' bdd_standards = my_database
+#' database_standards = my_database
 #' )
 #' }
 #'
 #' @keywords internal
 #'
-get_reference_database <- function(sequence, bdd_standards = NULL) {
+get_reference_database <- function(sequence, database_standards = NULL) {
   if (!is.character(sequence) || length(sequence) != 1) {
     stop("`sequence` must be a single character string, e.g. \"cosy\"")
   }
-  if (!is.null(bdd_standards) && !is.list(bdd_standards)) {
-    stop("`bdd_standards` must be NULL or a list of peak lists of reference compounds")
+  if (!is.null(database_standards) && !is.list(database_standards)) {
+    stop("`database_standards` must be NULL or a list of peak lists of reference compounds")
   }
 
-  if (!is.null(bdd_standards)) {
-    return(bdd_standards)
+  if (!is.null(database_standards)) {
+    return(database_standards)
   }
 
   sequence <- toupper(sequence)

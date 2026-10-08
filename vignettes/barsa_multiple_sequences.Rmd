@@ -189,19 +189,19 @@ Default parameters are ';' and '.' for columns and decimal separators
 respectively. A peak list must contain at least three columns.
 
 ```{r import_cosy_matrix}
-matrice_cosy_path <- system.file(
+data_cosy_path <- system.file(
   "extdata",
   "sentinel_cosy_qc.csv",
   package = "barsa",
   mustWork = TRUE
 )
 
-matrice_cosy_path
-file.exists(matrice_cosy_path)
+data_cosy_path
+file.exists(data_cosy_path)
 
-matrice_cosy <- read_csv_file(matrice_cosy_path)
+data_cosy <- read_csv_file(data_cosy_path)
 
-kable(head(matrice_cosy))
+kable(head(data_cosy))
 ```
 
 
@@ -221,13 +221,13 @@ knitr::opts_chunk$set(
   comment = "#>"
 )
 
-bdd_cosy <- get_reference_database("cosy")
+db_cosy <- get_reference_database("cosy")
 cat("Example of 2 elements of the reference database for the COSY pulse sequence \n")
-bdd_cosy[c(3, 10)]
+db_cosy[c(3, 10)]
 ```
 
-This will load an data object of type `r class(bdd_cosy)` with
-`r length(bdd_cosy)` data frames corresponding to peak lists of reference 
+This will load an data object of type `r class(db_cosy)` with
+`r length(db_cosy)` data frames corresponding to peak lists of reference 
 compounds. The two first columns of data frames must correspond to ppm on the F2 
 and F1 dimensions respectively.
 
@@ -238,8 +238,8 @@ barsa can combine up to five experiments in a single workflow using the annotati
 * **cosy**, **hmbc**, **hsqc**, **jres**, **tocsy**: integer indicating which 
 sequence(s) are to use. Default value is 0 (no use).
 
-* **matrice_cosy**, **matrice_hmbc**, **matrice_hsqc**, **matrice_jres**, 
-**matrice_tocsy**: data frame with pairs of peaks for each sequence used for 
+* **data_cosy**, **data_hmbc**, **data_hsqc**, **data_jres**, 
+**data_tocsy**: data frame with pairs of peaks for each sequence used for 
 annotation. These are constructed from csv file, using the *read_csv_file* inner 
 function.
 
@@ -252,11 +252,11 @@ Default values is 0.002.
 * **tol_ppm2_c**: tolerance allowed on y-axis for ppm matching for 13C experience. 
 Default values is 0.5.
 
-* **seuil_score**: threshold on presence score. Annotated metabolites with 
+* **score_threshold**: threshold on presence score. Annotated metabolites with 
 presence score lower then this threshold are deleted in results. Default values 
 is 0.
 
-* **unicite**: boolean indicating if duplicates pairs should be remove. Default 
+* **unicity**: boolean indicating if duplicates pairs should be remove. Default 
 values is "NO.
 
 Below is an example to annotate COSY, HSQC and TOCSY spectra:
@@ -264,46 +264,46 @@ Below is an example to annotate COSY, HSQC and TOCSY spectra:
 ```{r multiple_annotation}
 
 # Read of peak list to annotate
-matrice_cosy <- system.file(
+data_cosy <- system.file(
   "extdata",
   "sentinel_cosy_qc.csv", 
   package = "barsa",
   mustWork = TRUE
 )
-matrice_cosy <- read_csv_file(matrice_cosy)
+data_cosy <- read_csv_file(data_cosy)
 
-matrice_hsqc <- system.file(
+data_hsqc <- system.file(
   "extdata",
   "urine_synthese_hsqc.csv", 
   package = "barsa",
   mustWork = TRUE
 )
-matrice_hsqc <- read_csv_file(matrice_hsqc)
+data_hsqc <- read_csv_file(data_hsqc)
 
-matrice_tocsy <- system.file(
+data_tocsy <- system.file(
   "extdata",
   "urine_synthese_tocsy.csv", 
   package = "barsa",
   mustWork = TRUE
 )
-matrice_tocsy <- read_csv_file(matrice_tocsy)
+data_tocsy <- read_csv_file(data_tocsy)
 
 # Load of reference databases
-# bdd_cosy <- get_reference_database("cosy")
-# bdd_hsqc <- get_reference_database("hsqc")
-# bdd_tocsy <- get_reference_database("tocsy")
+# db_cosy <- get_reference_database("cosy")
+# db_hsqc <- get_reference_database("hsqc")
+# db_tocsy <- get_reference_database("tocsy")
 
 # Annotation
-annotation_multiples <- annotation_rmn2d_all(cosy = 1,
-                                             matrice_cosy = matrice_cosy,
-                                             hsqc = 1,
-                                             matrice_hsqc = matrice_hsqc,
-                                             tocsy = 1,
-                                             matrice_tocsy = matrice_tocsy,
+annotation_multiples <- annotation_rmn2d_all(cosy = TRUE,
+                                             data_cosy = data_cosy,
+                                             hsqc = TRUE,
+                                             data_hsqc = data_hsqc,
+                                             tocsy = TRUE,
+                                             data_tocsy = data_tocsy,
                                              tol_ppm1 = 0.01,
                                              tol_ppm2_c = 0.5,
-                                             seuil_score = 0,
-                                             unicite = "NO")
+                                             score_threshold = 0,
+                                             unicity = "NO")
 ```
 
 # Results

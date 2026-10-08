@@ -6,7 +6,7 @@
 \usage{
 duplicates(
   assigned_peak_pairs,
-  bdd_standards,
+  database_standards,
   ppm1_tol = 0.01,
   ppm2_tol = 0.01
 )
@@ -15,7 +15,7 @@ duplicates(
 \item{assigned_peak_pairs}{data.frame with n rows (number of assigned pairs
 of peaks) and 4 columns (ppm1, ppm2, Metabolite, score)}
 
-\item{bdd_standards}{R object containing a list of peak list of
+\item{database_standards}{R object containing a list of peak list of
 reference compounds}
 
 \item{ppm1_tol}{tolerance allowed on x-axis for ppm matching}
@@ -25,9 +25,9 @@ reference compounds}
 \value{
 A list containing:
 \itemize{
-\item \code{common_met_ppm_all_list} - data.frame with repetition of
+\item \code{common_peaks_list} - data.frame with repetition of
 each multiple-assigned pair with name of annotated compound, 3 columns
-\item \code{metabolites_all_unicite} - data.frame with one row per
+\item \code{metabolites_all} - data.frame with one row per
 multiple-assigned pair and 3 columns
 }
 }
@@ -39,14 +39,14 @@ by the user.
 }
 \examples{
 \dontrun{
-duplicates_pairs <- duplicates(
+duplicate_pairs <- duplicates(
    assigned_peak_pairs,
-   bdd_standards = BdDReference_COSY,
+   database_standards = BdDReference_COSY,
    ppm1_tol = 0.01,
    ppm2_tol = 0.01
 )
 # Access to duplicated pairs
-common_met_ppm_all_list <- duplicates_pairs[[1]]
-metabolites_all_unicite <- duplicates_pairs[[2]]
+common_peaks_list <- duplicate_pairs[[1]]
+metabolites_all <- duplicate_pairs[[2]]
 }
 }

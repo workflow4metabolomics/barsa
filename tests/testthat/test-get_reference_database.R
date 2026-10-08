@@ -8,7 +8,7 @@ test_that("get_reference_database returns user-supplied database", {
 
   res <- get_reference_database(
     sequence = "COSY",
-    bdd_standards = user_db
+    database_standards = user_db
   )
 
   expect_identical(res, user_db)
@@ -88,6 +88,6 @@ test_that("get_reference_database valide ses arguments", {
                "`sequence` must be a single character string")
   expect_error(get_reference_database(c("cosy", "hmbc")),
                "`sequence` must be a single character string")
-  expect_error(get_reference_database("cosy", bdd_standards = 1),
-               "`bdd_standards` must be NULL or a list")
+  expect_error(get_reference_database("cosy", database_standards = 1),
+               "`database_standards` must be NULL or a list")
 })

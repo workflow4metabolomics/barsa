@@ -16,7 +16,7 @@ test_that("annotation_graph returns a ggplot object for COSY data", {
   p <- annotation_graph(
     raw_data = raw_data,
     annotated_data = annotated_data,
-    nom_sequence = "COSY"
+    sequence_name = "COSY"
   )
 
   expect_s3_class(p, "ggplot")
@@ -40,7 +40,7 @@ test_that("annotation_graph returns a ggplot object for HSQC data", {
   p <- annotation_graph(
     raw_data = raw_data,
     annotated_data = annotated_data,
-    nom_sequence = "HSQC"
+    sequence_name = "HSQC"
   )
 
   expect_s3_class(p, "ggplot")
