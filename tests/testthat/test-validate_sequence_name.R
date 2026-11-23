@@ -8,11 +8,11 @@ test_that("validate_sequence_name accepte les valeurs valides", {
 
 test_that("validate_sequence_name signale les mauvaises entrées", {
   expect_error(validate_sequence_name(123),
-               "`sequence_name` must be a single character string")
+               "must be NULL or a character vector")
   expect_error(validate_sequence_name(c("COSY", "HMBC")),
-               "`sequence_name` must be a single character string")
+               "must be of length 1")
   expect_error(validate_sequence_name("jres"),
-               "must be one of")
+               "should be one of")
   expect_error(validate_sequence_name("INVALID"),
-               "must be one of")
+               "should be one of")
 })

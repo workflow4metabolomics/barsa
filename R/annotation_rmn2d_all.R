@@ -132,11 +132,11 @@ annotation_rmn2d_all <- function(cosy = FALSE, data_cosy = NULL,
   seq_jres  <- validate_sequence_name("JRES")
   seq_tocsy <- validate_sequence_name("TOCSY")
 
-  cosy_annotations <- "NA"
-  hmbc_annotations <- "NA"
-  hsqc_annotations <- "NA"
-  jres_annotations <- "NA"
-  tocsy_annotations <- "NA"
+  cosy_annotations <- NULL
+  hmbc_annotations <- NULL
+  hsqc_annotations <- NULL
+  jres_annotations <- NULL
+  tocsy_annotations <- NULL
 
   ## Threshold is only applied if several experiences used for annotation
   threshold_combined <- score_threshold
@@ -232,7 +232,9 @@ annotation_rmn2d_all <- function(cosy = FALSE, data_cosy = NULL,
   data_2d <- list(cosy_annotations, hmbc_annotations, hsqc_annotations,
                   jres_annotations, tocsy_annotations)
   names(data_2d) <- sequence_names
-  which_sequence_na <- which(vapply(data_2d, is.data.frame, logical(1)))
+  which_sequence_na <- which(
+    vapply(data_2d, function(df) is.data.frame(df) && nrow(df) > 0, logical(1))
+  )
   data_2d <- data_2d[which_sequence_na]
 
   ## ONLY ONE REQUESTED EXPERIENCE

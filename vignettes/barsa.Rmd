@@ -270,7 +270,7 @@ knitr::opts_chunk$set(
   comment = "#>"
 )
 
-# Reaf of peak list to annotate
+# Read of peak list to annotate
 data_cosy <- system.file(
   "extdata",
   "urine_synthese_cosy.csv", 

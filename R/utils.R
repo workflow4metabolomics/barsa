@@ -10,11 +10,5 @@
 #'
 #' @keywords internal
 validate_sequence_name <- function(seq) {
-  if (!is.character(seq) || length(seq) != 1) {
-    stop("`sequence_name` must be a single character string, e.g. \"COSY\"")
-  }
-  if (!(seq %in% c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))) {
-    stop("`sequence_name` must be one of \"JRES\", \"COSY\", \"TOCSY\", \"HMBC\", \"HSQC\"")
-  }
   match.arg(seq, c("JRES", "COSY", "TOCSY", "HMBC", "HSQC"))
 }
