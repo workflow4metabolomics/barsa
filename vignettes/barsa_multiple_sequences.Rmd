@@ -342,6 +342,10 @@ print(annotation_multiples[[3]][3])
 For combined results, we obtain *`r names(annotation_multiples)[[4]]`*, a `r class(annotation_multiples[[4]])` with `r dim(annotation_multiples[[4]])[2]` 
 columns, including:
 
+When a single sequence is requested, *combination* is populated with the 
+presence scores of this sole sequence (column *score_XXX*) and the 
+*averageScore* (equal to the sole score), filtered by *seuil_score*.
+
 
 ```{r annotation_combined}
 print(head(annotation_multiples[[4]]))

@@ -108,7 +108,7 @@ test_that("seuil_score filtre sur averageScore strictement superieur", {
   expect_equal(res$combination$averageScore, 0.9)
 })
 
-test_that("avec une seule sequence, combination est vide", {
+test_that("avec une seule séquence, combination reflète les scores (C1)", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
@@ -116,8 +116,8 @@ test_that("avec une seule sequence, combination est vide", {
                                  ppm1_tol, ppm2_tol, seuil_score, unicite) {
       list(
         assigned_peak = data.frame(
-          Metabolite = c("Alanine"),
-          score = c(0.8)
+          Metabolite = c("Alanine", "Glucose"),
+          score = c(0.8, 0.4)
         )
       )
     },
@@ -132,7 +132,13 @@ test_that("avec une seule sequence, combination est vide", {
   )
 
   expect_named(res, c("COSY", "combination"))
-  expect_equal(nrow(res$combination), 0)
+  expect_named(
+    res$combination,
+    c("Metabolite", "score_COSY", "averageScore")
+  )
+  expect_equal(sort(res$combination$Metabolite), c("alanine", "glucose"))
+  expect_equal(res$combination$averageScore, c(0.8, 0.4))
+  expect_equal(res$combination$score_COSY, c(0.8, 0.4))
 })
 
 test_that("annotation_rmn2d_all gère une seule séquence HSQC", {
@@ -154,7 +160,10 @@ test_that("annotation_rmn2d_all gère une seule séquence HSQC", {
 
   expect_named(res, c("HSQC", "combination"))
   expect_equal(res$HSQC$assigned_peak$Metabolite, "Alanine")
-  expect_equal(nrow(res$combination), 0)
+  expect_named(res$combination, c("Metabolite", "score_HSQC", "averageScore"))
+  expect_equal(res$combination$Metabolite, "alanine")
+  expect_equal(res$combination$averageScore, 0.8)
+  expect_equal(nrow(res$combination), 1)
 })
 
 test_that("annotation_rmn2d_all gère une seule séquence JRES", {
@@ -176,7 +185,10 @@ test_that("annotation_rmn2d_all gère une seule séquence JRES", {
 
   expect_named(res, c("JRES", "combination"))
   expect_equal(res$JRES$assigned_peak$Metabolite, "Citrate")
-  expect_equal(nrow(res$combination), 0)
+  expect_named(res$combination, c("Metabolite", "score_JRES", "averageScore"))
+  expect_equal(res$combination$Metabolite, "citrate")
+  expect_equal(res$combination$averageScore, 0.9)
+  expect_equal(nrow(res$combination), 1)
 })
 
 test_that("max.print est restauré après un appel à annotation_rmn2d_all", {
@@ -256,6 +268,9 @@ test_that("annotation_rmn2d_all gère une seule séquence TOCSY", {
 
   expect_named(res, c("TOCSY", "combination"))
   expect_equal(res$TOCSY$assigned_peak$Metabolite, "Glucose")
-  expect_equal(nrow(res$combination), 0)
+  expect_named(res$combination, c("Metabolite", "score_TOCSY", "averageScore"))
+  expect_equal(res$combination$Metabolite, "glucose")
+  expect_equal(res$combination$averageScore, 0.7)
+  expect_equal(nrow(res$combination), 1)
 })
 

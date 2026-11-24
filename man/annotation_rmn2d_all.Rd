@@ -70,9 +70,12 @@ A list containing:
 \item \code{HSQC} - list coming from annotation_rmn2d_one.R, if HSQC requested
 \item \code{JRES} - list coming from annotation_rmn2d_one.R, if JRES requested
 \item \code{TOCSY} - list coming from annotation_rmn2d_one.R, if TOCSY requested
-\item \code{combination} - data frame with annotated pairs, with
-averaged presence score greater than the threshold, including individual
-presence score (computed from each NMR experience)
+\item \code{combination} - data frame with annotated pairs. When several
+sequences are requested, with averaged presence score greater than the
+threshold, including individual presence score (computed from each NMR
+experience). When a single sequence is requested, the presence scores of
+this sole sequence (column \code{score_XXX}) and the \code{averageScore}
+(equal to the sole score) are returned, filtered by \code{seuil_score}.
 }
 }
 \description{
