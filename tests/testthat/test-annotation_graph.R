@@ -112,6 +112,15 @@ test_that("annotation_graph uses 1H y-axis for COSY, JRES and TOCSY", {
   expect_equal(p_tocsy$labels$y, "1H  chemical shift (ppm)")
 })
 
+test_that("annotation_graph garde un rendu ggplot après la suppression de viridis()", {
+  raw <- data.frame(Peak = 1:3, F2.ppm = c(3.45, 2.10, 1.25), F1.ppm = c(4.12, 7.25, 3.80))
+  ann <- data.frame(d1 = c(3.45, 2.10), d2 = c(4.12, 7.25),
+                    theoritical = c(15, 2), metabolite = c("xxGlucose", "xxLactate"), score = c(0.95, 0.75))
+  p <- annotation_graph(raw, ann, "COSY")
+  expect_s3_class(p, "ggplot")
+  expect_s3_class(p$scales, "ScalesList")
+})
+
 test_that("annotation_graph returns NULL when annotated_data is empty", {
   raw_data <- data.frame(
     Peak = c(1, 2),

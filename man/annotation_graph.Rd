@@ -25,18 +25,12 @@ The color of a dot depends on the presence score.
 This function is included in the annotation_rmn2d_one.R function.
 }
 \examples{
-\dontrun{
-raw_data <- system.file("inst/extdata",
-                        "raw_data.rda",
-                        package = "barsa")
-load(raw_data)
-annotated_data <- system.file(inst/"extdata",
-                              "annotated_data.rda",
-                              package = "barsa")
-load(annotated_data)
-annotation_graph(raw_data,
-                 annotated_data,
-                 nom_sequence = "COSY")
-}
-
+raw <- data.frame(Peak = 1:3,
+                  F2.ppm = c(3.45, 2.10, 1.25),
+                  F1.ppm = c(4.12, 7.25, 3.80))
+ann <- data.frame(d1 = c(3.45, 2.10), d2 = c(4.12, 7.25),
+                  theoritical = c(15, 2),
+                  metabolite = c("xxGlucose", "xxLactate"),
+                  score = c(0.95, 0.75))
+barsa:::annotation_graph(raw, ann, "COSY")
 }
