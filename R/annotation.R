@@ -36,7 +36,6 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
                        ppm1_tol = 0.01, ppm2_tol = 0.01) {
 
   # Initialization
-  annotations <- data.frame()
   assigned_peak_pairs <- data.frame()
 
   ## Loop over metabolites in the reference DB
@@ -58,14 +57,7 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
     for (p in seq_along(matrice_complexe[, 1])) {
       ppm_annotation_f1 <- as.numeric(matrice_complexe[p, 3])
       ppm_annotation_f2 <- as.numeric(matrice_complexe[p, 2])
-      e <- simpleMessage("end of file")
       tryCatch({
-        if (!is.na(ppm_annotation_f1)) {
-          annotations <- unique.data.frame(
-                                           rbind(annotations,
-                                                 matrice_complexe[p, ]))
-        }
-
         # Matching between pair of complex matrix and
         # pairs of reference compound allowing left and right tolerances
         metabolite_in <- (ppm1_m >= (ppm_annotation_f2 - ppm1_tol) &
@@ -83,9 +75,7 @@ annotation <- function(matrice_complexe, bdd_standards, nom_sequence,
             annotated_ppm_ref <- rbind(annotated_ppm_ref, annotated_ppm_list)
           }
         }
-      }#, error = function(e) {
-#        cat("End of file \n")
-#      }
+      }
 )
     }
 
