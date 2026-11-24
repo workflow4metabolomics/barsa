@@ -64,11 +64,11 @@ dimensional NMR suffers from several drawbacks, such as lack of sensitivity and
 signal overlap in complex biological matrices. Moreover, several chemical shifts 
 can correspond to one single metabolite.
 
-Bi-dimensionnelle (2D) RMN can be used for metabolite identification. Information 
+Bi-dimensional (2D) NMR can be used for metabolite identification. Information 
 is split up in two dimensions, decreasing signal overlap. Several 2D sequences 
-exist. In 1H-1H COSY (Correlation SpectroscopY), up to 3 bounds 
-can be studied (Figure x). 1H-1H TOCSY (TOtal Correlation SpectroscopY) also study 1H-1H 
-correlations, but a same spin system (Figure x).
+exist. In 1H-1H COSY (Correlation SpectroscopY), up to 3 bonds 
+can be studied (Figure 1). 1H-1H TOCSY (TOtal Correlation SpectroscopY) also studies 1H-1H 
+correlations, but within the same spin system (Figure 2).
 
 ```{r cosy_correlations}
 knitr::opts_chunk$set(
@@ -81,7 +81,7 @@ knitr::include_graphics(
 )
 ```
 
-Figure x: Studied 1H-1H correlations in th 2D NMR COSY sequence
+Figure 1: Studied 1H-1H correlations in the 2D NMR COSY sequence
 
 ```{r tocsy_correlations}
 knitr::opts_chunk$set(
@@ -93,15 +93,15 @@ knitr::include_graphics(
   system.file("figures", "tocsy_pulse_sequence.jpeg", package = "barsa")
 )
 ```
-Figure x: Studied 1H-1H correlations in th 2D NMR TOCSY sequence
+Figure 2: Studied 1H-1H correlations in the 2D NMR TOCSY sequence
 
 
-In the JRES (J-RESolved) sequence, chemical shits are along the x-axis (f2 
+In the JRES (J-RESolved) sequence, chemical shifts are along the x-axis (f2 
 dimension) and scalar coupling (f1 dimension) along the y-axis. 
 
-Two sequences study 1H-13C correlations, via 1 bound (1H-13C HSQC, Heteronuclear 
-Single Quantum Coherence; Figure x) or via 2, 3 or 4 bounds (1H-13C HMBC, 
-Heteronuclear Multiple Bond Coherence; Figure x).
+Two sequences study 1H-13C correlations, via 1 bond (1H-13C HSQC, Heteronuclear 
+Single Quantum Coherence; Figure 3) or via 2, 3 or 4 bonds (1H-13C HMBC, 
+Heteronuclear Multiple Bond Coherence; Figure 4).
 
 ```{r hsqc_correlations}
 knitr::opts_chunk$set(
@@ -114,7 +114,7 @@ knitr::include_graphics(
 )
 ```
 
-Figure x: Studied 1H-13C correlations in th 2D NMR HSQC sequence
+Figure 3: Studied 1H-13C correlations in the 2D NMR HSQC sequence
 
 ```{r hmbc_correlations}
 knitr::opts_chunk$set(
@@ -126,7 +126,7 @@ knitr::include_graphics(
   system.file("figures", "hmbc_pulse_sequence.jpeg", package = "barsa")
 )
 ```
-Figure x: Studied 1H-13C correlations in th 2D NMR HMBC sequence
+Figure 4: Studied 1H-13C correlations in the 2D NMR HMBC sequence
 
 Identification of discriminant metabolites is a crucial step in metabolic 
 studies to identify metabolic pathways disrupted by the stimulus. This annotation 
@@ -146,7 +146,7 @@ identified. An automatic tool for 1D and 2D spectra annotation would be useful.
 Several tools exist for 1D NMR, such as the R packages Batman [@HAO2014] and 
 ASICS [@TARDIVEL2017], the web interface BAYESIL [@RAVANBAKHSH2015] or a 
 commercial one developed by Chenomx. But, due to 1D NMR limitations cited above, 
-these tools produce false postive identifications.
+these tools produce false positive identifications.
 
 Several automatic tools also exist for 2D NMR annotation. COLMAR (Complex Mixture 
 Analysis by NMR; [@BINGOL2016]) is web interface web (https://colmar.cloud/
@@ -179,8 +179,9 @@ supports the following 2D NMR experiments: COSY, TOCSY, HSQC, HMBC, JRES. BARSA
 can annotate a single NMR experiment or combine evidence from multiple 
 experiments to improve metabolite identification confidence. 
 
-To illustrate annotation based on multiple 2D sequences, COSY, HSQC and TOCSY 
-spectra of xx quality control samples from the SENTINEL ANR project are used...
+To illustrate annotation based on multiple 2D sequences, the COSY spectrum of a 
+quality control (QC) sample from the SENTINEL ANR project and the HSQC and TOCSY 
+spectra of a synthetic urine sample are used.
 
 #  Input data format
 
@@ -212,7 +213,7 @@ generated from reference compounds using one or more 2D NMR pulse sequence liste
 above. barsa includes 5 reference databases extracted from PeakForest. User can 
 supply his own in-house. It must be included in a .rda object organized as a list
 whose each element is a data frame corresponding to a reference compound. The 
-two first columns must correspond to ppm on the F2 and F1 dimensions 
+first two columns must correspond to ppm on the F2 and F1 dimensions 
 respectively.
 
 ```{r import_cosy_database}
@@ -226,9 +227,9 @@ cat("Example of 2 elements of the reference database for the COSY pulse sequence
 bdd_cosy[c(3, 10)]
 ```
 
-This will load an data object of type `r class(bdd_cosy)` with
+This will load a data object of type `r class(bdd_cosy)` with
 `r length(bdd_cosy)` data frames corresponding to peak lists of reference 
-compounds. The two first columns of data frames must correspond to ppm on the F2 
+compounds. The first two columns of data frames must correspond to ppm on the F2 
 and F1 dimensions respectively.
 
 # Annotation of spectrum from a complex biological sample based multiple experiments
@@ -347,12 +348,12 @@ columns, including:
 print(head(annotation_multiples[[4]]))
 ```
 
-For each annotated metabolite *`r colnames(annotation_multiples[[4]][1])`*, *`r colnames(annotation_multiples[[4]][2:4])`* correspond to presence score, 
-obtained respectively for  NMR sequence. NA means 
-that a compound has been not identified.
+For each annotated metabolite *`r colnames(annotation_multiples[[4]][1])`*, *`r colnames(annotation_multiples[[4]][2:4])`* correspond to the presence score 
+obtained respectively for each NMR sequence used for annotation. NA means that a 
+compound has not been identified with the corresponding sequence.
 
 *`r colnames(annotation_multiples[[4]][5])`* corresponds to an average presence 
-score computed with individual presence scores. To obtain this, for an 
-unannotated metabolite, we distinguish between cases where the reference 
-compound for that metabolite is not included in the reference database and cases 
-where the algorithm was unable to identify that metabolite.
+score computed with individual presence scores. To compute this average, for an 
+unannotated metabolite we distinguish between two cases: the reference compound 
+for that metabolite is not included in the reference database or the algorithm 
+was unable to identify that metabolite with the considered sequence.
