@@ -49,7 +49,7 @@
 #' )
 #' }
 #'
-#' @keywords internal
+
 #'
 get_reference_database <- function(sequence, bdd_standards = NULL) {
   if (!is.null(bdd_standards)) {

@@ -54,8 +54,8 @@ bdd_standards = my_database
 )
 }
 
+
 }
 \seealso{
 \code{\link{annotation_rmn2d_one}}, \code{\link{annotation_rmn2d_all}}
 }
-\keyword{internal}

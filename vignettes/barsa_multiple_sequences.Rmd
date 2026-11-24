@@ -243,13 +243,13 @@ sequence(s) are to use. Default value is 0 (no use).
 annotation. These are constructed from csv file, using the *read_csv_file* inner 
 function.
 
-* **tol_ppm1**: tolerance allowed on x-axis and y-axis (homonuclear sequences) for 
+* **ppm1_tol**: tolerance allowed on x-axis and y-axis (homonuclear sequences) for 
 ppm matching. Default values is 0.01.
 
-* **tol_ppm2_jres**: tolerance allowed on y-axis for ppm matching for JRES. 
+* **ppm2_tol_jres**: tolerance allowed on y-axis for ppm matching for JRES. 
 Default values is 0.002.
 
-* **tol_ppm2_c**: tolerance allowed on y-axis for ppm matching for 13C experience. 
+* **ppm2_tol_c**: tolerance allowed on y-axis for ppm matching for 13C experience. 
 Default values is 0.5.
 
 * **seuil_score**: threshold on presence score. Annotated metabolites with 
@@ -300,8 +300,8 @@ annotation_multiples <- annotation_rmn2d_all(cosy = 1,
                                              matrice_hsqc = matrice_hsqc,
                                              tocsy = 1,
                                              matrice_tocsy = matrice_tocsy,
-                                             tol_ppm1 = 0.01,
-                                             tol_ppm2_c = 0.5,
+                                             ppm1_tol = 0.01,
+                                             ppm2_tol_c = 0.5,
                                              seuil_score = 0,
                                              unicite = "NO")
 ```

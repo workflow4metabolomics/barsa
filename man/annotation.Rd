@@ -13,7 +13,8 @@ annotation(
 )
 }
 \arguments{
-\item{matrice_complexe}{data.frame with pairs of ppm to annotate}
+\item{matrice_complexe}{data.frame with pairs of ppm to annotate; must
+contain the required columns \code{F2.ppm} (x-axis) and \code{F1.ppm} (y-axis)}
 
 \item{bdd_standards}{R object containing a list of peak list of
 reference compounds}

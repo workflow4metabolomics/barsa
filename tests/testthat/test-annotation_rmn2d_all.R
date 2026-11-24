@@ -248,6 +248,22 @@ test_that("annotation_rmn2d_all refuse un flag hors 0/1", {
 })
 
 test_that("annotation_rmn2d_all exige une matrice quand le flag est actif", {
+test_that("annotation_rmn2d_all utilise la base fournie par l'utilisateur", {
+  my_db <- list(Glucose = data.frame(ppm.dim1 = 1.2, ppm.dim2 = 3.4))
+  seen <- NULL
+  testthat::local_mocked_bindings(
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
+                                    ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      seen <<- bdd_standards
+      list(assigned_peak = data.frame(Metabolite = "Glucose", score = 1))
+    },
+    .package = "barsa"
+  )
+  suppressMessages(annotation_rmn2d_all(cosy = 1, matrice_cosy = data.frame(),
+                                        bdd_cosy = my_db, unicite = "NO"))
+  expect_identical(seen, my_db)
+})
+
   expect_error(annotation_rmn2d_all(cosy = 1, matrice_cosy = NULL), "matrice_cosy")
 })
 

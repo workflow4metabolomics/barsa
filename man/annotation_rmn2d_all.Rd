@@ -7,17 +7,22 @@
 annotation_rmn2d_all(
   cosy = 0,
   matrice_cosy = NULL,
+  bdd_cosy = NULL,
   hmbc = 0,
   matrice_hmbc = NULL,
+  bdd_hmbc = NULL,
   hsqc = 0,
   matrice_hsqc = NULL,
+  bdd_hsqc = NULL,
   jres = 0,
   matrice_jres = NULL,
+  bdd_jres = NULL,
   tocsy = 0,
   matrice_tocsy = NULL,
-  tol_ppm1 = 0.01,
-  tol_ppm2_jres = 0.002,
-  tol_ppm2_c = 0.5,
+  bdd_tocsy = NULL,
+  ppm1_tol = 0.01,
+  ppm2_tol_jres = 0.002,
+  ppm2_tol_c = 0.5,
   seuil_score = 0,
   unicite = "NO"
 )
@@ -28,33 +33,43 @@ annotation_rmn2d_all(
 \item{matrice_cosy}{data frame with pairs of peaks for COSY experience for
 complex matrix if COSY is used for annotation}
 
+\item{bdd_cosy}{user-provided reference database for COSY (default NULL uses internal)}
+
 \item{hmbc}{boolean indicating if HMBC experience should be used to annotate}
 
 \item{matrice_hmbc}{data frame with pairs of peaks for HMBC experience for
 complex matrix if HMBC is used for annotation}
+
+\item{bdd_hmbc}{user-provided reference database for HMBC (default NULL uses internal)}
 
 \item{hsqc}{boolean indicating if HSQC experience should be used to annotate}
 
 \item{matrice_hsqc}{data frame with pairs of peaks for HSQC experience for
 complex matrix if HSQC is used for annotation}
 
+\item{bdd_hsqc}{user-provided reference database for HSQC (default NULL uses internal)}
+
 \item{jres}{boolean indicating if JRES experience should be used to annotate}
 
 \item{matrice_jres}{data frame with pairs of peaks for JRES experience for
 complex matrix if JRES is used for annotation}
 
+\item{bdd_jres}{user-provided reference database for JRES (default NULL uses internal)}
+
 \item{tocsy}{boolean indicating if TOCSY experience should be used to
 annotate}
 
-\item{matrice_tocsy}{data frame with pairs of peaks for TOCSY experience for
+\item{matrice_tocsy}{data frame with pairs of peaks for TOCSY experience for}
+
+\item{bdd_tocsy}{user-provided reference database for TOCSY (default NULL uses internal)
 complex matrix if TOCSY is used for annotation}
 
-\item{tol_ppm1}{tolerance allowed on x-axis for ppm matching}
+\item{ppm1_tol}{tolerance allowed on x-axis for ppm matching}
 
-\item{tol_ppm2_jres}{tolerance allowed on y-axis for ppm matching for JRES
+\item{ppm2_tol_jres}{tolerance allowed on y-axis for ppm matching for JRES
 experience}
 
-\item{tol_ppm2_c}{tolerance allowed on y-axis for ppm matching for 13C
+\item{ppm2_tol_c}{tolerance allowed on y-axis for ppm matching for 13C
 experience}
 
 \item{seuil_score}{threshold on presence score_ Deletion of metabolites with
@@ -92,9 +107,9 @@ annotation_all <- annotation_rmn2d_all(
    matrice_jres = matrice_jres,
    tocsy = 1,
    matrice_tocsy = matrice_tocsy,
-   tol_ppm1 = 0.01,
-   tol_ppm2_jres = 0.002,
-   tol_ppm2_c = 0.5,
+   ppm1_tol = 0.01,
+   ppm2_tol_jres = 0.002,
+   ppm2_tol_c = 0.5,
    seuil_score = 0,
    unicite = "NO")
 # Access to results

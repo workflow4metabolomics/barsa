@@ -23,11 +23,16 @@ mean_rm_na <- function(x) {
 #' @param tocsy boolean indicating if TOCSY experience should be used to
 #' annotate
 #' @param matrice_tocsy data frame with pairs of peaks for TOCSY experience for
+#' @param bdd_cosy user-provided reference database for COSY (default NULL uses internal)
+#' @param bdd_hmbc user-provided reference database for HMBC (default NULL uses internal)
+#' @param bdd_hsqc user-provided reference database for HSQC (default NULL uses internal)
+#' @param bdd_jres user-provided reference database for JRES (default NULL uses internal)
+#' @param bdd_tocsy user-provided reference database for TOCSY (default NULL uses internal)
 #' complex matrix if TOCSY is used for annotation
-#' @param tol_ppm1 tolerance allowed on x-axis for ppm matching
-#' @param tol_ppm2_jres tolerance allowed on y-axis for ppm matching for JRES
+#' @param ppm1_tol tolerance allowed on x-axis for ppm matching
+#' @param ppm2_tol_jres tolerance allowed on y-axis for ppm matching for JRES
 #' experience
-#' @param tol_ppm2_c tolerance allowed on y-axis for ppm matching for 13C
+#' @param ppm2_tol_c tolerance allowed on y-axis for ppm matching for 13C
 #' experience
 #' @param seuil_score threshold on presence score_ Deletion of metabolites with
 #' presence score lower then this threshold
@@ -60,23 +65,23 @@ mean_rm_na <- function(x) {
 #'    matrice_jres = matrice_jres,
 #'    tocsy = 1,
 #'    matrice_tocsy = matrice_tocsy,
-#'    tol_ppm1 = 0.01,
-#'    tol_ppm2_jres = 0.002,
-#'    tol_ppm2_c = 0.5,
+#'    ppm1_tol = 0.01,
+#'    ppm2_tol_jres = 0.002,
+#'    ppm2_tol_c = 0.5,
 #'    seuil_score = 0,
 #'    unicite = "NO")
 #' # Access to results
 #' annotations <- annotation_all[[1]]
 #' comination <- annotation_all$combination
 #' }
-annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
-                                 hmbc = 0, matrice_hmbc = NULL,
-                                 hsqc = 0, matrice_hsqc = NULL,
-                                 jres = 0, matrice_jres = NULL,
-                                 tocsy = 0, matrice_tocsy = NULL,
-                                 tol_ppm1 = 0.01,
-                                 tol_ppm2_jres = 0.002,
-                                 tol_ppm2_c = 0.5,
+annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL, bdd_cosy = NULL,
+                                 hmbc = 0, matrice_hmbc = NULL, bdd_hmbc = NULL,
+                                 hsqc = 0, matrice_hsqc = NULL, bdd_hsqc = NULL,
+                                 jres = 0, matrice_jres = NULL, bdd_jres = NULL,
+                                 tocsy = 0, matrice_tocsy = NULL, bdd_tocsy = NULL,
+                                 ppm1_tol = 0.01,
+                                 ppm2_tol_jres = 0.002,
+                                 ppm2_tol_c = 0.5,
                                  seuil_score = 0,
                                  unicite = "NO") {
   ## Input validation
@@ -119,12 +124,12 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
 
   ## Annotation of complex matrix based on requested experience(s)
   if (cosy == 1) {
-    BdDReference_COSY <- get_reference_database("cosy",  BdDReference_COSY)
+    BdDReference_COSY <- get_reference_database("cosy",  bdd_cosy)
     annotation_cosy <- annotation_rmn2d_one(matrice_complexe = matrice_cosy,
                                          bdd_standards = BdDReference_COSY,
                                          nom_sequence = "COSY",
-                                         ppm1_tol = tol_ppm1,
-                                         ppm2_tol = tol_ppm1,
+                                         ppm1_tol = ppm1_tol,
+                                         ppm2_tol = ppm1_tol,
                                          seuil_score = seuil_several_2d,
                                          unicite = unicite)
     data_cosy <- data.frame(Metabolite = str_to_lower(annotation_cosy$
@@ -135,12 +140,12 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   }
 
   if (hmbc == 1) {
-    BdDReference_HMBC <- get_reference_database("hmbc",  BdDReference_HMBC)
+    BdDReference_HMBC <- get_reference_database("hmbc",  bdd_hmbc)
     annotation_hmbc <- annotation_rmn2d_one(matrice_complexe = matrice_hmbc,
                                          bdd_standards = BdDReference_HMBC,
                                          nom_sequence = "HMBC",
-                                         ppm1_tol = tol_ppm1,
-                                         ppm2_tol = tol_ppm2_c,
+                                         ppm1_tol = ppm1_tol,
+                                         ppm2_tol = ppm2_tol_c,
                                          seuil_score = seuil_several_2d,
                                          unicite = unicite)
     data_hmbc <- data.frame(Metabolite = str_to_lower(annotation_hmbc$assigned_peak$
@@ -151,12 +156,12 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   }
 
   if (hsqc == 1) {
-    BdDReference_HSQC <- get_reference_database("hsqc",  BdDReference_HSQC)
+    BdDReference_HSQC <- get_reference_database("hsqc",  bdd_hsqc)
     annotation_hsqc <- annotation_rmn2d_one(matrice_complexe = matrice_hsqc,
                                          bdd_standards = BdDReference_HSQC,
                                          nom_sequence = "HSQC",
-                                         ppm1_tol = tol_ppm1,
-                                         ppm2_tol = tol_ppm2_c,
+                                         ppm1_tol = ppm1_tol,
+                                         ppm2_tol = ppm2_tol_c,
                                          seuil_score = seuil_several_2d,
                                          unicite = unicite)
     data_hsqc <- data.frame(Metabolite =
@@ -168,12 +173,12 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   }
 
   if (jres == 1) {
-    BdDReference_JRES <- get_reference_database("jres",  BdDReference_JRES)
+    BdDReference_JRES <- get_reference_database("jres",  bdd_jres)
     annotation_jres <- annotation_rmn2d_one(matrice_complexe = matrice_jres,
                                          bdd_standards = BdDReference_JRES,
                                          nom_sequence = "JRES",
-                                         ppm1_tol = tol_ppm1,
-                                         ppm2_tol = tol_ppm2_jres,
+                                         ppm1_tol = ppm1_tol,
+                                         ppm2_tol = ppm2_tol_jres,
                                          seuil_score = seuil_several_2d,
                                          unicite = unicite)
     # Keep only one line per metabolite (when several pairs assigned to this)
@@ -185,12 +190,12 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   }
 
   if (tocsy == 1) {
-    BdDReference_TOCSY <- get_reference_database("tocsy",  BdDReference_TOCSY)
+    BdDReference_TOCSY <- get_reference_database("tocsy",  bdd_tocsy)
     annotation_tocsy <- annotation_rmn2d_one(matrice_complexe = matrice_tocsy,
                                           bdd_standards = BdDReference_TOCSY,
                                           nom_sequence = "TOCSY",
-                                          ppm1_tol = tol_ppm1,
-                                          ppm2_tol = tol_ppm1,
+                                          ppm1_tol = ppm1_tol,
+                                          ppm2_tol = ppm1_tol,
                                           seuil_score = seuil_several_2d,
                                           unicite = unicite)
     data_tocsy <- data.frame(Metabolite =
