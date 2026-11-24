@@ -191,7 +191,7 @@ synthetic urine.
 #  Input data format
 
 barsa uses peak lists extracted from 2D NMR spectra, saved in '.csv' file. 
-Default parameters are ';' and '.' for columns and decimal separators 
+Default parameters are ';' and ',' for columns and decimal separators 
 respectively. A peak list must contain at least three columns.
 
 ```{r import_cosy_matrix}

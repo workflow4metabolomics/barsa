@@ -10,7 +10,7 @@ test_that("read_csv_file reads a valid peak list csv file", {
     tmp
   )
 
-  res <- read_csv_file(tmp, sep = ";", dec = ",", header = TRUE)
+  res <- read_csv_file(tmp, sep = ";", header = TRUE)
 
   expect_s3_class(res, "data.frame")
   expect_equal(nrow(res), 2)

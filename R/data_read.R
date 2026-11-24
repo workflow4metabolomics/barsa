@@ -6,7 +6,7 @@
 #'
 #' @param file path to the csv file
 #' @param sep column sepator. Default is ";"
-#' @param dec decimal separator. Default is "."
+#' @param dec decimal separator. Default is ","
 #' @param header column header
 #'
 #' @return

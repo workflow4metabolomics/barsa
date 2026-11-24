@@ -11,7 +11,7 @@ read_csv_file(file, sep = ";", dec = ",", header = TRUE)
 
 \item{sep}{column sepator. Default is ";"}
 
-\item{dec}{decimal separator. Default is "."}
+\item{dec}{decimal separator. Default is ","}
 
 \item{header}{column header}
 }
