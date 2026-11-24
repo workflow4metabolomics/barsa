@@ -79,8 +79,29 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                  tol_ppm2_c = 0.5,
                                  seuil_score = 0,
                                  unicite = "NO") {
+  ## Input validation
+  sequence_flags <- list(
+    cosy = cosy, hmbc = hmbc, hsqc = hsqc, jres = jres, tocsy = tocsy
+  )
+  sequence_matrices <- list(
+    cosy = matrice_cosy, hmbc = matrice_hmbc, hsqc = matrice_hsqc,
+    jres = matrice_jres, tocsy = matrice_tocsy
+  )
+  for (sequence in names(sequence_flags)) {
+    if (!sequence_flags[[sequence]] %in% c(0, 1)) {
+      stop(sprintf("'%s' must be 0 or 1", sequence), call. = FALSE)
+    }
+    if (sequence_flags[[sequence]] == 1 &&
+        !is.data.frame(sequence_matrices[[sequence]])) {
+      stop(sprintf("'matrice_%s' must be provided when %s = 1",
+                   sequence, sequence), call. = FALSE)
+    }
+  }
+  if (!any(unlist(sequence_flags) == 1)) {
+    stop("At least one sequence must be requested", call. = FALSE)
+  }
+
   ## Initialization
-  options(max.print = 999999999)
   annotation_cosy <- data.frame()
   annotation_hmbc <- data.frame()
   annotation_hsqc <- data.frame()

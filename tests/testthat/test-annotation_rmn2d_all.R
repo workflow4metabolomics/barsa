@@ -201,3 +201,37 @@ test_that("annotation_rmn2d_all gère une seule séquence TOCSY", {
   expect_equal(nrow(res$combination), 0)
 })
 
+test_that("annotation_rmn2d_all ne modifie pas les options globales", {
+  testthat::local_mocked_bindings(
+    get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
+
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
+                                 ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      list(
+        assigned_peak = data.frame(
+          Metabolite = "Alanine",
+          score = 0.8
+        )
+      )
+    },
+    .package = "barsa"
+  )
+
+  before <- getOption("max.print")
+  suppressMessages(annotation_rmn2d_all(cosy = 1, matrice_cosy = data.frame(),
+                                        unicite = "NO"))
+  expect_identical(getOption("max.print"), before)
+})
+
+test_that("annotation_rmn2d_all exige au moins une séquence", {
+  expect_error(annotation_rmn2d_all(), "sequence")
+})
+
+test_that("annotation_rmn2d_all refuse un flag hors 0/1", {
+  expect_error(annotation_rmn2d_all(cosy = 2, matrice_cosy = data.frame()), "0|1")
+})
+
+test_that("annotation_rmn2d_all exige une matrice quand le flag est actif", {
+  expect_error(annotation_rmn2d_all(cosy = 1, matrice_cosy = NULL), "matrice_cosy")
+})
+
