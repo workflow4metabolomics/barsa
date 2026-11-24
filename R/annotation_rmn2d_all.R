@@ -80,6 +80,8 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
                                  seuil_score = 0,
                                  unicite = "NO") {
   ## Initialization
+  old_max_print <- getOption("max.print")
+  on.exit(options(max.print = old_max_print), add = TRUE)
   options(max.print = 999999999)
   annotation_cosy <- data.frame()
   annotation_hmbc <- data.frame()

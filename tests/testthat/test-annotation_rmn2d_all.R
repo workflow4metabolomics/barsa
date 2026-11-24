@@ -179,6 +179,30 @@ test_that("annotation_rmn2d_all gère une seule séquence JRES", {
   expect_equal(nrow(res$combination), 0)
 })
 
+test_that("max.print est restauré après un appel à annotation_rmn2d_all", {
+  testthat::local_mocked_bindings(
+    get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
+                                    ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      list(assigned_peak = data.frame(Metabolite = "Alanine", score = 0.8))
+    },
+    .package = "barsa"
+  )
+
+  old <- getOption("max.print")
+  on.exit(options(max.print = old), add = TRUE)
+  options(max.print = 100)
+
+  annotation_rmn2d_all(
+    cosy = 1,
+    matrice_cosy = data.frame(),
+    seuil_score = 0,
+    unicite = "NO"
+  )
+
+  expect_equal(getOption("max.print"), 100)
+})
+
 test_that("annotation_rmn2d_all gère une seule séquence TOCSY", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
