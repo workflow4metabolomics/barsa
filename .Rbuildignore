@@ -5,3 +5,8 @@
 ^dev$
 ^doc$
 ^Meta$
+^\.opencode$
+^\.superpowers$
+^docs$
+^review$
+^quality-audit$
