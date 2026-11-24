@@ -72,7 +72,7 @@ test_that("combination contient les scores par sequence et averageScore", {
   expect_equal(alanine$averageScore, 0.7)
 })
 
-test_that("seuil_score filtre sur averageScore strictement superieur", {
+test_that("seuil_score filtre sur averageScore de facon inclusive (superieur ou egal)", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
 
@@ -95,6 +95,9 @@ test_that("seuil_score filtre sur averageScore strictement superieur", {
     .package = "barsa"
   )
 
+  # Average scores with these mocks: alanine 0.7, glucose 0.4, citrate 0.9.
+  # A score exactly equal to seuil_score must be KEPT (inclusive >= filter).
+
   res <- annotation_rmn2d_all(
     cosy = 1,
     matrice_cosy = data.frame(),
@@ -104,6 +107,19 @@ test_that("seuil_score filtre sur averageScore strictement superieur", {
     unicite = "NO"
   )
 
+  # alanine (averageScore 0.7, == seuil) is kept at the boundary
+  expect_true("alanine" %in% res$combination$Metabolite)
+
+  res <- annotation_rmn2d_all(
+    cosy = 1,
+    matrice_cosy = data.frame(),
+    hmbc = 1,
+    matrice_hmbc = data.frame(),
+    seuil_score = 0.9,
+    unicite = "NO"
+  )
+
+  # citrate (averageScore 0.9, == seuil) is kept; alanine (0.7 < 0.9) is dropped
   expect_equal(res$combination$Metabolite, "citrate")
   expect_equal(res$combination$averageScore, 0.9)
 })
