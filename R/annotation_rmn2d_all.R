@@ -89,11 +89,11 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   annotation_jres <- data.frame()
   annotation_tocsy <- data.frame()
 
-  data_cosy <- "NA"
-  data_hmbc <- "NA"
-  data_hsqc <- "NA"
-  data_jres <- "NA"
-  data_tocsy <- "NA"
+  data_cosy <- NULL
+  data_hmbc <- NULL
+  data_hsqc <- NULL
+  data_jres <- NULL
+  data_tocsy <- NULL
 
   ## Threshold is only applied if several experiences used for annotation
   seuil_several_2d <- seuil_score
@@ -186,7 +186,8 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   exp_combi_avg_score_seuil <- data.frame()
 
   data_2d <- list(data_cosy, data_hmbc, data_hsqc, data_jres, data_tocsy)
-  which_sequence_na <- which((data_2d !=  "NA"))
+  which_sequence_na <- which(c(cosy == 1, hmbc == 1, hsqc == 1,
+                               jres == 1, tocsy == 1))
   data_2d <- data_2d[which_sequence_na]
   exp_combination <- data.frame(data_2d[1])
   exp_combi_avg_score <- exp_combination

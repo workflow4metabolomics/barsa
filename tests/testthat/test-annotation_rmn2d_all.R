@@ -203,6 +203,40 @@ test_that("max.print est restauré après un appel à annotation_rmn2d_all", {
   expect_equal(getOption("max.print"), 100)
 })
 
+test_that("un métabolite nommé NA n'est pas filtré (C3)", {
+  testthat::local_mocked_bindings(
+    get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
+                                    ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      if (nom_sequence == "COSY") {
+        assigned <- data.frame(
+          Metabolite = c("NA", "Alanine"),
+          score = c(0.8, 0.4)
+        )
+      } else {
+        assigned <- data.frame(
+          Metabolite = "Citrate",
+          score = 0.9
+        )
+      }
+      list(assigned_peak = assigned)
+    },
+    .package = "barsa"
+  )
+
+  res <- annotation_rmn2d_all(
+    cosy = 1,
+    matrice_cosy = data.frame(),
+    hmbc = 1,
+    matrice_hmbc = data.frame(),
+    seuil_score = 0,
+    unicite = "NO"
+  )
+
+  expect_true("na" %in% res$combination$Metabolite)
+  expect_true("citrate" %in% res$combination$Metabolite)
+})
+
 test_that("annotation_rmn2d_all gère une seule séquence TOCSY", {
   testthat::local_mocked_bindings(
     get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
