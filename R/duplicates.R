@@ -37,67 +37,82 @@
 duplicates <- function(assigned_peak_pairs, bdd_standards,
                        ppm1_tol = 0.01, ppm2_tol = 0.01) {
 
-  # Initialisation
-  common_ppm <- data.frame()
-  common_ppm_list <- data.frame()
-  metabolite_add <- data.frame()
-  metabolite_add_list <- data.frame()
-  common_metabolites <- data.frame()
-  common_metabolites_ppm_list <- data.frame()
-  common_met_ppm_all_list1 <- data.frame()
-  common_met_ppm_all_list <- data.frame()
-  metabolites_all_unicite <- data.frame()
+  ## Flatten the reference DB once: for each reference compound, keep its
+  ## peaks together (in list order) with the compound name. Each assigned
+  ## pair is then compared against the whole flattened table with a single
+  ## vectorised comparison, and the per-compound matches are aggregated with
+  ## a grouped `any()`, so no per-row `rbind` is needed.
+  bdd_names <- names(bdd_standards)
+  bdd_flat <- do.call(rbind, lapply(seq_along(bdd_standards), function(i) {
+    metabolite_bdd <- bdd_standards[[i]]
+    data.frame(ppm.dim1 = metabolite_bdd[, 1],
+               ppm.dim2 = metabolite_bdd[, 2],
+               metabolite_index = rep(i, nrow(metabolite_bdd)),
+               stringsAsFactors = FALSE)
+  }))
+
+  n_pairs <- nrow(assigned_peak_pairs)
+  ## one block of rows (ppm1, ppm2, nom_metabolite) per assigned pair, and
+  ## one source row per hit for `metabolites_all_unicite`
+  common_met_ppm_blocks <- vector("list", n_pairs)
+  hit_pairs <- vector("list", n_pairs)
 
   ## Loop over all annotated pairs to search duplicates
-  for (j in seq_along(assigned_peak_pairs$ppm1)) {
-    ## Loop over reference compouns in the DB
-    for (i in seq_along(bdd_standards)) {
-      ppm_metabolite_bdd <- bdd_standards[[i]]
-      ppm1_m <- ppm_metabolite_bdd[, 1]
-      ppm2_m <- ppm_metabolite_bdd[, 2]
-      metabolite_name <- names(bdd_standards[i])
+  for (j in seq_len(n_pairs)) {
+    ppm1_j <- assigned_peak_pairs[j, 1]
+    ppm2_j <- assigned_peak_pairs[j, 2]
 
-      metabolites_in_all <- (ppm1_m >= (assigned_peak_pairs[j, 1] - ppm1_tol) &
-                               ppm1_m <= (assigned_peak_pairs[j, 1] +
-                                            ppm1_tol) &
-                               ppm2_m >= (assigned_peak_pairs[j, 2] -
-                                            ppm2_tol) &
-                               ppm2_m <= (assigned_peak_pairs[j, 2] +
-                                            ppm2_tol))
-      which_metabolites_in_all <- which(metabolites_in_all)
+    metabolites_in_all <- (bdd_flat$ppm.dim1 >= (ppm1_j - ppm1_tol) &
+                             bdd_flat$ppm.dim1 <= (ppm1_j + ppm1_tol) &
+                             bdd_flat$ppm.dim2 >= (ppm2_j - ppm2_tol) &
+                             bdd_flat$ppm.dim2 <= (ppm2_j + ppm2_tol))
+    is_hit <- tapply(metabolites_in_all, bdd_flat$metabolite_index, any)
+    hit_names <- bdd_names[as.integer(names(is_hit))[is_hit]]
+    ## self exclusion of the assigned compound (same semantics as before)
+    hit_names <- hit_names[hit_names != assigned_peak_pairs[j, 3]]
 
-      if (metabolite_name != assigned_peak_pairs[j, 3] &&
-            length(which_metabolites_in_all) > 0) {
-        metabolites_all_unicite <- rbind(metabolites_all_unicite,
-                                         assigned_peak_pairs[j, 1:4])
-        common_ppm <- data.frame(ppm1 = assigned_peak_pairs[j, 1],
-                                 ppm2 = assigned_peak_pairs[j, 2])
-        common_ppm_list <- rbind.data.frame(common_ppm_list, common_ppm)
-        common_ppm_list <- unique(common_ppm_list)
-        metabolite_add <- data.frame(nom_metabolite = metabolite_name)
-        metabolite_add_list <- rbind.data.frame(metabolite_add_list,
-                                                metabolite_add)
-        common_metabolites <- rbind(data.frame(nom_metabolite =
-                                                 assigned_peak_pairs[j, 3]),
-                                    metabolite_add_list)
-        common_metabolites_ppm_list <- cbind.data.frame(common_ppm,
-                                                        common_metabolites)
-        common_met_ppm_all_list1 <- rbind(common_met_ppm_all_list1,
-                                          common_metabolites_ppm_list)
-        common_met_ppm_all_list1 <- unique.data.frame(common_met_ppm_all_list1)
-      }
+    if (length(hit_names) > 0) {
+      common_met_ppm_blocks[[j]] <- data.frame(
+        ppm1 = rep(ppm1_j, length(hit_names) + 1),
+        ppm2 = rep(ppm2_j, length(hit_names) + 1),
+        nom_metabolite = c(as.character(assigned_peak_pairs[j, 3]),
+                           hit_names))
+      hit_pairs[[j]] <- rep(j, length(hit_names))
     }
-    common_met_ppm_all_list <- rbind.data.frame(common_met_ppm_all_list,
-                                                common_met_ppm_all_list1)
-    common_met_ppm_all_list <- unique.data.frame(common_met_ppm_all_list)
+  }
 
-    #initialisation des data.frame
-    common_ppm <- data.frame()
-    metabolite_add <- data.frame()
-    metabolite_add_list <- data.frame()
-    common_metabolites <- data.frame()
-    common_metabolites_ppm_list <- data.frame()
-    common_met_ppm_all_list1 <- data.frame()
+  ## Build each output data frame with a single rbind/constructor call.
+  kept_blocks <- common_met_ppm_blocks[!vapply(common_met_ppm_blocks,
+                                               is.null, logical(1))]
+  kept_hits <- unlist(hit_pairs)
+
+  if (length(kept_blocks) == 0) {
+    common_met_ppm_all_list <- data.frame()
+  } else {
+    common_met_ppm_all_list <- do.call(rbind, kept_blocks)
+    ## when the assigned-metabolite column is a factor, reproduce the factor
+    ## column the original rbind chain produced: the pair's factor levels
+    ## first, then the new compound names in order of appearance
+    assigned_metabolite <- assigned_peak_pairs[, 3]
+    if (is.factor(assigned_metabolite)) {
+      new_levels <- setdiff(as.character(unique(
+        common_met_ppm_all_list$nom_metabolite)),
+        as.character(levels(assigned_metabolite)))
+      common_met_ppm_all_list$nom_metabolite <- factor(
+        common_met_ppm_all_list$nom_metabolite,
+        levels = c(as.character(levels(assigned_metabolite)), new_levels))
+    }
+    common_met_ppm_all_list <- unique.data.frame(common_met_ppm_all_list)
+    rownames(common_met_ppm_all_list) <- NULL
+  }
+
+  if (length(kept_hits) == 0) {
+    metabolites_all_unicite <- data.frame()
+  } else {
+    metabolites_all_unicite <- do.call(rbind,
+                                        lapply(kept_hits, function(j) {
+                                          assigned_peak_pairs[j, 1:4]
+                                        }))
   }
 
   ## Ouputs

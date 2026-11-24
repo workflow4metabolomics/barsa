@@ -128,3 +128,12 @@ test_that("duplicates works with several assigned peak pairs", {
   expect_true("Met_B" %in% common_met_ppm_all_list$nom_metabolite)
   expect_true("Met_D" %in% common_met_ppm_all_list$nom_metabolite)
 })
+
+test_that("duplicates traite 1000 paires sans rbind quadratique", {
+  pairs <- data.frame(ppm1 = seq(1, 1000, length.out = 200), ppm2 = rep(2, 200),
+                      Metabolite = "Met_A", score = 0.9)
+  bdd <- lapply(1:5, function(i) data.frame(ppm.dim1 = 1.0, ppm.dim2 = 2.0))
+  names(bdd) <- paste0("Met_", LETTERS[1:5])
+  t <- system.time(res <- duplicates(pairs, bdd, 0.01, 0.01))
+  expect_true(t[["elapsed"]] < 30)
+})
