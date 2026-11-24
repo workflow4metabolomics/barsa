@@ -1,8 +1,8 @@
 test_that("annotation_rmn2d_one retourne une liste avec les trois sorties attendues", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 1.20,
-    ppm1 = 3.40
+    F2.ppm = 1.20,
+    F1.ppm = 3.40
   )
 
   bdd_standards <- list(
@@ -25,8 +25,8 @@ test_that("annotation_rmn2d_one retourne une liste avec les trois sorties attend
 test_that("annotation_rmn2d_one retourne les pics annotés quand unicite = NO", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 1.20,
-    ppm1 = 3.40
+    F2.ppm = 1.20,
+    F1.ppm = 3.40
   )
 
   bdd_standards <- list(
@@ -50,8 +50,8 @@ test_that("annotation_rmn2d_one retourne les pics annotés quand unicite = NO", 
 test_that("annotation_rmn2d_one filtre les résultats selon seuil_score", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 1.20,
-    ppm1 = 3.40
+    F2.ppm = 1.20,
+    F1.ppm = 3.40
   )
 
   bdd_standards <- list(
@@ -76,8 +76,8 @@ test_that("annotation_rmn2d_one filtre les résultats selon seuil_score", {
 test_that("annotation_rmn2d_one conserve les résultats si score >= seuil_score", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 1.20,
-    ppm1 = 3.40
+    F2.ppm = 1.20,
+    F1.ppm = 3.40
   )
 
   bdd_standards <- list(
@@ -102,8 +102,8 @@ test_that("annotation_rmn2d_one conserve les résultats si score >= seuil_score"
 test_that("annotation_rmn2d_one identifie les pics assignés à plusieurs métabolites", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 1.20,
-    ppm1 = 3.40
+    F2.ppm = 1.20,
+    F1.ppm = 3.40
   )
 
   bdd_standards <- list(
@@ -131,8 +131,8 @@ test_that("annotation_rmn2d_one identifie les pics assignés à plusieurs métab
 test_that("annotation_rmn2d_one avec unicite != NO retire les pics communs", {
   matrice_complexe <- data.frame(
     id = 1:2,
-    ppm2 = c(1.20, 2.10),
-    ppm1 = c(3.40, 4.20)
+    F2.ppm = c(1.20, 2.10),
+    F1.ppm = c(3.40, 4.20)
   )
 
   bdd_standards <- list(
@@ -163,8 +163,8 @@ test_that("annotation_rmn2d_one avec unicite != NO retire les pics communs", {
 test_that("annotation_rmn2d_one retourne un data.frame vide si aucun pic n'est annoté", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 9.99,
-    ppm1 = 9.99
+    F2.ppm = 9.99,
+    F1.ppm = 9.99
   )
 
   bdd_standards <- list(
@@ -187,8 +187,8 @@ test_that("annotation_rmn2d_one retourne un data.frame vide si aucun pic n'est a
 test_that("annotation_rmn2d_one transmet correctement les tolérances à annotation", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 1.205,
-    ppm1 = 3.405
+    F2.ppm = 1.205,
+    F1.ppm = 3.405
   )
 
   bdd_standards <- list(

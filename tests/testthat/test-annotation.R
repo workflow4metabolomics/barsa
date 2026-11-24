@@ -1,8 +1,8 @@
 test_that("annotation retourne les pics appariés pour un métabolite", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 1.20,
-    ppm1 = 3.40
+    F2.ppm = 1.20,
+    F1.ppm = 3.40
   )
 
   bdd_standards <- list(
@@ -22,8 +22,8 @@ test_that("annotation retourne les pics appariés pour un métabolite", {
 test_that("annotation respecte les tolérances ppm1_tol et ppm2_tol", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 1.205,
-    ppm1 = 3.405
+    F2.ppm = 1.205,
+    F1.ppm = 3.405
   )
 
   bdd_standards <- list(
@@ -45,8 +45,8 @@ test_that("annotation respecte les tolérances ppm1_tol et ppm2_tol", {
 test_that("annotation ne retourne rien si les pics sont hors tolérance", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 1.50,
-    ppm1 = 3.90
+    F2.ppm = 1.50,
+    F1.ppm = 3.90
   )
 
   bdd_standards <- list(
@@ -68,8 +68,8 @@ test_that("annotation ne retourne rien si les pics sont hors tolérance", {
 test_that("annotation calcule correctement le score de présence", {
   matrice_complexe <- data.frame(
     id = 1:2,
-    ppm2 = c(1.20, 2.10),
-    ppm1 = c(3.40, 4.20)
+    F2.ppm = c(1.20, 2.10),
+    F1.ppm = c(3.40, 4.20)
   )
 
   bdd_standards <- list(
@@ -88,8 +88,8 @@ test_that("annotation calcule correctement le score de présence", {
 test_that("annotation supprime les doublons pour un même métabolite", {
   matrice_complexe <- data.frame(
     id = 1:2,
-    ppm2 = c(1.20, 1.20),
-    ppm1 = c(3.40, 3.40)
+    F2.ppm = c(1.20, 1.20),
+    F1.ppm = c(3.40, 3.40)
   )
 
   bdd_standards <- list(
@@ -110,8 +110,8 @@ test_that("annotation supprime les doublons pour un même métabolite", {
 test_that("annotation annote plusieurs métabolites", {
   matrice_complexe <- data.frame(
     id = 1:2,
-    ppm2 = c(1.20, 2.10),
-    ppm1 = c(3.40, 4.20)
+    F2.ppm = c(1.20, 2.10),
+    F1.ppm = c(3.40, 4.20)
   )
 
   bdd_standards <- list(
@@ -129,8 +129,8 @@ test_that("annotation annote plusieurs métabolites", {
 test_that("annotation arrondit ppm1 et ppm2 à 4 décimales", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 1.234567,
-    ppm1 = 3.456789
+    F2.ppm = 1.234567,
+    F1.ppm = 3.456789
   )
 
   bdd_standards <- list(
@@ -146,8 +146,8 @@ test_that("annotation arrondit ppm1 et ppm2 à 4 décimales", {
 test_that("annotation ignore les lignes avec ppm_annotation_f1 NA", {
   matrice_complexe <- data.frame(
     id = 1:2,
-    ppm2 = c(1.20, 2.10),
-    ppm1 = c(NA, 4.20)
+    F2.ppm = c(1.20, 2.10),
+    F1.ppm = c(NA, 4.20)
   )
 
   bdd_standards <- list(
@@ -165,8 +165,8 @@ test_that("annotation ignore les lignes avec ppm_annotation_f1 NA", {
 test_that("annotation retourne les colonnes attendues", {
   matrice_complexe <- data.frame(
     id = 1,
-    ppm2 = 1.20,
-    ppm1 = 3.40
+    F2.ppm = 1.20,
+    F1.ppm = 3.40
   )
 
   bdd_standards <- list(
@@ -180,4 +180,20 @@ test_that("annotation retourne les colonnes attendues", {
     c("ppm1", "ppm2", "Metabolite", "score")
   )
   expect_false("theoricalLength" %in% colnames(res))
+})
+
+test_that("annotation exige les colonnes F2.ppm et F1.ppm", {
+  m <- data.frame(id = 1, F2 = 1.2, F1 = 3.4)
+  expect_error(
+    annotation(m, list(Glucose = data.frame(a = 1.2, b = 3.4)), "COSY"),
+    "F2.ppm"
+  )
+})
+
+test_that("annotation exige une base de référence en liste", {
+  expect_error(
+    annotation(data.frame(id = 1, F2.ppm = 1.2, F1.ppm = 3.4),
+               data.frame(a = 1.2, b = 3.4), "COSY"),
+    "list"
+  )
 })
