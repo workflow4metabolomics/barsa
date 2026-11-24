@@ -274,3 +274,38 @@ test_that("annotation_rmn2d_all gère une seule séquence TOCSY", {
   expect_equal(nrow(res$combination), 1)
 })
 
+test_that("aucune séquence active renvoie une combination data.frame vide", {
+  res <- annotation_rmn2d_all()
+
+  expect_s3_class(res$combination, "data.frame")
+  expect_equal(nrow(res$combination), 0)
+  expect_equal(ncol(res$combination), 0)
+})
+
+test_that("une ligne à score NA est conservée avec son métabolite intact", {
+  testthat::local_mocked_bindings(
+    get_reference_database = function(sequence, bdd) data.frame(ref = sequence),
+    annotation_rmn2d_one = function(matrice_complexe, bdd_standards, nom_sequence,
+                                    ppm1_tol, ppm2_tol, seuil_score, unicite) {
+      list(assigned_peak = data.frame(
+        Metabolite = c("NA_met", "Alanine"),
+        score = c(NA_real_, 0.4)
+      ))
+    },
+    .package = "barsa"
+  )
+
+  res <- annotation_rmn2d_all(
+    cosy = 1,
+    matrice_cosy = data.frame(),
+    seuil_score = 0,
+    unicite = "NO"
+  )
+
+  expect_true("na_met" %in% res$combination$Metabolite)
+  expect_equal(res$combination$Metabolite[res$combination$Metabolite == "na_met"],
+               "na_met")
+  expect_equal(res$combination$Metabolite[res$combination$Metabolite == "alanine"],
+               "alanine")
+})
+

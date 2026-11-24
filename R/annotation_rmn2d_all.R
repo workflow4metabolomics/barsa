@@ -192,28 +192,31 @@ annotation_rmn2d_all <- function(cosy = 0, matrice_cosy = NULL,
   which_sequence_na <- which(c(cosy == 1, hmbc == 1, hsqc == 1,
                                jres == 1, tocsy == 1))
   data_2d <- data_2d[which_sequence_na]
-  exp_combination <- data.frame(data_2d[1])
-  exp_combi_avg_score <- exp_combination
 
-  ## CONCATENATION SCORE PAR SEQUENCE (several requested experiences)
-  if (length(data_2d) >= 2) {
-    for (l in 2:length(data_2d)) {
-      exp_combination <- merge.data.frame(exp_combination, data_2d[l],
-                                          by = "Metabolite",
-                                          all.x = TRUE,
-                                          all.y = TRUE)
+  if (length(data_2d) >= 1) {
+    exp_combination <- data.frame(data_2d[1])
+
+    ## CONCATENATION SCORE PAR SEQUENCE (several requested experiences)
+    if (length(data_2d) >= 2) {
+      for (l in 2:length(data_2d)) {
+        exp_combination <- merge.data.frame(exp_combination, data_2d[l],
+                                            by = "Metabolite",
+                                            all.x = TRUE,
+                                            all.y = TRUE)
+      }
     }
-  }
 
-  ## SCORE MOYEN (sans prise en compte valeurs manquantes)
-  ## (single experience: combination reflects the sole sequence scores)
-  avg_score <- apply(exp_combination[, -1, drop = FALSE], 1, FUN = mean_rm_na)
-  exp_combi_avg_score <- cbind.data.frame(exp_combination,
-                                          averageScore = avg_score)
-  ## SUPPRESSION METABOLITE AVEC SCORE MOYEN < SEUIL
-  exp_combi_avg_score_seuil <- exp_combi_avg_score[
-                                                   exp_combi_avg_score$
-                                                     averageScore > seuil_score, ]
+    ## SCORE MOYEN (sans prise en compte valeurs manquantes)
+    ## (single experience: combination reflects the sole sequence scores)
+    avg_score <- apply(exp_combination[, -1, drop = FALSE], 1, FUN = mean_rm_na)
+    exp_combi_avg_score <- cbind.data.frame(exp_combination,
+                                            averageScore = avg_score)
+    ## SUPPRESSION METABOLITE AVEC SCORE MOYEN < SEUIL
+    ## (lines with a missing average score are kept, with NA values intact)
+    exp_combi_avg_score_seuil <- exp_combi_avg_score[
+      is.na(exp_combi_avg_score$averageScore) |
+        exp_combi_avg_score$averageScore > seuil_score, ]
+  }
 
   result <- list(COSY = annotation_cosy,
                 HMBC = annotation_hmbc,
