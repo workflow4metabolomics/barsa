@@ -45,6 +45,17 @@ annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
                               ppm1_tol = 0.01, ppm2_tol = 0.01,
                               seuil_score = 0, unicite = "NO") {
 
+  ## Input validation
+  if (!is.data.frame(matrice_complexe)) {
+    stop("'matrice_complexe' must be a data.frame", call. = FALSE)
+  }
+  if (!inherits(bdd_standards, "list")) {
+    stop("'bdd_standards' must be a list", call. = FALSE)
+  }
+  if (!unicite %in% c("NO", "YES")) {
+    stop("'unicite' must be 'NO' or 'YES'", call. = FALSE)
+  }
+
   ## ANNOTATION OF LIST OF PEAK PAIRS FROM DB
   assigned_peak_pairs <- annotation(matrice_complexe,
                                     bdd_standards,
@@ -73,13 +84,14 @@ annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
                                    liste_totale_2d_unicite[, 2] %in%
                                      metabolites_all_unicite[, 2]), ]
 
-  unicity_nb_pairs_cor <- data.frame()
-  for (g in seq_along(unicity_all[[1]])) {
-    metabolite_unicity <- (unicity_all$Metabolite == unicity_all$Metabolite[g])
-    which_metabolite_unicity <- which(metabolite_unicity)
-    nb_occurence <- length(which_metabolite_unicity)
-    unicity_nb_pairs_cor <- rbind.data.frame(unicity_nb_pairs_cor, nb_occurence)
-  }
+  ## Count, for each annotated pair, how many pairs are assigned to the same
+  ## metabolite (vectorized replacement of the previous for loop + rbind).
+  ## Row order is preserved: one count per row of unicity_all, in order.
+  unicity_nb_pairs_cor <- data.frame(
+    annotated_pairs_count = vapply(seq_len(nrow(unicity_all)), function(g) {
+      length(which(unicity_all$Metabolite == unicity_all$Metabolite[g]))
+    }, integer(1))
+  )
   if (nrow(unicity_all) == 0) {
     unicity_all <- data.frame(
       ppm1 = numeric(),
@@ -89,7 +101,6 @@ annotation_rmn2d_one <- function(matrice_complexe, bdd_standards, nom_sequence,
       score = numeric()
     )
   } else {
-    names(unicity_nb_pairs_cor) <- "annotated_pairs_count"
     unicity_all <- data.frame(unicity_all, unicity_nb_pairs_cor)
   }
 

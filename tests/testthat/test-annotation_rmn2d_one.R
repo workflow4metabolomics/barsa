@@ -214,3 +214,12 @@ test_that("annotation_rmn2d_one transmet correctement les tolérances à annotat
   expect_equal(nrow(res_strict$assigned_peak), 0)
   expect_equal(nrow(res_loose$assigned_peak), 1)
 })
+
+test_that("annotation_rmn2d_one exige une matrice data.frame", {
+  expect_error(annotation_rmn2d_one("nope", list(), "COSY"), "matrice_complexe")
+})
+
+test_that("annotation_rmn2d_one refuse un unicite invalide", {
+  m <- data.frame(id = 1, F2.ppm = 1.2, F1.ppm = 3.4)
+  expect_error(annotation_rmn2d_one(m, list(Glucose = data.frame(a = 1.2, b = 3.4)), "COSY", unicite = "MAYBE"), "unicite")
+})
