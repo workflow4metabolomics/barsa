@@ -1,6 +1,6 @@
 Package: barsa
 Title: Bi-Dimensional NMR Spectra Annotation
-Version: 0.1.0
+Version: 0.1.1
 Authors@R: c(
     person("Coline", "Gardou", , "coline.gardou@inrae.fr", role = "aut"),
     person("Marie", "Tremblay Franco", , "marie.tremblay-franco@inrae.fr", role = c("aut", "cre")),
