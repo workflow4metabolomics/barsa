@@ -1,4 +1,4 @@
-test_that("validate_sequence_name accepte les valeurs valides", {
+test_that("validate_sequence_name accepts valid sequences", {
   expect_equal(validate_sequence_name("COSY"), "COSY")
   expect_equal(validate_sequence_name("JRES"), "JRES")
   expect_equal(validate_sequence_name("TOCSY"), "TOCSY")
@@ -6,13 +6,13 @@ test_that("validate_sequence_name accepte les valeurs valides", {
   expect_equal(validate_sequence_name("HSQC"), "HSQC")
 })
 
-test_that("validate_sequence_name signale les mauvaises entrées", {
+test_that("validate_sequence_name rejects invalid input", {
   expect_error(validate_sequence_name(123),
-               "must be NULL or a character vector")
+               "must be a single character string")
   expect_error(validate_sequence_name(c("COSY", "HMBC")),
-               "must be of length 1")
+               "must be a single character string")
   expect_error(validate_sequence_name("jres"),
-               "should be one of")
+               "must be one of")
   expect_error(validate_sequence_name("INVALID"),
-               "should be one of")
+               "must be one of")
 })
