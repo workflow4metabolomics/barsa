@@ -1,13 +1,11 @@
 Package: barsa
-Title: Bi-dimensionAl nmR Spectra Annotation
+Title: Bi-Dimensional NMR Spectra Annotation
 Version: 0.1.0
 Authors@R: c(
     person("Coline", "Gardou", , "coline.gardou@inrae.fr", role = "aut"),
     person("Marie", "Tremblay Franco", , "marie.tremblay-franco@inrae.fr", role = c("aut", "cre")),
     person("Cecile", "Canlet", , "cecile.canlet@inrae.fr", role = "ctb")
   )
-Author: Cecile Canlet [ctb], Coline Gardou [aut], Marie Tremblay Franco
-    [aut, cre]
 Maintainer: Marie Tremblay Franco <marie.tremblay-franco@inrae.fr>
 Description: Annotation of 2D NMR peak lists acquired from COSY and/or
     HMBC and/or HSQC and/or JRES and/or TOCSY NMR pulse sequences, based on 2D

@@ -152,8 +152,9 @@ commercial one developed by Chenomx. But, due to 1D NMR limitations cited above,
 these tools produce false postive identifications.
 
 Several automatic tools also exist for 2D NMR annotation. COLMAR (Complex Mixture 
-Analysis by NMR; [@BINGOL2016]) is web interface web (https://colmar.cloud/
-index.php/colmar) dedicated to HSQC or TOCSY spectra from human serum. COLMAR is 
+Analysis by NMR; [@BINGOL2016]) is a web interface 
+(<https://colmar.cloud/index.php/colmar>) dedicated to HSQC or TOCSY
+spectra from human serum. COLMAR is 
 based BRMB and HMDB databases.
 MetaboMiner ([@XIA2008]) is a standalone graphics software tool that can be used 
 for HSQC or TOCSY spectra coming from Cerebrospinal fluid, Plasma and urine 
